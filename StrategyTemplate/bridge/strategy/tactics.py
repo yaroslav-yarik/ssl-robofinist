@@ -1,4 +1,5 @@
 """Predictive shot windows and explicit two-player passing decisions (mm, seconds)."""
+from math import sqrt
 from bridge import const
 from bridge.auxiliary import aux
 
@@ -44,11 +45,66 @@ def support_point(field, receiver):
     return max(candidates,key=score)
 
 
+# Conservative GAME-02 measurements: rolling ground pass ~1.4 m/s,
+# deceleration ~0.65 m/s². Re-evaluate in flight using observed velocity.
+PASS_SPEED = 1400.
+ROLL_DECEL = 650.
+
+
+def ball_arrival(distance, speed=PASS_SPEED):
+    remaining = speed*speed-2*ROLL_DECEL*distance
+    if distance < 0 or remaining < 0:
+        return float('inf')
+    return (speed-sqrt(remaining))/ROLL_DECEL
+
+
+def receiver_arrival(receiver, point):
+    """Translation ETA with acceleration, braking and sideways momentum."""
+    delta=point-receiver.get_pos();distance=delta.mag()
+    if distance<20:return 0.
+    direction=delta.unity();v=receiver.get_vel()
+    projected=v.x*direction.x+v.y*direction.y
+    initial=max(0,min(1000,projected))
+    reverse=max(0,-projected)/2000
+    sideways=abs(v.x*direction.y-v.y*direction.x)/2000
+    distance+=max(0,-projected)**2/4000
+    accel=2000.;peak=min(1000,sqrt(accel*distance+initial*initial/2))
+    accelerate=max(0,(peak*peak-initial*initial)/(2*accel))
+    brake=peak*peak/(2*accel)
+    return reverse+sideways+max(0,(peak-initial)/accel)+peak/accel+max(0,distance-accelerate-brake)/max(1,peak)
+
+
+def lead_point(field, receiver):
+    """Choose forward receiving space, rather than extrapolating into defenders."""
+    ball=field.ball.get_pos();sign=-field.polarity;current=receiver.get_pos()
+    candidates=[]
+    for advance in (250,450,650):
+        for lateral in (0,-200,200):
+            point=aux.Point(current.x+sign*advance,current.y+lateral)
+            if abs(point.x)>1500 or abs(point.y)>1120:continue
+            distance=aux.dist(ball,point)
+            if not 450<distance<1350 or (point.x-ball.x)*sign<200:continue
+            direction=(point-ball).unity();body=point+direction*95
+            flight=ball_arrival(distance)
+            # Sender can prepare while the receiver starts running. Limit the
+            # amount of waiting so a "lead pass" doesn't become a long relocation.
+            if receiver_arrival(receiver,body)>flight+.7:continue
+            margin=lane_margin(field,ball,point,distance/flight)
+            if margin<210 or lane_margin(field,current,body,1000)<210:continue
+            _,shot=shot_window(field,point)
+            clearance=min((aux.dist(point,e.get_pos()) for e in field.active_enemies(True)),default=2000)
+            if clearance<250:continue
+            score=(point.x-ball.x)*sign*.35+min(shot,400)*.5+min(margin,500)*.25-aux.dist(current,body)*.18
+            candidates.append((score,point))
+    return max(candidates,key=lambda item:item[0])[1] if candidates else None
+
+
 class PassPlan:
     """Lock sender/receiver until reception, interception or timeout."""
-    def __init__(self,sender,receiver,point,ball,now):
+    def __init__(self,sender,receiver,point,ball,now,lead=False):
         self.sender=sender;self.receiver=receiver;self.point=point;self.origin=ball
         self.started=now;self.launched=None;self.phase='prepare';self.contacts=0
+        self.lead=lead;self.flight_time=ball_arrival(aux.dist(ball,point))
     def update(self,field,bots,now):
         sender=next((b for b in bots if b.r_id==self.sender),None)
         receiver=next((b for b in bots if b.r_id==self.receiver),None)
@@ -66,7 +122,16 @@ class PassPlan:
             else:
                 ready=(aux.dist(receiver.get_pos(),self.point)<80 and receiver.get_vel().mag()<180
                        and abs(aux.wind_down_angle(receiver.get_angle()-(ball-receiver.get_pos()).arg()))<.18)
-                self.phase='kick' if ready and lane_margin(field,ball,self.point,1800)>165 else 'prepare'
+                if self.lead:
+                    direction=(self.point-ball).unity()
+                    body=self.point+direction*95
+                    aligned=abs(aux.wind_down_angle(receiver.get_angle()-(ball-receiver.get_pos()).arg()))<.35
+                    run=(body-receiver.get_pos()).unity();velocity=receiver.get_vel()
+                    moving=velocity.x*run.x+velocity.y*run.y>=350
+                    ready=(aligned and (moving or aux.dist(receiver.get_pos(),body)<80)
+                           and receiver_arrival(receiver,body)<=self.flight_time-.12)
+                speed=aux.dist(ball,self.point)/self.flight_time if self.lead else 1800
+                self.phase='kick' if ready and lane_margin(field,ball,self.point,speed)>165 else 'prepare'
         if self.launched is not None:
             if any(aux.dist(e.get_pos(),ball)<125 for e in field.active_enemies(True)):return 'intercepted'
             touching=aux.dist(receiver.get_pos(),ball)<135 and moved>250

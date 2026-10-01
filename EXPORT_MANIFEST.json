@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "4b2ef7d89ad3b2aa59bb27e7bfa91fd866a08700",
+    "StrategyTemplate": "c63d91d37f824c9cb9d1469a0f1bc9dcb9ae0844",
     "PAcmaCS": "963dc97c695e9ea7afff930c6e7e063013b8a912"
   },
   "files": [
@@ -290,6 +290,7 @@
     "StrategyTemplate/mypy.ini",
     "StrategyTemplate/requirements.txt",
     "StrategyTemplate/tests/test_ball_approach.py",
+    "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
     "StrategyTemplate/tests/test_tactics.py",
     "TASKS.md",
@@ -300,6 +301,7 @@
     "config/game-controller/ssl-game-controller.yaml",
     "docs/FIX_APPROACH.md",
     "docs/GAME_02.md",
+    "docs/GAME_03.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LIVE_MATCH.md",
     "docs/TEAM_GIT.md",

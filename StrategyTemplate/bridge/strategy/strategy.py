@@ -4,7 +4,7 @@ from math import pi, sqrt
 from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
-from bridge.strategy.tactics import lane_margin, shot_window, support_point, PassPlan
+from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, PassPlan, ROLL_DECEL
 
 
 def segment_distance(p, a, b):
@@ -239,27 +239,34 @@ class GroundKick(Action):
 
 class ReceivePass(Action):
     """Meet the rolling ball with the front plate, without auto-kicking it."""
-    def __init__(self,landing,origin):
-        self.landing=landing;self.origin=origin
+    def __init__(self,landing,origin,lead=False,preparing=False):
+        self.landing=landing;self.origin=origin;self.lead=lead;self.preparing=preparing
     def target(self,field):
         ball=field.ball.get_pos();direction=(self.landing-self.origin).unity()
         speed=field.ball.get_vel()
         # grSim ground passes slow sharply. Meet their observed stopping point
         # instead of waiting beyond it at the original opening position.
         intercept=ball+speed*min(.4,speed.mag()/5000)
-        if speed.mag()<100:intercept=ball
+        if self.lead:
+            # Run to the locked rendezvous, shortening it only if measured ball
+            # energy cannot reach there. Do not chase a constantly moving aim.
+            remaining=max(0,(self.landing-ball).x*direction.x+(self.landing-ball).y*direction.y)
+            roll=speed.mag()**2/(2*ROLL_DECEL)
+            intercept=self.landing if self.preparing or roll>=remaining else ball+direction*roll
+        if speed.mag()<100 and not self.preparing:intercept=ball
         return intercept+direction*95,(-direction).arg()
     def use_behavior_of(self,domain,values):
         target,angle=self.target(domain.field)
-        if aux.dist(domain.robot.get_pos(),target)>430:return [Actions.GoToPoint(target,angle)]
+        if not self.lead and aux.dist(domain.robot.get_pos(),target)>430:return [Actions.GoToPoint(target,angle)]
         return []
     def behavior(self,domain,values):
         target,angle=self.target(domain.field)
         values.angle=angle;values.auto_kick=0;values.kick_forward=False
         error=target-domain.robot.get_pos()
-        if error.mag()>430:return
+        if not self.lead and error.mag()>430:return
         velocity=error*5-domain.robot.get_vel()*.3
-        if velocity.mag()>800:velocity=velocity.unity()*800
+        limit=1000 if self.lead else 800
+        if velocity.mag()>limit:velocity=velocity.unity()*limit
         if not legal_contact_point(domain.field,domain.robot,domain.robot.get_pos()+velocity*.1):
             velocity=aux.Point(0,0)
         values.vel=velocity
@@ -439,24 +446,25 @@ class Strategy:
                         support=[b for b in players if b.r_id!=best.r_id]
                     self.pass_plan=None;self.pass_cooldown=now+1.5
             if self.pass_plan is None and support and clearance<190 and now>self.pass_cooldown:
-                receiver=support[0];point=support_point(field,receiver)
+                receiver=support[0];point=lead_point(field,receiver);lead=point is not None
+                if point is None:point=support_point(field,receiver)
                 if (450<aux.dist(ball,point)<2600 and lane_margin(field,ball,point,1800)>165
                         and (point.x-ball.x)*attack_sign>-150):
-                    self.pass_plan=PassPlan(best.r_id,receiver.r_id,point,ball,now)
+                    self.pass_plan=PassPlan(best.r_id,receiver.r_id,point,ball,now,lead=lead)
                     self.pass_events['attempts']+=1
                     self.pass_plan.update(field,players,now)
             if self.pass_plan:
-                plan=self.pass_plan;self.phase='pass-'+plan.phase;self.decision='pass'
+                plan=self.pass_plan;self.phase=('lead-pass-' if plan.lead else 'pass-')+plan.phase;self.decision='pass'
                 sender=next(b for b in players if b.r_id==plan.sender)
                 receiver=next(b for b in players if b.r_id==plan.receiver)
                 if plan.launched is not None:
                     actions[sender.r_id]=NoTouch(self.go(field,aux.Point(max(-1500,min(1500,plan.origin.x-attack_sign*350)), -900 if plan.origin.y>=0 else 900)))
-                    actions[receiver.r_id]=ReceivePass(plan.point,plan.origin)
+                    actions[receiver.r_id]=ReceivePass(plan.point,plan.origin,lead=plan.lead)
                 else:
                     direction=(plan.point-ball).unity()
                     pass_target=plan.point-direction*85
                     actions[sender.r_id]=GroundKick(pass_target,6,plan.phase=='kick',True)
-                    actions[receiver.r_id]=self.go(field,plan.point)
+                    actions[receiver.r_id]=ReceivePass(plan.point,plan.origin,lead=True,preparing=True) if plan.lead else self.go(field,plan.point)
                 self.attacker=plan.sender
                 field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: {self.phase} {self.pass_events}')
                 return actions
