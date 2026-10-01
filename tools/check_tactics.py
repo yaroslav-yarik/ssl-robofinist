@@ -1,0 +1,65 @@
+"""Targeted GAME-02 grSim acceptance checks; exclusive simulation owner."""
+import sys,os,time,signal,subprocess,json,math,fcntl,argparse
+from pathlib import Path
+from train import ROOT,assert_idle,stop,send,grSim_Packet,SSL_WrapperPacket,code_version
+import zmq
+
+def run():
+    lock=open(ROOT/'.training.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);assert_idle()
+    out=ROOT/'runs'/time.strftime('%Y%m%d-%H%M%S-tactics');out.mkdir()
+    cases=[('keeper-angle',(700,0),[(-2050,0,0),(490,0,0),(-700,850,0)],[(2050,170,180),(-500,1100,180),(-500,-1100,180)]),
+           ('keeper-exit',(-1500,450),[(-2050,0,0),(-700,-1000,0),(-700,1000,0)],[(2050,0,180),(500,1000,180),(500,-1000,180)]),
+           ('pass-pressure',(200,0),[(-2050,0,0),(30,0,0),(1100,850,223)],[(2050,0,180),(900,0,180),(1100,-400,180)])]
+    ap=argparse.ArgumentParser();ap.add_argument('--scenario');args=ap.parse_args()
+    if args.scenario:cases=[c for c in cases if c[0]==args.scenario]
+    if not cases:raise ValueError('unknown scenario')
+    ctx=zmq.Context();vision=ctx.socket(zmq.SUB);vision.setsockopt(zmq.SUBSCRIBE,b'');vision.connect('tcp://127.0.0.1:4242')
+    tele=ctx.socket(zmq.SUB);tele.setsockopt(zmq.SUBSCRIBE,b'');tele.connect('ipc:///tmp/ether.telemetry.xpub');results=[]
+    for name,ball,blue,yellow in cases:
+        stop();p=grSim_Packet();p.replacement.ball.x=ball[0]/1000;p.replacement.ball.y=ball[1]/1000;p.replacement.ball.vx=0;p.replacement.ball.vy=0
+        for color,robots in [(False,blue),(True,yellow)]:
+            for i,(x,y,a) in enumerate(robots):
+                b=p.replacement.robots.add();b.id=i;b.yellowteam=color;b.turnon=True;b.x=x/1000;b.y=y/1000;b.dir=a
+        send(p)
+        for s in [vision,tele]:
+            while s.poll(0):s.recv()
+        log=open(out/(name+'.log'),'w');runner=subprocess.Popen([str(ROOT/'StrategyTemplate/.venv/bin/python'),'main.py','--blue','adaptive','--yellow','none'],cwd=ROOT/'StrategyTemplate',env=dict(os.environ,DEBUG_MODE='True',DEBUG_GAME_STATE='RUN'),stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+        begin=time.monotonic();end=begin+20;record={'scenario':name,'ball_path_mm':0,'goal':False,'keeper_furthest_x':-3000,'max_ball_speed':0,'tactics':[],'samples':[],'code':code_version()};previous=None;next_sample=0
+        try:
+            while time.monotonic()<end:
+                if runner.poll() is not None:raise RuntimeError('strategy exited')
+                if tele.poll(0):
+                    d=tele.recv_json();v=d.get('TACTICS')
+                    if v and (not record['tactics'] or record['tactics'][-1]!=v):record['tactics'].append(v)
+                if not vision.poll(10):continue
+                packet=SSL_WrapperPacket.FromString(vision.recv())
+                if not packet.HasField('detection'):continue
+                det=packet.detection
+                for b in det.robots_blue:
+                    if b.robot_id==0:record['keeper_furthest_x']=max(record['keeper_furthest_x'],b.x)
+                if not det.balls:continue
+                b=det.balls[0];now=time.monotonic()
+                if now-begin<1:previous=None;continue
+                if previous:
+                    dt=det.t_capture-previous[2];ds=math.hypot(b.x-previous[0],b.y-previous[1])
+                    if .002<dt<.2 and ds<500:
+                        record['ball_path_mm']+=ds;record['max_ball_speed']=max(record['max_ball_speed'],ds/dt/1000)
+                previous=(b.x,b.y,det.t_capture)
+                if b.x>2272 and abs(b.y)<378:record['goal']=True
+                if now>=next_sample:
+                    record['samples'].append({'t':now-begin,'ball':[b.x,b.y],'robots':[[r.robot_id,r.x,r.y,r.orientation] for r in det.robots_blue]});next_sample=now+.1
+        finally:
+            if runner.poll() is None:
+                os.killpg(runner.pid,signal.SIGINT)
+                try:runner.wait(timeout=4)
+                except subprocess.TimeoutExpired:os.killpg(runner.pid,signal.SIGKILL);runner.wait()
+            stop();log.close()
+        results.append(record);(out/'results.json').write_text(json.dumps(results,indent=2));print({k:v for k,v in record.items() if k not in ['tactics','samples','code']},record['tactics'][-3:],flush=True)
+    vision.close();tele.close();ctx.term();print(out)
+    failures=[]
+    for record in results:
+        if record['scenario']=='keeper-angle' and not record['goal']:failures.append('keeper-angle: no goal')
+        if record['scenario']=='keeper-exit' and (record['keeper_furthest_x']<-1850 or record['ball_path_mm']<1000):failures.append('keeper-exit: no clear')
+        if record['scenario']=='pass-pressure' and not any("'received': 1" in t for t in record['tactics']):failures.append('pass-pressure: no confirmed reception')
+    if failures:raise SystemExit('\n'.join(failures))
+if __name__=='__main__':run()

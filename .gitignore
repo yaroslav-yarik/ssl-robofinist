@@ -1,0 +1,13 @@
+PAcmaCS/venv/
+StrategyTemplate/.venv/
+.runtime/
+.team/
+runs/
+logs/
+*.log
+*.pyc
+__pycache__/
+.env
+.training.lock
+.runner-*.lock
+node_modules/

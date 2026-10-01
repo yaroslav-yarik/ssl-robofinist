@@ -1,0 +1,135 @@
+"""Continuous simulator drill with bounded logs and source reloads (not a referee)."""
+import argparse,fcntl,hashlib,json,logging,math,os,random,signal,subprocess,time
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+import zmq
+from train import ROOT,assert_idle,send,stop,grSim_Packet,SSL_WrapperPacket
+
+
+def source_hash():
+    root=ROOT/'StrategyTemplate'
+    h=hashlib.sha256()
+    for p in sorted([root/'main.py',root/'.env',*list((root/'bridge').rglob('*.py'))]):
+        if p.exists():h.update(str(p.relative_to(root)).encode());h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def reset_round(rng):
+    robots=[(False,0,-2050,0,0),(False,1,-700,-800,0),(False,2,-700,800,0),
+            (True,0,2050,0,180),(True,1,700,-800,180),(True,2,700,800,180)]
+    while True:
+        x,y=rng.uniform(-1400,1400),rng.uniform(-1000,1000)
+        if all(math.hypot(x-r[2],y-r[3])>250 for r in robots):break
+    p=grSim_Packet();p.replacement.ball.x=x/1000;p.replacement.ball.y=y/1000
+    p.replacement.ball.vx=0;p.replacement.ball.vy=0
+    for yellow,i,rx,ry,angle in robots:
+        b=p.replacement.robots.add();b.id=i;b.yellowteam=yellow;b.turnon=True
+        b.x=rx/1000;b.y=ry/1000;b.dir=angle
+    stop();send(p)
+    return [x,y]
+
+
+def end_runner(runner):
+    if runner is not None and runner.poll() is None:
+        os.killpg(runner.pid,signal.SIGINT)
+        try:runner.wait(timeout=4)
+        except subprocess.TimeoutExpired:os.killpg(runner.pid,signal.SIGKILL);runner.wait()
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--blue',choices=['adaptive','baseline'],default='adaptive')
+    ap.add_argument('--yellow',choices=['adaptive','baseline'],default='baseline')
+    ap.add_argument('--seed',type=int,default=42)
+    ap.add_argument('--stall-seconds',type=float,default=15)
+    ap.add_argument('--round-seconds',type=float,default=90)
+    ap.add_argument('--duration',type=float,default=0,help='0 means unlimited')
+    args=ap.parse_args()
+    if args.stall_seconds<=0 or args.round_seconds<=0 or args.duration<0:ap.error('invalid duration')
+    runtime=ROOT/'.runtime';runtime.mkdir(exist_ok=True)
+    lock=open(ROOT/'.training.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    assert_idle()
+    (runtime/'demo.pid').write_text(str(os.getpid())+'\n')
+    (runtime/'demo-info.json').write_text(json.dumps({'pid':os.getpid(),'service':'robocup-ssl-demo.service','started':time.strftime('%Y-%m-%d %H:%M:%S'),'log':str(runtime/'live-match.log'),'duration':'unlimited'},indent=2))
+    log=logging.getLogger('live');log.setLevel(logging.INFO)
+    handler=RotatingFileHandler(runtime/'live-match.log',maxBytes=1_000_000,backupCount=3)
+    handler.setFormatter(logging.Formatter('%(asctime)s %(message)s'));log.addHandler(handler)
+    ctx=zmq.Context();vision=ctx.socket(zmq.SUB);vision.setsockopt(zmq.SUBSCRIBE,b'')
+    vision.setsockopt(zmq.CONFLATE,1);vision.connect('tcp://127.0.0.1:4242')
+    state={'pid':os.getpid(),'mode':'debug-run-demo','blue':args.blue,'yellow':args.yellow,
+           'round':0,'goals_blue':0,'goals_yellow':0,'outs':0,'stalls':0,'timed_resets':0,'reloads':0,'running':True}
+    runner=None;stream=None;rng=random.Random(args.seed);owned=False
+    start=time.monotonic();last_frame=start;next_state=0;next_hash=0;digest=source_hash()
+    anchor=None;last_progress=start;round_start=start;last_ball_seen=start;robot_cache={}
+    def publish():
+        state['updated_at']=time.strftime('%Y-%m-%d %H:%M:%S')
+        tmp=runtime/'live-match.json.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(runtime/'live-match.json')
+    def new_round(reason,restart=False):
+        nonlocal runner,stream,owned,anchor,last_progress,round_start
+        if restart:
+            end_runner(runner)
+            if stream:stream.close()
+            assert_idle()
+        state['ball_start_mm']=reset_round(rng)
+        if runner is None or restart:
+            stream=open(runtime/'live-strategy.log','w')
+            env=dict(os.environ,DEBUG_MODE='True',DEBUG_GAME_STATE='RUN',POLARITY='1',IS_SIMULATOR_USED='True')
+            runner=subprocess.Popen([str(ROOT/'StrategyTemplate/.venv/bin/python'),'main.py','--blue',args.blue,'--yellow',args.yellow],
+                                    cwd=ROOT/'StrategyTemplate',env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+            owned=True
+        state['runner_pid']=runner.pid;state['source_sha256']=digest
+        state['round']+=1;state['last_reset_reason']=reason
+        anchor=None;round_start=last_progress=time.monotonic()
+        log.info('ROUND %s %s ball=%s',state['round'],reason,state['ball_start_mm']);publish()
+    def interrupt(signum,frame):raise KeyboardInterrupt
+    signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGTERM,interrupt)
+    try:
+        new_round('start')
+        while args.duration==0 or time.monotonic()-start<args.duration:
+            now=time.monotonic()
+            if runner.poll() is not None:raise RuntimeError('strategy exited; see .runtime/live-strategy.log')
+            if now>=next_hash:
+                current=source_hash();next_hash=now+3
+                if current!=digest:
+                    digest=current;state['reloads']+=1;new_round('source-change',restart=True);continue
+            if not vision.poll(100):
+                if now-last_frame>3:raise RuntimeError('vision missing for 3 seconds')
+                continue
+            packet=SSL_WrapperPacket.FromString(vision.recv())
+            if not packet.HasField('detection'):continue
+            last_frame=time.monotonic();d=packet.detection
+            for color,bots in [('blue',d.robots_blue),('yellow',d.robots_yellow)]:
+                for r in bots:robot_cache[(color,r.robot_id)]=(last_frame,{'id':r.robot_id,'x':r.x,'y':r.y})
+            state['robots']={color:[v for (c,i),(ts,v) in robot_cache.items() if c==color and last_frame-ts<1]
+                             for color in ('blue','yellow')}
+            if not d.balls:
+                if last_frame-last_ball_seen>args.stall_seconds:
+                    state['stalls']+=1;new_round('ball-missing')
+                continue
+            last_ball_seen=last_frame
+            b=d.balls[0];ball=[b.x,b.y];state['ball_mm']=ball
+            # Ignore queued observations immediately after a teleport.
+            if now-round_start<1:continue
+            if anchor is None or math.dist(ball,anchor)>80:
+                anchor=ball;last_progress=now
+            reason=None
+            if abs(b.x)>2272 or abs(b.y)>1522:
+                if abs(b.x)>2272 and abs(b.y)<378:
+                    color='blue' if b.x>0 else 'yellow';state['goals_'+color]+=1;reason='goal-'+color
+                else:state['outs']+=1;reason='out'
+            elif now-last_progress>args.stall_seconds:
+                state['stalls']+=1;reason='stall'
+            elif now-round_start>args.round_seconds:
+                state['timed_resets']+=1;reason='round-limit'
+            if reason:new_round(reason)
+            if now>=next_state:
+                state['round_elapsed_s']=round(now-round_start,1);publish();next_state=now+1
+    except KeyboardInterrupt:pass
+    except Exception as exc:
+        state['error']=str(exc);log.exception('demo failed');raise
+    finally:
+        if owned:end_runner(runner);stop()
+        if stream:stream.close()
+        state['running']=False;publish();vision.close();ctx.term();lock.close()
+
+if __name__=='__main__':main()

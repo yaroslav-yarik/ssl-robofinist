@@ -1,0 +1,6 @@
+{
+  "version": "1.2.0",
+  "dependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

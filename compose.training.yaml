@@ -1,0 +1,10 @@
+services:
+  game-controller:
+    image: robocupssl/ssl-game-controller@sha256:2687e35187dd40620affb86264d9fcf520296e2d5791d88f0ee236dac0a508d2
+    container_name: robocup-ssl-game-controller
+    network_mode: host
+    user: "${SSL_UID}:${SSL_GID}"
+    command: ["-address", "localhost:8081"]
+    volumes:
+      - ./config/game-controller:/config
+      - ./.runtime/game-controller/data:/data

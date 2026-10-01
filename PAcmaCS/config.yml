@@ -1,0 +1,38 @@
+serviz:
+
+telsink:
+  log_format_version: 1
+  log_path: logs/
+
+transnet:
+  api_version: 2
+  s_vision_fan_url: tcp://*:4242
+  s_game_controller_fan_url: tcp://*:4243
+  s_tracker_fan_url: ipc:///tmp/transnet.tracker
+  s_signals_ctrl_url: ipc:///tmp/transnet.signals.ctrl
+  s_draw_ctrl_url: ipc:///tmp/transnet.draw.ctrl
+  s_telemetry_ctrl_url: ipc:///tmp/transnet.telemetry.ctrl
+  s_geometry_ctrl_url: ipc:///tmp/transnet.geometry.ctrl
+
+control_decoder:
+  api_version: 2
+  s_control_sink_url: tcp://*:5051
+  fb2_ip_low: "10.0.120.211"
+  fb2_ip_high: "10.0.120.210"
+  fb2_port: 10000
+  fb4_ip_low: "10.0.120.220"
+  fb4_ip_high: "10.0.120.221"
+  fb4_port: 10000
+
+ether:
+  api_version: 3
+  s_draw_pub_url: ipc:///tmp/ether.draw.xpub
+  s_draw_sub_url: ipc:///tmp/ether.draw.xsub
+  s_telemetry_pub_url: ipc:///tmp/ether.telemetry.xpub
+  s_telemetry_sub_url: ipc:///tmp/ether.telemetry.xsub
+  s_signals_pub_url: ipc:///tmp/ether.signals.xpub
+  s_signals_sub_url: ipc:///tmp/ether.signals.xsub
+  s_geometry_pub_url: ipc:///tmp/ether.geometry.xpub
+  s_geometry_sub_url: ipc:///tmp/ether.geometry.xsub
+  phantom_suffix: ".phantom"
+  monitor_suffix: ".monitor"
