@@ -83,3 +83,25 @@ class ShapeTests(unittest.TestCase):
                 defender=next(i for i,role in s.roles.items() if role=='defender')
                 gap=(actions[attacker].target_pos.x-actions[defender].target_pos.x)*sign
                 self.assertGreaterEqual(gap,350)
+
+    def test_defender_stays_in_own_half_even_when_ball_is_forward(self):
+        for color,sign in [(const.Color.BLUE,1),(const.Color.YELLOW,-1)]:
+            f=field(color);f.ball._pos=aux.Point(sign*1400,300)
+            self.assertLessEqual(defender_point(f).x*sign,-650)
+
+    def test_recovering_deep_ball_keeps_other_player_forward(self):
+        for color,sign in [(const.Color.BLUE,1),(const.Color.YELLOW,-1)]:
+            f=field(color);f.ball._pos=aux.Point(-sign*1050,100)
+            for e in f.enemies[:3]:e._pos=aux.Point(sign*1000,-1200)
+            f.allies[1]._pos=aux.Point(-sign*900,100);f.allies[2]._pos=aux.Point(sign*800,100)
+            s=Strategy();s.pass_cooldown=1e20;actions=s.process(f)
+            self.assertEqual(s.roles[1],'defender');self.assertEqual(s.roles[2],'attacker')
+            self.assertGreaterEqual(actions[2].target_pos.x*sign,650)
+
+    def test_keeper_cover_spreads_roles_across_halves(self):
+        f=field();f.ball._pos=aux.Point(-2200,100)
+        s=Strategy();actions=s.process(f)
+        attacker=next(i for i,role in s.roles.items() if role=='attacker')
+        defender=next(i for i,role in s.roles.items() if role=='defender')
+        self.assertGreaterEqual(actions[attacker].target_pos.x,650)
+        self.assertLessEqual(actions[defender].target_pos.x,-650)

@@ -33,8 +33,14 @@ MAX_PASS_LENGTH = const.FIELD_DX  # Half of the full 4500 mm field.
 
 def defender_point(field):
     ball=field.ball.get_pos();sign=-field.polarity
-    x=max(-1500,min(1500,ball.x-sign*650))
-    return aux.Point(x,max(-500,min(500,ball.y*.45)))
+    x=sign*max(-1450,min(-650,ball.x*sign-1200))
+    return aux.Point(x,max(-400,min(400,ball.y*.35)))
+
+
+def forward_point(field):
+    ball=field.ball.get_pos();sign=-field.polarity
+    x=sign*max(650,min(1250,ball.x*sign+1100))
+    return aux.Point(x,max(-450,min(450,ball.y*.35)))
 
 
 def support_point(field, receiver):

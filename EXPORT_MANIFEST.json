@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "d1596b069bfa12cd04d3487a31f986cae6d7b9d8",
+    "StrategyTemplate": "d7445277ad65b5e47c0e02e4bc1ac4e83864e4b5",
     "PAcmaCS": "963dc97c695e9ea7afff930c6e7e063013b8a912"
   },
   "files": [
@@ -304,6 +304,7 @@
     "docs/GAME_02.md",
     "docs/GAME_03.md",
     "docs/GAME_04.md",
+    "docs/GAME_05.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LIVE_MATCH.md",
     "docs/TEAM_GIT.md",

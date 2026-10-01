@@ -4,7 +4,7 @@ from math import pi, sqrt
 from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
-from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point
+from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
 
 def segment_distance(p, a, b):
@@ -480,9 +480,7 @@ class Strategy:
             if self.profile=="adaptive":
                 front=max(players,key=lambda b:b.get_pos().x*attack_sign)
                 back=defender_point(field)
-                forward=aux.Point(max(-1500,min(1500,back.x+attack_sign*450)),back.y)
-                if (forward.x-back.x)*attack_sign<350:
-                    back=aux.Point(forward.x-attack_sign*450,back.y)
+                forward=forward_point(field)
                 for b in players:
                     self.roles[b.r_id]="attacker" if b is front else "defender"
                     actions[b.r_id]=self.go(field,forward if b is front else back)
@@ -503,8 +501,11 @@ class Strategy:
         if self.restart_kicker is not None and not self.restart_released:
             best=next((b for b in eligible if b.r_id==self.restart_kicker),best)
         self.attacker = best.r_id
-        self.roles[best.r_id]="attacker"
+        deep_defence=self.profile=="adaptive" and state==const.State.RUN and ball.x*attack_sign<-450
+        self.roles[best.r_id]="defender" if deep_defence else "attacker"
         support = [b for b in players if b.r_id != best.r_id]
+        if deep_defence:
+            for b in support:self.roles[b.r_id]="attacker"
         self.phase = "attack" if ball.x*attack_sign > -500 else "defend"
         target = field.enemy_goal.center
         self.decision = "shoot"
@@ -521,7 +522,7 @@ class Strategy:
                 self.pass_plan=None;self.pass_cooldown=now+.7
                 self.phase="contest-block";self.decision="block"
                 actions[best.r_id]=BlockShot(ball+(field.ally_goal.center-ball).unity()*150)
-                for b in support:actions[b.r_id]=self.go(field,defender_point(field))
+                for b in support:actions[b.r_id]=self.go(field,forward_point(field) if deep_defence else defender_point(field))
                 field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.phase} roles={self.roles}")
                 return actions
             target,clearance=shot_window(field)
@@ -534,7 +535,7 @@ class Strategy:
                         self.attacker=self.pass_plan.receiver
                         best=next(b for b in players if b.r_id==self.attacker)
                         support=[b for b in players if b.r_id!=best.r_id]
-                        for b in players:self.roles[b.r_id]="attacker" if b is best else "defender"
+                        for b in players:self.roles[b.r_id]=("defender" if b is best else "attacker") if deep_defence else ("attacker" if b is best else "defender")
                     self.pass_plan=None;self.pass_cooldown=now+1.5
             if self.pass_plan is None and support and clearance<190 and now>self.pass_cooldown:
                 receiver=support[0];point=lead_point(field,receiver);lead=point is not None
@@ -571,7 +572,7 @@ class Strategy:
         else:self.aims[best.r_id]=(now,target,ball)
         actions[best.r_id] = self.kick(target,precise=self.profile=='adaptive' and self.decision=='shoot')
         for b in support:
-            point=defender_point(field) if self.profile=='adaptive' else aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800)
+            point=(forward_point(field) if deep_defence else defender_point(field)) if self.profile=='adaptive' else aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800)
             actions[b.r_id]=self.go(field,point)
         if self.restart_released and self.restart_kicker is not None:
             actions[self.restart_kicker]=NoTouch(actions[self.restart_kicker])

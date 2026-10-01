@@ -88,8 +88,9 @@ class MatchTests(unittest.TestCase):
         f=field();f.ball._pos=aux.Point(-1752,300)
         actions=Strategy().process(f)
         self.assertIsInstance(actions[f.gk_id],GroundKick)
-        for b in f.allies[1:3]:
-            self.assertLess(actions[b.r_id].target_pos.x,0)
+        points=[actions[b.r_id].target_pos.x for b in f.allies[1:3]]
+        self.assertLess(min(points),0)
+        self.assertGreater(max(points),0)
     def test_side_keeper_and_allowed_count(self):
         f=field();f.set_referee_meta({"blue_positive":True,"blue_keeper":2,"yellow_keeper":1,"blue_allowed":2})
         self.assertEqual(f.polarity,1);self.assertEqual(f.ally_goal.center.x,2250)
