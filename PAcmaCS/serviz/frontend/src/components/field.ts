@@ -498,6 +498,8 @@ function drawField(fieldSvg: SVGSVGElement, cfg: FieldConfig): void {
   field.setAttribute("width", String(cfg.width + cfg.borderSize * 2));
   field.setAttribute("height", String(cfg.height + cfg.borderSize * 2));
   field.setAttribute("fill", fieldColor);
+  field.setAttribute("stroke", "#c4cbd4");
+  field.setAttribute("stroke-width", "20");
   fieldSvg.appendChild(field);
 
   const boarder_rect = document.createElementNS(svgNS, "rect");

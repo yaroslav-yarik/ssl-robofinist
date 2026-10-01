@@ -4,6 +4,7 @@ from math import pi, sqrt
 from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
+from bridge.strategy.trajectory import BOARDS_ENABLED, BOARD_MARGIN, predict_ball, project_ball
 from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
 
@@ -19,6 +20,8 @@ def lane_clear(field, a, b):
 
 
 def legal_contact_point(field, robot, point):
+    if BOARDS_ENABLED and (abs(point.x)>const.FIELD_DX+BOARD_MARGIN-const.ROBOT_R
+                           or abs(point.y)>const.FIELD_DY+BOARD_MARGIN-const.ROBOT_R):return False
     # The marked playing area is surrounded by 300mm of grSim runoff.
     # Bodies may enter that strip to get behind a ball on the painted line.
     if abs(point.x)>const.FIELD_DX+180 or abs(point.y)>const.FIELD_DY+180:
@@ -294,13 +297,13 @@ class ReceivePass(Action):
         speed=field.ball.get_vel()
         # grSim ground passes slow sharply. Meet their observed stopping point
         # instead of waiting beyond it at the original opening position.
-        intercept=ball+speed*min(.4,speed.mag()/5000)
+        intercept=predict_ball(field,min(.4,speed.mag()/5000))
         if self.lead:
             # Run to the locked rendezvous, shortening it only if measured ball
             # energy cannot reach there. Do not chase a constantly moving aim.
             remaining=max(0,(self.landing-ball).x*direction.x+(self.landing-ball).y*direction.y)
             roll=speed.mag()**2/(2*ROLL_DECEL)
-            intercept=self.landing if self.preparing or roll>=remaining else ball+direction*roll
+            intercept=self.landing if self.preparing or roll>=remaining else predict_ball(field,min(2,speed.mag()/ROLL_DECEL))
         if speed.mag()<100 and not self.preparing:intercept=ball
         return intercept+direction*95,(-direction).arg()
     def use_behavior_of(self,domain,values):
@@ -432,12 +435,12 @@ class Strategy:
             if self.profile=="adaptive":
                 y=max(-480,min(480,ball.y))
                 if vx*field.polarity>100:
-                    goal_time=(own-ball.x)/vx
-                    goal_y=ball.y+field.ball.get_vel().y*goal_time
-                    intercept_time=(gx-ball.x)/vx
-                    incoming=(0<goal_time<3 and abs(goal_y)<const.GOAL_DY/2+const.BALL_R)
-                    if incoming and intercept_time>0:
-                        y=max(-480,min(480,ball.y+field.ball.get_vel().y*intercept_time))
+                    goal_projection=project_ball(field,own)
+                    keeper_projection=project_ball(field,gx)
+                    incoming=(goal_projection is not None and 0<goal_projection[0]<3
+                              and abs(goal_projection[1])<const.GOAL_DY/2+const.BALL_R)
+                    if incoming and keeper_projection is not None:
+                        y=max(-480,min(480,keeper_projection[1]))
                 actions[keeper.r_id]=KeeperTrack(aux.Point(gx,y))
             else:
                 if vx*field.polarity>100:
@@ -492,7 +495,7 @@ class Strategy:
         eligible = [b for b in players if not (self.restart_released and b.r_id==self.restart_kicker)]
         if not eligible:
             return actions
-        predict = ball + field.ball.get_vel()*.18
+        predict = predict_ball(field,.18)
         cost = lambda b: aux.dist(b.get_pos(),predict)/1000 + abs(aux.wind_down_angle((predict-b.get_pos()).arg()-b.get_angle()))*.12
         best = min(eligible, key=cost if self.profile=="adaptive" else lambda b: aux.dist(b.get_pos(),ball))
         current = next((b for b in eligible if b.r_id==self.attacker),None)

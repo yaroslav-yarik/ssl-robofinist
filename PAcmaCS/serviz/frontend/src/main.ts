@@ -1,4 +1,5 @@
 import "./socketManager";
+import "./scoreboard";
 import { GoldenLayout, LayoutConfig } from "golden-layout";
 import "./styles.css";
 import { loadComponents } from "./loadComponents.ts";

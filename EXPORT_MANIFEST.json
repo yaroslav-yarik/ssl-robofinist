@@ -1,7 +1,7 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "d7445277ad65b5e47c0e02e4bc1ac4e83864e4b5",
-    "PAcmaCS": "963dc97c695e9ea7afff930c6e7e063013b8a912"
+    "StrategyTemplate": "407a87b3f68efa71efc775fe2186942dc470a8c7",
+    "PAcmaCS": "c28d0ee94c7420f56ab00886d857663dc1d3900e"
   },
   "files": [
     ".github/pull_request_template.md",
@@ -111,6 +111,7 @@
     "PAcmaCS/serviz/frontend/src/loadComponents.ts",
     "PAcmaCS/serviz/frontend/src/main.ts",
     "PAcmaCS/serviz/frontend/src/robotSkin.ts",
+    "PAcmaCS/serviz/frontend/src/scoreboard.ts",
     "PAcmaCS/serviz/frontend/src/socketManager.ts",
     "PAcmaCS/serviz/frontend/src/styles.css",
     "PAcmaCS/strategy_runner/main.py",
@@ -283,6 +284,7 @@
     "StrategyTemplate/bridge/strategy/safety.py",
     "StrategyTemplate/bridge/strategy/strategy.py",
     "StrategyTemplate/bridge/strategy/tactics.py",
+    "StrategyTemplate/bridge/strategy/trajectory.py",
     "StrategyTemplate/environment/__init__.py",
     "StrategyTemplate/environment/default.env",
     "StrategyTemplate/environment/setup_environment.py",
@@ -290,6 +292,7 @@
     "StrategyTemplate/mypy.ini",
     "StrategyTemplate/requirements.txt",
     "StrategyTemplate/tests/test_ball_approach.py",
+    "StrategyTemplate/tests/test_boards.py",
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
     "StrategyTemplate/tests/test_shape.py",
@@ -300,6 +303,7 @@
     "compose.training.yaml",
     "config/game-controller/engine.yaml",
     "config/game-controller/ssl-game-controller.yaml",
+    "docs/BOARDS_SCORE.md",
     "docs/FIX_APPROACH.md",
     "docs/GAME_02.md",
     "docs/GAME_03.md",
@@ -315,7 +319,9 @@
     "docs/research/STRATEGY_PLAN.md",
     "docs/research/TEAMS.md",
     "docs/reviews/ZCODE_BENCHMARK.md",
+    "tools/arena.py",
     "tools/check_ball_approach.py",
+    "tools/check_boards.py",
     "tools/check_shape.py",
     "tools/check_tactics.py",
     "tools/demo.py",
@@ -325,6 +331,7 @@
     "tools/scenarios/scenario_runner.py",
     "tools/scenarios/summarize.py",
     "tools/team_export.py",
+    "tools/tests/test_arena.py",
     "tools/train.py",
     "tools/verify_referee.py"
   ]

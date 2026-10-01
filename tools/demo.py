@@ -4,6 +4,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import zmq
 from train import ROOT,assert_idle,send,stop,grSim_Packet,SSL_WrapperPacket
+from arena import arena_event
 
 
 def source_hash():
@@ -58,23 +59,36 @@ def main():
     ctx=zmq.Context();vision=ctx.socket(zmq.SUB);vision.setsockopt(zmq.SUBSCRIBE,b'')
     vision.setsockopt(zmq.CONFLATE,1);vision.connect('tcp://127.0.0.1:4242')
     state={'pid':os.getpid(),'mode':'debug-run-demo','blue':args.blue,'yellow':args.yellow,
-           'round':0,'goals_blue':0,'goals_yellow':0,'outs':0,'stalls':0,'physics_resets':0,'timed_resets':0,'reloads':0,'running':True}
+           'round':0,'goals_blue':0,'goals_yellow':0,'outs':0,'stalls':0,'physics_resets':0,'timed_resets':0,'reloads':0,'running':True,'boards':True,'escapes':0}
+    score_path=runtime/'match-score.json'
+    prior_path=score_path if score_path.exists() else runtime/'live-match.json'
+    if prior_path.exists():
+        try:
+            prior=json.loads(prior_path.read_text())
+            if prior.get('blue')==args.blue and prior.get('yellow')==args.yellow:
+                for key in ('goals_blue','goals_yellow'):state[key]=max(0,int(prior.get(key,0)))
+        except (ValueError,TypeError):log.warning('Ignoring invalid saved score')
+    score_pub=ctx.socket(zmq.PUB);score_pub.connect('ipc:///tmp/ether.telemetry.xsub')
     runner=None;stream=None;rng=random.Random(args.seed);owned=False
     start=time.monotonic();last_frame=start;next_state=0;next_hash=0;digest=source_hash()
-    anchor=None;last_progress=start;round_start=start;last_ball_seen=start;robot_cache={};overlap_since=None
+    anchor=None;last_progress=start;round_start=start;last_ball_seen=start;robot_cache={};overlap_since=None;previous_ball=None
     def publish():
         state['updated_at']=time.strftime('%Y-%m-%d %H:%M:%S')
         tmp=runtime/'live-match.json.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(runtime/'live-match.json')
+        score={key:state[key] for key in ('blue','yellow','goals_blue','goals_yellow')}
+        saved=runtime/'match-score.json.tmp';saved.write_text(json.dumps(score));saved.replace(score_path)
+        score_pub.send_json({'MATCH_SCORE':{**score,'round':state['round'],'running':state['running'],'boards':state['boards'],'updated_at':state['updated_at']}})
     def new_round(reason,restart=False):
-        nonlocal runner,stream,owned,anchor,last_progress,round_start,overlap_since
+        nonlocal runner,stream,owned,anchor,last_progress,round_start,overlap_since,previous_ball
         if restart:
             end_runner(runner)
             if stream:stream.close()
             assert_idle()
         state['ball_start_mm']=reset_round(rng)
+        previous_ball=state['ball_start_mm']
         if runner is None or restart:
             stream=open(runtime/'live-strategy.log','w')
-            env=dict(os.environ,DEBUG_MODE='True',DEBUG_GAME_STATE='RUN',POLARITY='1',IS_SIMULATOR_USED='True')
+            env=dict(os.environ,DEBUG_MODE='True',DEBUG_GAME_STATE='RUN',POLARITY='1',IS_SIMULATOR_USED='True',FIELD_BOARDS='True')
             runner=subprocess.Popen([str(ROOT/'StrategyTemplate/.venv/bin/python'),'main.py','--blue',args.blue,'--yellow',args.yellow],
                                     cwd=ROOT/'StrategyTemplate',env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
             owned=True
@@ -117,10 +131,12 @@ def main():
                        for ts,r in robot_cache.values())
             overlap_since=(overlap_since if overlap_since is not None else now) if inside else None
             reason=None
-            if abs(b.x)>2272 or abs(b.y)>1522:
-                if abs(b.x)>2272 and abs(b.y)<378:
-                    color='blue' if b.x>0 else 'yellow';state['goals_'+color]+=1;reason='goal-'+color
-                else:state['outs']+=1;reason='out'
+            event=arena_event(previous_ball,ball,boards=state['boards']);previous_ball=ball
+            if event is not None:
+                reason=event
+                if event.startswith('goal-'):state['goals_'+event[5:]]+=1
+                elif event=='escape':state['escapes']+=1
+                else:state['outs']+=1
             elif (args.overlap_seconds>0 and overlap_since is not None
                   and now-overlap_since>args.overlap_seconds):
                 state['physics_resets']+=1;reason='physics-overlap'
@@ -137,6 +153,6 @@ def main():
     finally:
         if owned:end_runner(runner);stop()
         if stream:stream.close()
-        state['running']=False;publish();vision.close();ctx.term();lock.close()
+        state['running']=False;publish();vision.close();score_pub.close();ctx.term();lock.close()
 
 if __name__=='__main__':main()

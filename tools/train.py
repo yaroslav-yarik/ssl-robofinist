@@ -4,6 +4,7 @@ Run with PAcmaCS/venv/bin/python. Never counts autoref A events as divC decision
 import argparse,fcntl,hashlib,json,os,random,signal,socket,subprocess,sys,time
 from pathlib import Path
 import zmq
+from arena import arena_event
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"PAcmaCS/transnet"))
 from protopy.grsim.grSim_Packet_pb2 import grSim_Packet
@@ -82,7 +83,7 @@ def main():
             log=open(out/f"episode-{episode}.log","w")
             env=dict(os.environ,DEBUG_MODE="True",DEBUG_GAME_STATE="RUN",POLARITY="1",IS_SIMULATOR_USED="True")
             runner=subprocess.Popen([str(ROOT/"StrategyTemplate/.venv/bin/python"),"main.py","--blue",blue,"--yellow",yellow],cwd=ROOT/"StrategyTemplate",env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            stats={"episode":episode,"seed":args.seed+episode//2 if args.swap else args.seed+episode,"blue":blue,"yellow":yellow,"goals_blue":0,"goals_yellow":0,"outs":0,"frames":0,"ball_distance_mm":0,"max_ball_speed_m_s":0,"robot_distance_mm":0,"rule_profile":"debug-run-drill","code":version,"geometry_mm":[4500,3000]}
+            stats={"episode":episode,"seed":args.seed+episode//2 if args.swap else args.seed+episode,"blue":blue,"yellow":yellow,"goals_blue":0,"goals_yellow":0,"outs":0,"escapes":0,"boards":True,"board_margin_mm":200,"frames":0,"ball_distance_mm":0,"max_ball_speed_m_s":0,"robot_distance_mm":0,"rule_profile":"debug-run-drill","code":version,"geometry_mm":[4500,3000]}
             traces=open(out/f"episode-{episode}-vision.jsonl","w");next_trace=0
             end=time.monotonic()+args.seconds;previous=None;last_reset=time.monotonic();previous_bots={};last_frame=time.monotonic()
             try:
@@ -101,6 +102,7 @@ def main():
                         if 0<dt<.2 and distance<500:
                             stats["ball_distance_mm"]+=distance
                             stats["max_ball_speed_m_s"]=max(stats["max_ball_speed_m_s"],distance/dt/1000)
+                    event=arena_event(previous[:2] if previous else None,(b.x,b.y),boards=True)
                     previous=(b.x,b.y,det.t_capture)
                     for color,robots in (("blue",det.robots_blue),("yellow",det.robots_yellow)):
                         for bot in robots:
@@ -110,8 +112,9 @@ def main():
                     if time.monotonic()>next_trace:
                         traces.write(json.dumps({"capture":det.t_capture,"ball":[b.x,b.y],"robots":{str(k):list(p) for k,p in previous_bots.items()}})+"\n")
                         next_trace=time.monotonic()+.1
-                    if abs(b.x)>2272 or abs(b.y)>1522:
-                        if abs(b.x)>2272 and abs(b.y)<378:stats["goals_blue" if b.x>0 else "goals_yellow"]+=1
+                    if event is not None:
+                        if event.startswith("goal-"):stats["goals_"+event[5:]]+=1
+                        elif event=="escape":stats["escapes"]+=1
                         else:stats["outs"]+=1
                         reset(rng);last_reset=time.monotonic();previous=None;previous_bots={}
             finally:
