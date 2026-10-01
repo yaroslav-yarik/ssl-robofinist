@@ -202,3 +202,6 @@
 
 ## [2026-10-01 19:41] Codex — ПРОВЕРИЛ: GAME-06 демонстрация
 - Служба восстановлена, PID86153, running=True, fresh 2026-10-01 19:41:10, BLUE adaptive/YELLOW baseline, счёт19:17 сохранён. Source checkout8ce138a clean.
+
+## [2026-10-01 20:19] Codex — НАЧАЛ: GAME-07 сохранить линию и перейти на фланги/дугу GK
+- Сначала snapshot commit/tag line-play-v1. Затем StrategyTemplate/bridge/strategy/strategy.py, formation.py, tests/test_flanks.py и старые shape-тесты версии линии; tools/check_flanks.py, docs/GAME_07.md и координация. Checkout clean8ce138a, чужих активных записей нет. Собственная демо остановится для проверки и восстановится.

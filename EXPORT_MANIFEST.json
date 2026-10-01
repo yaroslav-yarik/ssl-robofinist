@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "8ce138a7d12e7eddd6f262e78a26a8db258f665d",
+    "StrategyTemplate": "9ad1f53711b686602879c7523a86dc96c270a666",
     "PAcmaCS": "e648d250c2a08e11bbed3120fa7cf564d60b3bc3"
   },
   "files": [
@@ -473,6 +473,7 @@
     "StrategyTemplate/bridge/strategy/strategy.py",
     "StrategyTemplate/bridge/strategy/tactics.py",
     "StrategyTemplate/bridge/strategy/trajectory.py",
+    "StrategyTemplate/docs/LINE_PLAY.md",
     "StrategyTemplate/environment/__init__.py",
     "StrategyTemplate/environment/default.env",
     "StrategyTemplate/environment/setup_environment.py",
