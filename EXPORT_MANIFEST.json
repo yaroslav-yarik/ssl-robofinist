@@ -1,7 +1,7 @@
 {
   "upstream_revisions": {
     "StrategyTemplate": "2ba3527dc29b70d948dc8ec67ef88d06700ca41d",
-    "PAcmaCS": "c79694c933189462bf8ea227621ab6822132fffa"
+    "PAcmaCS": "e648d250c2a08e11bbed3120fa7cf564d60b3bc3"
   },
   "files": [
     ".github/pull_request_template.md",
@@ -509,6 +509,7 @@
     "docs/research/TEAMS.md",
     "docs/reviews/ZCODE_BENCHMARK.md",
     "tools/arena.py",
+    "tools/check_annotation_ui.mjs",
     "tools/check_ball_approach.py",
     "tools/check_boards.py",
     "tools/check_shape.py",

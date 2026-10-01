@@ -177,3 +177,11 @@
 
 ## [2026-10-01 18:26] Codex — ПРОВЕРИЛ: публикация LIVE-04
 - Командный331f157 отправлен origin/main, fetch перед push0/0; source checkout чистые. Физические борта и разметка опубликованы, служба active PID73511. Локальные human labels не включены в экспорт.
+
+## [2026-10-01 18:32] Codex — НАЧАЛ: LIVE-04 исправить загрузку разметки
+- PAcmaCS clean codex/divc-referee. Пути serviz/frontend/public/training/index.html/annotate.js, регрессионная проверка загрузки и координация. Относительные asset URLs ломаются на /training без завершающего slash. Browser security check unavailable; обхода нет, проверка через mock JS и исходники. Матч не останавливать.
+
+## [2026-10-01 18:39] Codex — ЗАВЕРШИЛ: LIVE-04 исправление кнопки разметки
+- PAc e648d25: убран serve -s catch-all, который подменял /training/ главной страницей; URL скрипта, JSON и PNG теперь абсолютные /training/..., cache version2. Ошибка startup видна в статусе, API initial GET timeout4с.
+- tools/check_annotation_ui.mjs: offline DOM mock для /training и /training/, переключение scene/color, клики с сохранением; offline API не блокирует controls; serve-handler с виртуальными файлами подтверждает training HTML и JS routing. Production build/syntax OK.
+- Только serviz_frontend перезапущен, демо active PID73511, fresh 2026-10-01 18:39:32; разметка человека не трогалась. Browser policy unavailable: прямое взаимодействие не подтверждено, обхода нет.

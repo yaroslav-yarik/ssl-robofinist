@@ -53,3 +53,5 @@ GAME-04 финально подтверждён:143718-shape на d1596b0 dirty=
 Рабочее место обучения: **http://localhost:8000/training/**, ссылка в табло матча.60 расстановок,120 решений current blue adaptive/yellow baseline,180 PNG кадров-схем. UI рисования с автосохранением: **PAcmaCS/serviz/backend/labels/shot-labels.json**, общий файл Codex/ZCode, в Git не попадает. Нового обученного алгоритма пока нет; сначала человеческие стрелки. Методика и проверки docs/SHOT_LABELING.md. Демо active PID73511, свежий статус2026-10-01 18:24:40, счёт11:8 сохранён; свежие проверки в WORKLOG.
 
 Публикация LIVE-04: командный commit331f157 успешно отправлен origin/main. Разметка человека локальная, в исходный набор/Git не включается.
+
+LIVE-04 fix (2026-10-01 18:39): PAc e648d25, исправлен catch-all маршрута /training/, стабильные пути assets; production build + startup/interaction/routing regression OK. Обновление страницы необходимо для загрузки нового HTML/JS. Матч продолжает работать.
