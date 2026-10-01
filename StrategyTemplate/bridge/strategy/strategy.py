@@ -5,6 +5,7 @@ from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
 from bridge.strategy.trajectory import BOARDS_ENABLED, BOARD_MARGIN, predict_ball, project_ball
+from bridge.strategy.formation import keeper_arc,flank_support,flank_cover
 from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, combination_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
 
@@ -266,9 +267,17 @@ class GroundKick(Action):
 
 class KeeperTrack(Action):
     """React to a new interception point immediately, without waypoint routing."""
-    def __init__(self,target):self.target_pos=target
+    def __init__(self,target,avoid_ball=False):self.target_pos=target;self.avoid_ball=avoid_ball
     def behavior(self,domain,values):
-        robot=domain.robot;error=self.target_pos-robot.get_pos()
+        robot=domain.robot;target=self.target_pos;ball=domain.field.ball.get_pos()
+        if self.avoid_ball and domain.field.ball.get_vel().mag()<500:
+            if segment_distance(ball,robot.get_pos(),target)<min(145,max(110,aux.dist(ball,target)-15)) and aux.dist(robot.get_pos(),ball)>120:
+                normal=aux.rotate((target-ball).unity(),pi/2)
+                candidates=[ball+normal*side*240+(target-ball).unity()*180 for side in (-1,1)]
+                candidates=[p for p in candidates if legal_contact_point(domain.field,robot,p) and (p.x-domain.field.ally_goal.center.x)*(-domain.field.polarity)>=80]
+                if candidates:
+                    target=max(candidates,key=lambda p:min((segment_distance(e.get_pos(),robot.get_pos(),p) for e in domain.field.active_enemies(True)),default=10000)-aux.dist(robot.get_pos(),p)*.1)
+        error=target-robot.get_pos()
         velocity=error*10-robot.get_vel()*.25
         if velocity.mag()>1000:velocity=velocity.unity()*1000
         values.vel=velocity;values.angle=(domain.field.ball.get_pos()-robot.get_pos()).arg()
@@ -368,9 +377,19 @@ class Strategy:
         self.previous_ball = None
         self.keeper_claim = False
         self.roles = {}
+        self.flank_side=None
 
     def kick(self,target,power=7,allow_kick=True,precise=False):
         return GroundKick(target,power,allow_kick,precise,orbit=self.profile=="adaptive")
+
+    def cover(self,field,handler,partner):
+        ball=field.ball.get_pos()
+        if ball.y>250:self.flank_side=1
+        elif ball.y<-250:self.flank_side=-1
+        elif self.flank_side is None:self.flank_side=1 if handler.get_pos().y>=0 else -1
+        point,role=flank_support(field,handler,self.flank_side)
+        self.roles[partner.r_id]=role
+        return self.go(field,point)
 
     def go(self, field, target):
         target = aux.Point(max(-2120, min(2120, target.x)), max(-1370, min(1370, target.y)))
@@ -382,7 +401,7 @@ class Strategy:
         bots = field.active_allies(True)
         now=time()
         if self.previous_ball is not None and aux.dist(ball,self.previous_ball)>700:
-            self.pass_plan=None;self.aims={};self.attacker=None;self.finish_receiver=None
+            self.pass_plan=None;self.aims={};self.attacker=None;self.finish_receiver=None;self.flank_side=None
         self.previous_ball=ball
         if state!=const.State.RUN:
             self.pass_plan=None;self.finish_receiver=None
@@ -439,25 +458,21 @@ class Strategy:
             gx = own+attack_sign*offset
             incoming=False
             if self.profile=="adaptive":
-                y=max(-480,min(480,ball.y))
-                if vx*field.polarity>100:
-                    goal_projection=project_ball(field,own)
-                    keeper_projection=project_ball(field,gx)
-                    incoming=(goal_projection is not None and 0<goal_projection[0]<3
-                              and abs(goal_projection[1])<const.GOAL_DY/2+const.BALL_R)
-                    if incoming and keeper_projection is not None:
-                        y=max(-480,min(480,keeper_projection[1]))
-                actions[keeper.r_id]=KeeperTrack(aux.Point(gx,y))
+                point,incoming=keeper_arc(field)
+                actions[keeper.r_id]=KeeperTrack(point,avoid_ball=not incoming)
             else:
                 if vx*field.polarity>100:
                     t=(gx-ball.x)/vx
                     if 0<t<2:y=max(-280,min(280,ball.y+field.ball.get_vel().y*t))
                 actions[keeper.r_id]=self.go(field,aux.Point(gx,y))
             reach=850 if self.profile=="adaptive" else 540
-            width=900 if self.profile=="adaptive" else 700
+            width=1370 if self.profile=="adaptive" else 700
             self.keeper_claim=(state==const.State.RUN and abs(ball.x-own)<reach and abs(ball.y)<width
                                and not incoming
                                and (field.ball.get_vel().x*attack_sign<400 or aux.dist(keeper.get_pos(),ball)<220))
+            if self.keeper_claim and self.profile=='adaptive':
+                nearest_enemy=min((aux.dist(e.get_pos(),ball) for e in field.active_enemies(True)),default=10000)
+                self.keeper_claim=nearest_enemy>max(350,aux.dist(keeper.get_pos(),ball)+80)
             if self.keeper_claim:
                 actions[keeper.r_id] = self.kick(aux.Point(attack_sign*600, 900 if ball.y>=0 else -900))
         if not players:
@@ -487,12 +502,10 @@ class Strategy:
         if (abs(ball.x)>1720 and abs(ball.y)<700) or self.keeper_claim:
             self.phase = "penalty-cover"
             if self.profile=="adaptive":
-                front=max(players,key=lambda b:b.get_pos().x*attack_sign)
-                back=defender_point(field)
-                forward=forward_point(field)
+                positions=flank_cover(field,players)
                 for b in players:
-                    self.roles[b.r_id]="attacker" if b is front else "defender"
-                    actions[b.r_id]=self.go(field,forward if b is front else back)
+                    self.roles[b.r_id]='flank'
+                    actions[b.r_id]=self.go(field,positions[b.r_id])
                 field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.phase} roles={self.roles}")
             else:
                 for i,b in enumerate(players):
@@ -521,7 +534,7 @@ class Strategy:
             elif aux.dist(finisher.get_pos(),ball)<450:
                 best=finisher
         self.attacker = best.r_id
-        deep_defence=self.profile=="adaptive" and state==const.State.RUN and ball.x*attack_sign<-450
+        deep_defence=False  # Ball handler remains attacker; partner covers a wing or opponent.
         self.roles[best.r_id]="defender" if deep_defence else "attacker"
         support = [b for b in players if b.r_id != best.r_id]
         if deep_defence:
@@ -542,7 +555,7 @@ class Strategy:
                 self.pass_plan=None;self.pass_cooldown=now+.7
                 self.phase="contest-block";self.decision="block"
                 actions[best.r_id]=BlockShot(ball+(field.ally_goal.center-ball).unity()*150)
-                for b in support:actions[b.r_id]=self.go(field,forward_point(field) if deep_defence else defender_point(field))
+                for b in support:actions[b.r_id]=self.cover(field,best,b)
                 field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.phase} roles={self.roles}")
                 return actions
             target,clearance=shot_window(field)
@@ -572,8 +585,8 @@ class Strategy:
                 sender=next(b for b in players if b.r_id==plan.sender)
                 receiver=next(b for b in players if b.r_id==plan.receiver)
                 if plan.launched is not None:
-                    actions[sender.r_id]=NoTouch(self.go(field,defender_point(field)))
-                    self.roles[sender.r_id]="defender";self.roles[receiver.r_id]="attacker"
+                    actions[sender.r_id]=NoTouch(self.cover(field,receiver,sender))
+                    self.roles[receiver.r_id]="attacker"
                     actions[receiver.r_id]=ReceivePass(plan.point,plan.origin,lead=plan.lead)
                 else:
                     direction=(plan.point-ball).unity()
@@ -596,8 +609,8 @@ class Strategy:
         else:self.aims[best.r_id]=(now,target,ball)
         actions[best.r_id] = self.kick(target,precise=self.profile=='adaptive' and self.decision=='shoot')
         for b in support:
-            point=(forward_point(field) if deep_defence else defender_point(field)) if self.profile=='adaptive' else aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800)
-            actions[b.r_id]=self.go(field,point)
+            if self.profile=='adaptive':actions[b.r_id]=self.cover(field,best,b)
+            else:actions[b.r_id]=self.go(field,aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800))
         if self.restart_released and self.restart_kicker is not None:
             actions[self.restart_kicker]=NoTouch(actions[self.restart_kicker])
         field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.profile} {self.phase} attacker={self.attacker} {self.decision} passes={self.pass_events} roles={self.roles}")
