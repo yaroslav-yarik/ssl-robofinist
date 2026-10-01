@@ -1,6 +1,6 @@
 # robocup SSL — текущее состояние
 
-Обновлено: 2026-10-01 14:04 (Europe/Moscow), Codex. Рабочая папка `/home/abudfv/Documents/robocup SSL`; MTS не трогать.
+Обновлено: 2026-10-01 14:39 (Europe/Moscow), Codex. Рабочая папка `/home/abudfv/Documents/robocup SSL`; MTS не трогать.
 
 ## Разрешение и Git
 
@@ -10,7 +10,7 @@
 
 PAcmaCS/grSim/Serviz восстановлены make up; GC make referee-up. SIM/divC 3×3, 4500×3000мм. Serviz http://localhost:8000, GC8081; GC DIV_B настроен под divC, автосудья A не является divC-судьёй. Отдельный регламент хакатона не подтверждён.
 
-Бесконечная демонстрация robocup-ssl-demo.service работает: PID 36702 (восстановлена после GAME-03), BLUE adaptive / YELLOW baseline, DEBUG/RUN. Goal/out, stall15с/80мм, round-limit90с, source-reload3с. Добавлен отдельный physics-overlap reset: мяч<85мм от свежего робота непрерывно1с; это восстановление симулятора, не тактика/гол/судейство. Подтверждено искусственным пересечением64мм (.runtime/physics-overlap-check.json). Счётчик physics_resets и все причины в .runtime/live-match.json/log. make demo-status/demo-stop/demo; не запускать benchmark параллельно. Документ docs/LIVE_MATCH.md.
+Бесконечная демонстрация robocup-ssl-demo.service работает: PID 41692 (восстановлена после GAME-04), BLUE adaptive / YELLOW baseline, DEBUG/RUN. Goal/out, stall15с/80мм, round-limit90с, source-reload3с. Добавлен отдельный physics-overlap reset: мяч<85мм от свежего робота непрерывно1с; это восстановление симулятора, не тактика/гол/судейство. Подтверждено искусственным пересечением64мм (.runtime/physics-overlap-check.json). Счётчик physics_resets и все причины в .runtime/live-match.json/log. make demo-status/demo-stop/demo; не запускать benchmark параллельно. Документ docs/LIVE_MATCH.md.
 
 ## GAME-02
 
@@ -31,3 +31,9 @@ BENCH-03 готов к независимой диагностике через 
 ## GAME-03 — пасы на ход
 
 StrategyTemplate c63d91d, checkout чистый;47unit и4живых тактических критерия прошли140152. Adaptive выбирает будущую свободную точку, получатель начинает забег, удар разрешён при скорости к точке≥350мм/с и расчётной достижимости. Приём подтверждён, следующий удар дал гол; замер0,971м/с и432мм до встречи на первых100мм полёта. Фиксированная точка/коррекция недолёта; прежний пас — запасной. BLUE adaptive/YELLOW baseline, постоянное демо восстановлено и подтверждено active, PID36702/runner36710, свежий vision14:05:20. Детали/ограничения docs/GAME_03.md. ZCode — BENCH-04 через файлы, старый BENCH-03 сохраняется.
+
+## GAME-04 — 2026-10-01 14:35
+
+Ядро d1596b0 (после7aa200e),57unit OK, чистый checkout. Синие: немедленный пересчёт перехвата GK, короткая дуга125–145мм (в живом тесте≤176мм), блок линии собственных ворот при проигрыше контакта, пас≤2250мм, продольные keeper/defender/attacker со сменой ролей. Финальные143107-shape:3критерия OK;143144-tactics:пас на ход/приём/гол сохранились. Демонстрация восстановлена BLUE adaptive/YELLOW baseline. docs/GAME_04.md; ZCode независимые повторы после завершения.
+
+GAME-04 финально подтверждён:143718-shape на d1596b0 dirty=False,3усиленных критерия OK; GK контакт104мм/без гола, дуга≤177мм, блок. Демо active PID41692/runner41699, vision2026-10-01 14:39:39.

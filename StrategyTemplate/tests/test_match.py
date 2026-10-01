@@ -4,7 +4,7 @@ from bridge.processors.router_processor import CommandSink
 from time import time
 from bridge import const
 from bridge.auxiliary import aux,fld
-from bridge.strategy.strategy import Strategy,GroundKick,NoTouch,lane_clear
+from bridge.strategy.strategy import Strategy,GroundKick,NoTouch,lane_clear,KeeperTrack
 from bridge.strategy.safety import guard
 from bridge.router.actions.action import ActionDomain,ActionValues
 from bridge.router.actions import Actions
@@ -32,7 +32,7 @@ class MatchTests(unittest.TestCase):
             self.assertNotEqual(sa.attacker,a.gk_id)
             self.assertIsInstance(aa[sa.attacker],GroundKick)
             self.assertAlmostEqual(aa[sa.attacker].target.x,-ab[sb.attacker].target.x)
-            self.assertIsInstance(aa[a.gk_id],Actions.GoToPoint)
+            self.assertIsInstance(aa[a.gk_id],KeeperTrack if profile=="adaptive" else Actions.GoToPoint)
     def test_blocked_lane_and_pass(self):
         f=field();f.enemies[1]._pos=aux.Point(1100,100)
         self.assertFalse(lane_clear(f,f.ball.get_pos(),f.enemy_goal.center))

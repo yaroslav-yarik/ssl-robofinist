@@ -28,6 +28,15 @@ def shot_window(field, ball=None):
     return target,lane_margin(field,ball,target)
 
 
+MAX_PASS_LENGTH = const.FIELD_DX  # Half of the full 4500 mm field.
+
+
+def defender_point(field):
+    ball=field.ball.get_pos();sign=-field.polarity
+    x=max(-1500,min(1500,ball.x-sign*650))
+    return aux.Point(x,max(-500,min(500,ball.y*.45)))
+
+
 def support_point(field, receiver):
     ball=field.ball.get_pos();sign=-field.polarity
     candidates=[receiver.get_pos()]
@@ -35,6 +44,7 @@ def support_point(field, receiver):
         x=max(-1500,min(1500,ball.x+sign*advance))
         for y in (-1050,-700,700,1050):candidates.append(aux.Point(x,y))
     def score(p):
+        if aux.dist(ball,p)>MAX_PASS_LENGTH:return -10000
         if abs(p.x)>1600 and abs(p.y)<800:return -10000
         clearance=min((aux.dist(p,e.get_pos()) for e in field.active_enemies(True)),default=2000)
         lane=lane_margin(field,ball,p,1800)
@@ -110,6 +120,7 @@ class PassPlan:
         receiver=next((b for b in bots if b.r_id==self.receiver),None)
         ball=field.ball.get_pos()
         if sender is None or receiver is None:return 'abort'
+        if aux.dist(self.origin,self.point)>MAX_PASS_LENGTH:return 'abort'
         moved=aux.dist(ball,self.origin)
         if self.launched is None:
             # A moving ball without a sender contact is not evidence of our pass.

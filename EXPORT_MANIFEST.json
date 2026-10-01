@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "c63d91d37f824c9cb9d1469a0f1bc9dcb9ae0844",
+    "StrategyTemplate": "d1596b069bfa12cd04d3487a31f986cae6d7b9d8",
     "PAcmaCS": "963dc97c695e9ea7afff930c6e7e063013b8a912"
   },
   "files": [
@@ -292,6 +292,7 @@
     "StrategyTemplate/tests/test_ball_approach.py",
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
+    "StrategyTemplate/tests/test_shape.py",
     "StrategyTemplate/tests/test_tactics.py",
     "TASKS.md",
     "WORKLOG.md",
@@ -302,6 +303,7 @@
     "docs/FIX_APPROACH.md",
     "docs/GAME_02.md",
     "docs/GAME_03.md",
+    "docs/GAME_04.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LIVE_MATCH.md",
     "docs/TEAM_GIT.md",
@@ -313,6 +315,7 @@
     "docs/research/TEAMS.md",
     "docs/reviews/ZCODE_BENCHMARK.md",
     "tools/check_ball_approach.py",
+    "tools/check_shape.py",
     "tools/check_tactics.py",
     "tools/demo.py",
     "tools/democtl.py",
