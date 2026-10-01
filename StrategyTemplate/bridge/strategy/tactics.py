@@ -4,7 +4,7 @@ from bridge import const
 from bridge.auxiliary import aux
 
 
-def lane_margin(field, start, end, ball_speed=2200):
+def lane_margin(field, start, end, ball_speed=2200, time_offset=0):
     length=aux.dist(start,end)
     if length<1:return 0
     duration=length/ball_speed
@@ -13,19 +13,19 @@ def lane_margin(field, start, end, ball_speed=2200):
     for enemy in field.active_enemies(True):
         ev=enemy.get_vel()
         if ev.mag()>1000:ev=ev.unity()*1000
-        delta=start-enemy.get_pos();relative=velocity-ev
+        delta=start-(enemy.get_pos()+ev*min(1.5,max(0,time_offset)));relative=velocity-ev
         t=max(0,min(duration,-(delta.x*relative.x+delta.y*relative.y)/max(1,relative.mag()**2)))
         margin=min(margin,(delta+relative*t).mag())
     return margin
 
 
-def shot_window(field, ball=None):
+def shot_window(field, ball=None, time_offset=0):
     ball=ball if ball is not None else field.ball.get_pos()
     goal=field.enemy_goal.center
     # Stay clear of posts, sample the mouth and select the widest body-free lane.
     candidates=[aux.Point(goal.x,y) for y in range(-300,301,50)]
-    target=max(candidates,key=lambda p:(lane_margin(field,ball,p),-aux.dist(ball,p)))
-    return target,lane_margin(field,ball,target)
+    target=max(candidates,key=lambda p:(lane_margin(field,ball,p,time_offset=time_offset),-aux.dist(ball,p)))
+    return target,lane_margin(field,ball,target,time_offset=time_offset)
 
 
 MAX_PASS_LENGTH = const.FIELD_DX  # Half of the full 4500 mm field.
@@ -115,11 +115,53 @@ def lead_point(field, receiver):
     return max(candidates,key=lambda item:item[0])[1] if candidates else None
 
 
+def combination_point(field, receiver, direct_clearance):
+    """A feasible first pass ranked by the next shot, not just advancement.
+
+    Human paths describe separate pass/reception/shot actions. We select the
+    first reception only; the second action is recalculated on actual contact.
+    """
+    ball=field.ball.get_pos();sign=-field.polarity
+    lead=lead_point(field,receiver)
+    candidates=[(support_point(field,receiver),False),(receiver.get_pos(),False)]
+    if lead is not None:candidates.append((lead,True))
+    choices=[]
+    for point,moving in candidates:
+        distance=aux.dist(ball,point)
+        if not 450<distance<=MAX_PASS_LENGTH:continue
+        flight=ball_arrival(distance)
+        if flight==float('inf'):continue
+        if abs(point.x)>1500 or abs(point.y)>1120:continue
+        if (point.x-ball.x)*sign<-150:continue
+        direction=(point-ball).unity()
+        body=point+direction*95 if moving else point
+        if receiver_arrival(receiver,body)>flight+.7:continue
+        if lane_margin(field,receiver.get_pos(),body,1000)<210:continue
+        margin=lane_margin(field,ball,point,distance/flight)
+        if margin<190:continue
+        # Preview likely defender positions when the receiver can shoot.
+        finish,window=shot_window(field,point,time_offset=flight+.2)
+        if window<165:continue
+        clearance=min((aux.dist(point,e.get_pos()+e.get_vel()*min(flight,1.5))
+                       for e in field.active_enemies(True)),default=2000)
+        if clearance<250:continue
+        # An open direct shot must not be replaced by an ornamental pass.
+        if direct_clearance>=190 and window<direct_clearance+110:continue
+        progress=(point.x-ball.x)*sign
+        score=min(window,500)*1.4+min(margin,500)*.3+progress*.15-aux.dist(receiver.get_pos(),body)*.18
+        if moving:score+=60
+        choices.append((score,point,moving,finish,window))
+    if not choices:return None
+    _,point,moving,finish,window=max(choices,key=lambda choice:choice[0])
+    return point,moving,finish,window
+
+
 class PassPlan:
     """Lock sender/receiver until reception, interception or timeout."""
-    def __init__(self,sender,receiver,point,ball,now,lead=False):
+    def __init__(self,sender,receiver,point,ball,now,lead=False,finish_target=None):
         self.sender=sender;self.receiver=receiver;self.point=point;self.origin=ball
         self.started=now;self.launched=None;self.phase='prepare';self.contacts=0
+        self.finish_target=finish_target
         self.lead=lead;self.flight_time=ball_arrival(aux.dist(ball,point))
     def update(self,field,bots,now):
         sender=next((b for b in bots if b.r_id==self.sender),None)

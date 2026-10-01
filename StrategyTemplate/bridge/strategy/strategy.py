@@ -5,7 +5,7 @@ from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
 from bridge.strategy.trajectory import BOARDS_ENABLED, BOARD_MARGIN, predict_ball, project_ball
-from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
+from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, combination_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
 
 def segment_distance(p, a, b):
@@ -363,7 +363,8 @@ class Strategy:
         self.aims = {}
         self.pass_plan = None
         self.pass_cooldown = 0
-        self.pass_events = {"attempts":0,"received":0,"intercepted":0,"aborted":0}
+        self.pass_events = {"attempts":0,"received":0,"intercepted":0,"aborted":0,"shots":0}
+        self.finish_receiver=None;self.finish_until=0;self.finish_origin=None;self.finish_aim=None
         self.previous_ball = None
         self.keeper_claim = False
         self.roles = {}
@@ -381,10 +382,10 @@ class Strategy:
         bots = field.active_allies(True)
         now=time()
         if self.previous_ball is not None and aux.dist(ball,self.previous_ball)>700:
-            self.pass_plan=None;self.aims={};self.attacker=None
+            self.pass_plan=None;self.aims={};self.attacker=None;self.finish_receiver=None
         self.previous_ball=ball
         if state!=const.State.RUN:
-            self.pass_plan=None
+            self.pass_plan=None;self.finish_receiver=None
         if self.polarity != field.polarity:
             self.polarity=field.polarity
             self.restart_kicker=None
@@ -398,6 +399,7 @@ class Strategy:
             self.last_state = state
             return actions
         if time()-field.ball.last_update() > .3:
+            self.finish_receiver=None
             self.phase = "lost-ball"
             return actions
         # Penalty preparation and execution are separate from ordinary RUN tactics.
@@ -507,6 +509,17 @@ class Strategy:
             best=current
         if self.restart_kicker is not None and not self.restart_released:
             best=next((b for b in eligible if b.r_id==self.restart_kicker),best)
+        if self.profile=='adaptive' and self.finish_receiver is not None:
+            finisher=next((b for b in eligible if b.r_id==self.finish_receiver),None)
+            if now>self.finish_until or finisher is None:
+                self.finish_receiver=None
+            elif self.finish_aim is not None and aux.dist(ball,self.finish_origin)>220:
+                velocity=field.ball.get_vel();direction=(self.finish_aim-self.finish_origin).unity()
+                if velocity.mag()>500 and velocity.unity().x*direction.x+velocity.unity().y*direction.y>.92:
+                    self.pass_events['shots']+=1
+                self.finish_receiver=None
+            elif aux.dist(finisher.get_pos(),ball)<450:
+                best=finisher
         self.attacker = best.r_id
         deep_defence=self.profile=="adaptive" and state==const.State.RUN and ball.x*attack_sign<-450
         self.roles[best.r_id]="defender" if deep_defence else "attacker"
@@ -540,16 +553,18 @@ class Strategy:
                     self.pass_events[key]+=1
                     if outcome=='received':
                         self.attacker=self.pass_plan.receiver
+                        self.finish_receiver=self.attacker;self.finish_until=now+1.6
+                        self.finish_origin=aux.Point(ball.x,ball.y);self.finish_aim=None
+                        self.aims.pop(self.attacker,None)
                         best=next(b for b in players if b.r_id==self.attacker)
                         support=[b for b in players if b.r_id!=best.r_id]
                         for b in players:self.roles[b.r_id]=("defender" if b is best else "attacker") if deep_defence else ("attacker" if b is best else "defender")
                     self.pass_plan=None;self.pass_cooldown=now+1.5
-            if self.pass_plan is None and support and clearance<190 and now>self.pass_cooldown:
-                receiver=support[0];point=lead_point(field,receiver);lead=point is not None
-                if point is None:point=support_point(field,receiver)
-                if (450<aux.dist(ball,point)<=MAX_PASS_LENGTH and lane_margin(field,ball,point,1800)>165
-                        and (point.x-ball.x)*attack_sign>-150):
-                    self.pass_plan=PassPlan(best.r_id,receiver.r_id,point,ball,now,lead=lead)
+            if self.pass_plan is None and support and now>self.pass_cooldown:
+                receiver=support[0];choice=combination_point(field,receiver,clearance)
+                if choice is not None:
+                    point,lead,finish,window=choice
+                    self.pass_plan=PassPlan(best.r_id,receiver.r_id,point,ball,now,lead=lead,finish_target=finish)
                     self.pass_events['attempts']+=1
                     self.pass_plan.update(field,players,now)
             if self.pass_plan:
@@ -573,6 +588,8 @@ class Strategy:
             if clearance<165 or kick_direction(field,best,target,True) is None:
                 self.decision='clear'
                 target=aux.Point(attack_sign*1400,-1050 if ball.y>=0 else 1050)
+        if self.profile=='adaptive' and self.finish_receiver==best.r_id and self.decision=='shoot':
+            self.phase='combine-finish';self.finish_aim=target
         old=self.aims.get(best.r_id)
         if old and now-old[0]<.2 and aux.dist(ball,old[2])<80 and lane_margin(field,ball,old[1])>=165:
             target=old[1]

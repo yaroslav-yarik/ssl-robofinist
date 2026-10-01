@@ -41,3 +41,6 @@
 | LIVE-04-FIX | Кнопка разметки открывает нужную страницу | Codex | Готово e648d25 | Убран SPA catch-all, абсолютные assets, startup/interaction/routing regressions и production build |
 
 | LEARN-01-REVIEW | Разобрать человеческие стрелки и качество набора | Codex | Готово |83 метки, подтверждена семантика цепочек, exclusions/приоритеты в docs/LABEL_REVIEW.md; исходные данные сохранены |
+
+| GAME-06 | Выбор комбинации по будущему удару и завершение после приёма | Codex | Готово8ce138a |74unit; чистые lead/pass-pressure приём+combine-finish+shots1+гол |
+| BENCH-06 | Независимая проверка комбинаций при движущихся соперниках | ZCode | Готово к проверке | Зеркальные повторения/ETA/доступность будущего окна; INBOX и docs/GAME_06.md |

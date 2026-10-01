@@ -84,6 +84,9 @@ def run():
         if record['scenario'] in ('pass-pressure','lead-pass') and not any("'received': 1" in t for t in record['tactics']):failures.append(record['scenario']+': no confirmed reception')
     for record in results:
         if record['scenario']=='lead-pass':
+            if not record['goal']:failures.append('lead-pass: completion did not score')
+            if not any('combine-finish' in t for t in record['tactics']):failures.append('lead-pass: no completion phase')
+            if not any("'shots': 1" in t for t in record['tactics']):failures.append('lead-pass: no observed completion shot')
             launch=record.get('lead_launch',{})
             if launch.get('receiver_speed_mm_s',0)<200 or launch.get('receiver_advance_mm',0)<30 or launch.get('distance_to_landing_mm',0)<120:
                 failures.append('lead-pass: receiver was not running ahead during launch')
