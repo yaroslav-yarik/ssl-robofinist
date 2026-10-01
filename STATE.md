@@ -4,13 +4,13 @@
 
 ## Разрешение и Git
 
-Пользователь разрешил реализацию, симуляцию, приватный GitHub и push только в командный `yaroslav-yarik/ssl-robofinist`. Отдельный write deploy key подтверждён пользователем; приватная часть только в .runtime. Реальные роботы/организаторские origin не разрешены. Командный монорепозиторий `.team/ssl-robofinist`; оригинальные checkout/history сохранены. Код/CI/координация опубликованы commit593e3a7 в origin/main. Workflow Strategy checks на push/PR; локальные проверки пройдены, удалённый Actions отдельно не проверен (браузерная проверка политики была недоступна).
+Пользователь разрешил реализацию, симуляцию, приватный GitHub и push только в командный `yaroslav-yarik/ssl-robofinist`. Отдельный write deploy key подтверждён пользователем; приватная часть только в .runtime. Реальные роботы/организаторские origin не разрешены. Командный монорепозиторий `.team/ssl-robofinist`; оригинальные checkout/history сохранены. Код/CI/координация опубликованы commit0a2d198 в origin/main (GAME-03). Workflow Strategy checks на push/PR; локальные проверки пройдены, удалённый Actions отдельно не проверен (браузерная проверка политики была недоступна).
 
 ## Окружение и просмотр
 
 PAcmaCS/grSim/Serviz восстановлены make up; GC make referee-up. SIM/divC 3×3, 4500×3000мм. Serviz http://localhost:8000, GC8081; GC DIV_B настроен под divC, автосудья A не является divC-судьёй. Отдельный регламент хакатона не подтверждён.
 
-Бесконечная демонстрация robocup-ssl-demo.service работает: PID 26265, BLUE adaptive / YELLOW baseline, DEBUG/RUN. Goal/out, stall15с/80мм, round-limit90с, source-reload3с. Добавлен отдельный physics-overlap reset: мяч<85мм от свежего робота непрерывно1с; это восстановление симулятора, не тактика/гол/судейство. Подтверждено искусственным пересечением64мм (.runtime/physics-overlap-check.json). Счётчик physics_resets и все причины в .runtime/live-match.json/log. make demo-status/demo-stop/demo; не запускать benchmark параллельно. Документ docs/LIVE_MATCH.md.
+Бесконечная демонстрация robocup-ssl-demo.service работает: PID 36702 (восстановлена после GAME-03), BLUE adaptive / YELLOW baseline, DEBUG/RUN. Goal/out, stall15с/80мм, round-limit90с, source-reload3с. Добавлен отдельный physics-overlap reset: мяч<85мм от свежего робота непрерывно1с; это восстановление симулятора, не тактика/гол/судейство. Подтверждено искусственным пересечением64мм (.runtime/physics-overlap-check.json). Счётчик physics_resets и все причины в .runtime/live-match.json/log. make demo-status/demo-stop/demo; не запускать benchmark параллельно. Документ docs/LIVE_MATCH.md.
 
 ## GAME-02
 
@@ -30,4 +30,4 @@ BENCH-03 готов к независимой диагностике через 
 
 ## GAME-03 — пасы на ход
 
-StrategyTemplate c63d91d, checkout чистый;47unit и4живых тактических критерия прошли140152. Adaptive выбирает будущую свободную точку, получатель начинает забег, удар разрешён при скорости к точке≥350мм/с и расчётной достижимости. Приём подтверждён, следующий удар дал гол; замер0,971м/с и432мм до встречи на первых100мм полёта. Фиксированная точка/коррекция недолёта; прежний пас — запасной. BLUE adaptive/YELLOW baseline, постоянное демо восстанавливается после тестов. Детали/ограничения docs/GAME_03.md. ZCode — BENCH-04 через файлы, старый BENCH-03 сохраняется.
+StrategyTemplate c63d91d, checkout чистый;47unit и4живых тактических критерия прошли140152. Adaptive выбирает будущую свободную точку, получатель начинает забег, удар разрешён при скорости к точке≥350мм/с и расчётной достижимости. Приём подтверждён, следующий удар дал гол; замер0,971м/с и432мм до встречи на первых100мм полёта. Фиксированная точка/коррекция недолёта; прежний пас — запасной. BLUE adaptive/YELLOW baseline, постоянное демо восстановлено и подтверждено active, PID36702/runner36710, свежий vision14:05:20. Детали/ограничения docs/GAME_03.md. ZCode — BENCH-04 через файлы, старый BENCH-03 сохраняется.
