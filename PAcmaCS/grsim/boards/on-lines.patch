@@ -1,0 +1,36 @@
+--- a/include/sslworld.h
++++ b/include/sslworld.h
+@@ -46,7 +46,7 @@
+ #include "ssl_simulation_robot_control.pb.h"
+ #include "ssl_simulation_robot_feedback.pb.h"
+ 
+-#define WALL_COUNT 10
++#define WALL_COUNT 16
+ 
+ 
+ class RobotsFormation;
+--- a/src/sslworld.cpp
++++ b/src/sslworld.cpp
+@@ -238,6 +238,22 @@
+                              gsiz_x, gthick, gsiz_z,
+                              tone, tone, tone);
+     
++    // divC training boards: inner faces coincide with the marked field.
++    // End boards are split around the open goal mouth.
++    const double half_length = cfg->Field_Length() / 2.0;
++    const double half_width = cfg->Field_Width() / 2.0;
++    const double end_length = (cfg->Field_Width() - cfg->Goal_Width()) / 2.0;
++    const double end_y = cfg->Goal_Width() / 2.0 + end_length / 2.0;
++    walls[10] = new PFixedBox(0, half_width + thick/2, pos_z,
++                              cfg->Field_Length()+2*thick, thick, siz_z, tone, tone, tone);
++    walls[11] = new PFixedBox(0, -half_width - thick/2, pos_z,
++                              cfg->Field_Length()+2*thick, thick, siz_z, tone, tone, tone);
++    int board = 12;
++    for (int sx : {-1, 1}) for (int sy : {-1, 1}) {
++        walls[board++] = new PFixedBox(sx*(half_length+thick/2), sy*end_y, pos_z,
++                                      thick, end_length, siz_z, tone, tone, tone);
++    }
++
+     p->addObject(ground);
+     p->addObject(ball);
+     p->addObject(ray);

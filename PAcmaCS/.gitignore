@@ -319,3 +319,5 @@ dist
 .codex-tl/
 .claude/
 CLAUDE.md
+# Human annotation data; local shared storage, excluded from source export
+serviz/backend/labels/

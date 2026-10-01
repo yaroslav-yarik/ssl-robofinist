@@ -165,3 +165,12 @@
 - PAc c28d0ee: глобальное табло, рамка, XML Margin200мм; стратегия407a87b: отражения в прогнозе.65+4теста/production build OK. Физический probe два борта:1677/2428мм, скорости реально меняют знак, эффективный коэффициент0,35.
 -165345-tactics пас/приём/гол сохранились. Demo/train используют arena_event с пересечением створов/escape за бортами; счёт сохраняется атомарно. Реальный MATCH_SCORE3:1 подтверждён и сохранён при demo-restart, никаких тестовых голов не добавляли. Сейчас active PID57073, свежие данные2026-10-01 17:07:06.
 - Геометрия пока4900×3400 между стенками вокруг разметки4500×3000: единый Margin старого grSim, нельзя обнулить без блокировки ворот. docs/BOARDS_SCORE.md/INBOX сохраняют ограничения. Автообновление/скриншот UI заблокированы unavailable admin policy browser check; обхода не было.
+
+## [2026-10-01 18:00] Codex — НАЧАЛ: LIVE-04 стенки по линиям и 60 ситуаций разметки
+- Пути PAcmaCS/grsim/boards, docker-compose.yml, serviz/frontend, serviz/backend; StrategyTemplate/bridge/strategy/trajectory.py и границы контакта; tools/arena.py/check_boards.py/generate_shot_cases.py/render_shot_cases.py; docs и координация. Ветки прежние, checkout чистые, чужих активных записей нет. Собственная демо остановится для физических проверок.
+
+## [2026-10-01 18:24] Codex — ЗАВЕРШИЛ: LIVE-04 физические линии и разметка
+- Стратегия2ba3527, PAc c79694c; оба чистые. grSim patch GPL-3 на fe2bd29, физические6 стен на линиях с открытым створом; probe1482/2230/2407мм.66unit+4arena, production build,120 PNG решений/60 чистых кадров, API temp-persistence/validation/CORS OK.
+-181907-tactics: пас на ход/приём/гол,919мм/с;182053-shape GK102мм без своего гола. Dataset60 непересекающихся расстановок/120 решений, не обучение модели и не screenshot браузера.
+- Общая разметка PAcmaCS/serviz/backend/labels/shot-labels.json; страница localhost8000/training, автоматическое сохранение. docs/SHOT_LABELING.md/INBOX для ZCode без ручной передачи.
+- Demo active PID73511, fresh 2026-10-01 18:24:40, счёт11:8 сохранён, boards=True. Browser security check недоступен ранее, визуальное взаимодействие UI не подтверждено; PNG просмотрен собственным рендером. Публикация завершается.

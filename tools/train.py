@@ -83,7 +83,7 @@ def main():
             log=open(out/f"episode-{episode}.log","w")
             env=dict(os.environ,DEBUG_MODE="True",DEBUG_GAME_STATE="RUN",POLARITY="1",IS_SIMULATOR_USED="True")
             runner=subprocess.Popen([str(ROOT/"StrategyTemplate/.venv/bin/python"),"main.py","--blue",blue,"--yellow",yellow],cwd=ROOT/"StrategyTemplate",env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            stats={"episode":episode,"seed":args.seed+episode//2 if args.swap else args.seed+episode,"blue":blue,"yellow":yellow,"goals_blue":0,"goals_yellow":0,"outs":0,"escapes":0,"boards":True,"board_margin_mm":200,"frames":0,"ball_distance_mm":0,"max_ball_speed_m_s":0,"robot_distance_mm":0,"rule_profile":"debug-run-drill","code":version,"geometry_mm":[4500,3000]}
+            stats={"episode":episode,"seed":args.seed+episode//2 if args.swap else args.seed+episode,"blue":blue,"yellow":yellow,"goals_blue":0,"goals_yellow":0,"outs":0,"escapes":0,"boards":True,"board_margin_mm":0,"frames":0,"ball_distance_mm":0,"max_ball_speed_m_s":0,"robot_distance_mm":0,"rule_profile":"debug-run-drill","code":version,"geometry_mm":[4500,3000]}
             traces=open(out/f"episode-{episode}-vision.jsonl","w");next_trace=0
             end=time.monotonic()+args.seconds;previous=None;last_reset=time.monotonic();previous_bots={};last_frame=time.monotonic()
             try:

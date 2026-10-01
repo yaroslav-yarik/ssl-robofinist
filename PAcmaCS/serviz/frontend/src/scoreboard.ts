@@ -6,7 +6,7 @@ header.setAttribute('aria-label', 'Счёт тренировочного мат�
 header.innerHTML = `<div class="score-team blue-team"><span class="score-dot"></span>Синие</div>
   <div class="score-tally" aria-live="polite"><span id="blueScore">—</span><span class="score-colon">:</span><span id="yellowScore">—</span></div>
   <div class="score-team yellow-team">Жёлтые<span class="score-dot"></span></div>
-  <div id="scoreStatus">Ожидаем матч…</div>`;
+  <div id="scoreStatus">Ожидаем матч…</div><a href="/training/" style="color:#a8ccff;margin-left:auto;font-size:14px">Разметка ударов ↗</a>`;
 document.body.appendChild(header);
 const blue = header.querySelector('#blueScore')!;
 const yellow = header.querySelector('#yellowScore')!;

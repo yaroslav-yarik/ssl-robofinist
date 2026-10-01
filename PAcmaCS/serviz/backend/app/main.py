@@ -25,6 +25,8 @@ app = Flask(
 )
 app.config["SECRET_KEY"] = "secret!"
 sio = SocketIO(app, cors_allowed_origins="*")
+from shot_labels import install_shot_labels
+install_shot_labels(app)
 
 version = "version unknown"
 import os

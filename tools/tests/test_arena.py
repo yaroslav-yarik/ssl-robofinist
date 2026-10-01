@@ -8,9 +8,9 @@ class ArenaTests(unittest.TestCase):
         self.assertEqual(arena_event((2200,0),(2310,30)),'goal-blue')
         self.assertIsNone(arena_event((2310,30),(2320,35)))
         self.assertEqual(arena_event((-2200,0),(-2310,30)),'goal-yellow')
-    def test_board_strip_is_playable_not_an_out(self):
-        self.assertIsNone(arena_event((2000,800),(2400,850)))
-        self.assertIsNone(arena_event((1000,1400),(1000,1670)))
+    def test_marked_lines_are_physical_bounds(self):
+        self.assertEqual(arena_event((2000,800),(2400,850)),'escape')
+        self.assertEqual(arena_event((1000,1400),(1000,1670)),'escape')
         self.assertEqual(arena_event((1000,1400),(1000,1670),boards=False),'out')
     def test_outside_physical_arena_is_explicit_escape(self):
         self.assertEqual(arena_event((2200,800),(2600,900)),'escape')

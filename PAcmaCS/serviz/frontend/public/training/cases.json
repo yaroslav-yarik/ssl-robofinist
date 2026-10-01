@@ -1,0 +1,7049 @@
+{
+  "version": 1,
+  "dataset": "ssl-shots-v1",
+  "kind": "synthetic-strategy-snapshots",
+  "seed": 93200,
+  "field_mm": [
+    4500,
+    3000
+  ],
+  "goal_mm": [
+    800,
+    180
+  ],
+  "board_margin_mm": 0,
+  "transform": {
+    "width": 1100,
+    "height": 800,
+    "origin": [
+      550,
+      420
+    ],
+    "scale": 0.2
+  },
+  "profiles": {
+    "blue": "adaptive",
+    "yellow": "baseline"
+  },
+  "source_sha256": {
+    "safety.py": "ea278c28549c8a03e63ffc8ac183f292ae83fafb9ecde4e665587aa94f103a39",
+    "trajectory.py": "a9108f001a0dd7210150add509d30cb5e6517d828b461d26ba55a1ad160bd21d",
+    "tactics.py": "88efe2af2e1b1b92d00b5eee34997af4d5ab890235fa5f14aad3f8e56c670e30",
+    "strategy.py": "3b0c67a28cbc1692ae484919a18cab084dd9563b594716917211b0cf698297cd"
+  },
+  "cases": [
+    {
+      "id": "001",
+      "category": "Открытый створ",
+      "ball": {
+        "x": 585,
+        "y": -155,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 71,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 435,
+          "y": -155,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -685,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -37,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1230,
+          "y": -1050,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -62,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.5602400126955968,
+                0.8283303255192566
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9985087345515088,
+                0.05459218830881265
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "002",
+      "category": "Открытый створ",
+      "ball": {
+        "x": -988,
+        "y": 730,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 129,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1434,
+          "y": -1050,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 978,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -253,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -838,
+          "y": 730,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 572,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "contest-block",
+          "decision": "block",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.8656140662891025,
+                -0.5007117816093858
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "003",
+      "category": "Открытый створ",
+      "ball": {
+        "x": 212,
+        "y": 475,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 62,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 62,
+          "y": 475,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 348,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 310,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 914,
+          "y": -1050,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -750,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.9346982709291367,
+                -0.35544217859179633
+              ],
+              "endpoint": [
+                2250.0,
+                -300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9818924829802946,
+                -0.1894390452541186
+              ],
+              "endpoint": [
+                -2250.0,
+                -5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "004",
+      "category": "Открытый створ",
+      "ball": {
+        "x": -463,
+        "y": 308,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -84,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1101,
+          "y": 1050,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 742,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -283,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -313,
+          "y": 308,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 258,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.8080978621106262,
+                -0.5890482537553572
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0000000000002
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9854696661378182,
+                -0.1698515149247051
+              ],
+              "endpoint": [
+                -2250.0,
+                -5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "005",
+      "category": "Открытый створ",
+      "ball": {
+        "x": 673,
+        "y": 9,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -139,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 523,
+          "y": 9,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -814,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -214,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1264,
+          "y": 1050,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 574,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                300
+              ],
+              "direction": [
+                0.9833975916872858,
+                0.18146398172542813
+              ],
+              "endpoint": [
+                2250.0,
+                300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.999995259825774,
+                -0.0030790138003530506
+              ],
+              "endpoint": [
+                -2250.0,
+                -1.7763568394002505e-15
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "006",
+      "category": "Открытый створ",
+      "ball": {
+        "x": -509,
+        "y": -102,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 263,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1091,
+          "y": 1050,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 357,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -66,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -359,
+          "y": -102,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 743,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8561842403759827,
+                0.5166706364133746
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9982881861189409,
+                0.05848672888232738
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "007",
+      "category": "Вратарь смещён",
+      "ball": {
+        "x": 736,
+        "y": -446,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 155,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 586,
+          "y": -446,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -240,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 350,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1398,
+          "y": 80,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 824,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.9953824904947657,
+                0.09598800766990474
+              ],
+              "endpoint": [
+                2250.0,
+                -300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.98902848235381,
+                0.1477249508137305
+              ],
+              "endpoint": [
+                -2250.0,
+                -5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "008",
+      "category": "Вратарь смещён",
+      "ball": {
+        "x": -382,
+        "y": -148,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 350,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1114,
+          "y": 336,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 1081,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -75,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -232,
+          "y": -148,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -1098,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8298946184235577,
+                0.5579201755731886
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9968760727030894,
+                0.07898161603857454
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "009",
+      "category": "Вратарь смещён",
+      "ball": {
+        "x": 1250,
+        "y": 649,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 171,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1100,
+          "y": 649,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -651,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 350,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1787,
+          "y": 1266,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 744,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.7253615375269463,
+                -0.6883680991130721
+              ],
+              "endpoint": [
+                2250.0,
+                -299.9999999999999
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9832391310405278,
+                -0.182320627441515
+              ],
+              "endpoint": [
+                -2250.0,
+                1.1368683772161603e-13
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "010",
+      "category": "Вратарь смещён",
+      "ball": {
+        "x": -904,
+        "y": 785,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -350,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1619,
+          "y": -950,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -771,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 60,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -754,
+          "y": 785,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 917,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.7822249937995532,
+                -0.6229960345582379
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0000000000002
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.8638254506393154,
+                -0.5037912174976691
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "011",
+      "category": "Вратарь смещён",
+      "ball": {
+        "x": 77,
+        "y": -147,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 215,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -73,
+          "y": -147,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 1084,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -350,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 608,
+          "y": -488,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -502,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                300
+              ],
+              "direction": [
+                0.979491069736326,
+                0.20148757854217106
+              ],
+              "endpoint": [
+                2250.0,
+                299.99999999999994
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9980106351235022,
+                0.06304579431162648
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "012",
+      "category": "Вратарь смещён",
+      "ball": {
+        "x": -679,
+        "y": 534,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -350,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1385,
+          "y": 266,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -465,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 185,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -529,
+          "y": 534,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -968,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.7954317200324988,
+                -0.6060432152628562
+              ],
+              "endpoint": [
+                1400.0000000000005,
+                -1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9467984564006725,
+                -0.3218271010298912
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "013",
+      "category": "Перекрытый удар",
+      "ball": {
+        "x": 875,
+        "y": -507,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -16,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 725,
+          "y": -507,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 1375,
+          "y": -1000,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 261,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1305,
+          "y": -329,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 806,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "pass-prepare",
+          "decision": "pass",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender-run"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1317.4227589250568,
+                -987.4711161926117
+              ],
+              "direction": [
+                0.6773793067640379,
+                -0.7356339271457452
+              ],
+              "endpoint": [
+                1317.4227589250568,
+                -987.4711161926116
+              ],
+              "allow_kick": false
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9870933347144486,
+                0.16014602262407213
+              ],
+              "endpoint": [
+                -2250.0,
+                -5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "014",
+      "category": "Перекрытый удар",
+      "ball": {
+        "x": -993,
+        "y": 106,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 11,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1423,
+          "y": 69,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 18,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 284,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -9,
+          "y": 700,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": -1493,
+          "y": -1000,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.9922543228471847,
+                -0.1242230203749482
+              ],
+              "endpoint": [
+                2249.9999999999995,
+                -300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9964632656714386,
+                -0.0840295196190712
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "015",
+      "category": "Перекрытый удар",
+      "ball": {
+        "x": 785,
+        "y": -546,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -123,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 635,
+          "y": -546,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 1285,
+          "y": -1000,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -312,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1215,
+          "y": -355,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 156,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "pass-prepare",
+          "decision": "pass",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender-run"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1430.5254324376117,
+                -1001.0277174105684
+              ],
+              "direction": [
+                0.8173478536751554,
+                -0.5761445010521377
+              ],
+              "endpoint": [
+                1430.5254324376117,
+                -1001.0277174105684
+              ],
+              "allow_kick": false
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9842002812084342,
+                0.17705876558148437
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "016",
+      "category": "Перекрытый удар",
+      "ball": {
+        "x": -282,
+        "y": 272,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -64,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -712,
+          "y": 177,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -922,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 304,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -132,
+          "y": 272,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": -782,
+          "y": 1000,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.7862210087921757,
+                -0.617945406434754
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9905835023786984,
+                -0.13690991496290952
+              ],
+              "endpoint": [
+                -2250.0,
+                5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "017",
+      "category": "Перекрытый удар",
+      "ball": {
+        "x": 388,
+        "y": -102,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -67,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 238,
+          "y": -102,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 888,
+          "y": 1000,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 48,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 818,
+          "y": -67,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 605,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.6599807872283797,
+                0.7512824771611596
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9992533206592109,
+                0.03863678495346456
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "018",
+      "category": "Перекрытый удар",
+      "ball": {
+        "x": -672,
+        "y": -454,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -139,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1102,
+          "y": -295,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 659,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 271,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -522,
+          "y": -454,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": -1172,
+          "y": 1000,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8092762174280815,
+                0.5874282968203836
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0000000000002
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.961016726637053,
+                0.27649023694120534
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019",
+      "category": "Пас на ход",
+      "ball": {
+        "x": 589,
+        "y": -673,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -71,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 439,
+          "y": -673,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 1089,
+          "y": -1000,
+          "vx": 450,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 203,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1019,
+          "y": -438,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -1043,
+          "vx": -350,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "lead-pass-prepare",
+          "decision": "pass",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender-run"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1261.0837705287277,
+                -966.0285239505253
+              ],
+              "direction": [
+                0.916661523191439,
+                -0.3996644241114674
+              ],
+              "endpoint": [
+                1261.0837705287277,
+                -966.0285239505253
+              ],
+              "allow_kick": false
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9730337451678295,
+                0.23066280750191942
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "020",
+      "category": "Пас на ход",
+      "ball": {
+        "x": -1164,
+        "y": -779,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 68,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1594,
+          "y": -506,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -172,
+          "vx": 350,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 307,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1014,
+          "y": -779,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": -1664,
+          "y": -1000,
+          "vx": -450,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8140980195150564,
+                0.5807274873997809
+              ],
+              "endpoint": [
+                1400.0,
+                1049.9999999999998
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.8125690655007222,
+                0.5828649189917703
+              ],
+              "endpoint": [
+                -2250.0,
+                -1.1368683772161603e-13
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "021",
+      "category": "Пас на ход",
+      "ball": {
+        "x": 690,
+        "y": -63,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 265,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 540,
+          "y": -63,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 1190,
+          "y": -1000,
+          "vx": 450,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 53,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1120,
+          "y": -41,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 544,
+          "vx": -350,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "lead-pass-prepare",
+          "decision": "pass",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender-run"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1386.8836491460038,
+                -933.6399723330741
+              ],
+              "direction": [
+                0.6248982453411319,
+                -0.7807062078461874
+              ],
+              "endpoint": [
+                1386.8836491460038,
+                -933.6399723330741
+              ],
+              "allow_kick": false
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.999770487201639,
+                0.021423653297177978
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "022",
+      "category": "Пас на ход",
+      "ball": {
+        "x": -348,
+        "y": -191,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 187,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -778,
+          "y": -124,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 951,
+          "vx": 350,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 246,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -198,
+          "y": -191,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": -285,
+          "y": 679,
+          "vx": -450,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8154005999962285,
+                0.5788971078920593
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0000000000002
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9949956677942549,
+                0.09991807179216755
+              ],
+              "endpoint": [
+                -2250.0,
+                -2.842170943040401e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "023",
+      "category": "Пас на ход",
+      "ball": {
+        "x": 1173,
+        "y": -414,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 284,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1023,
+          "y": -414,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 1673,
+          "y": 1000,
+          "vx": 450,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -160,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1603,
+          "y": -269,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 286,
+          "vx": -350,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "pass-prepare",
+          "decision": "pass",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender-run"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1644.6628629378692,
+                919.862576388294
+              ],
+              "direction": [
+                0.3333780830838922,
+                0.9427932189612469
+              ],
+              "endpoint": [
+                1644.6628629378692,
+                919.862576388294
+              ],
+              "allow_kick": false
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9927652442615406,
+                0.12007151946370956
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "024",
+      "category": "Пас на ход",
+      "ball": {
+        "x": -135,
+        "y": -131,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -16,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -565,
+          "y": -85,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -678,
+          "vx": 350,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 149,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": -131,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": -635,
+          "y": 1000,
+          "vx": -450,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.7925664023090154,
+                0.6097856163693467
+              ],
+              "endpoint": [
+                1400.0000000000002,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9980873105851126,
+                0.0618200651000708
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "025",
+      "category": "Борьба за мяч",
+      "ball": {
+        "x": 886,
+        "y": 670,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 222,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 736,
+          "y": 670,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -53,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -141,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1036,
+          "y": 670,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -897,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.28632560506549193,
+                -0.9581323749273272
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0000000000002
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9779300105667437,
+                -0.20893275098205302
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "026",
+      "category": "Борьба за мяч",
+      "ball": {
+        "x": -578,
+        "y": 471,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -47,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -728,
+          "y": 471,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -645,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 200,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -428,
+          "y": 471,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -959,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.7927282677856372,
+                -0.609575174571261
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9625383257310446,
+                -0.2711456647244749
+              ],
+              "endpoint": [
+                -2250.0,
+                5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "027",
+      "category": "Борьба за мяч",
+      "ball": {
+        "x": 973,
+        "y": -11,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 232,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 823,
+          "y": -11,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -583,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -202,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1123,
+          "y": -11,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 696,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.3733496103888942,
+                0.9276907180857534
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9999941758712168,
+                0.0034129494057038114
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "028",
+      "category": "Борьба за мяч",
+      "ball": {
+        "x": -469,
+        "y": -360,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 128,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -619,
+          "y": -360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -1017,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -235,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -319,
+          "y": -360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -1094,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.7983053875971033,
+                0.6022528606270282
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9801764336760685,
+                0.1981266233146461
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "029",
+      "category": "Борьба за мяч",
+      "ball": {
+        "x": 324,
+        "y": 756,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -153,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 174,
+          "y": 756,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -69,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 137,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 474,
+          "y": 756,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 487,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.511835053979656,
+                -0.8590837430178985
+              ],
+              "endpoint": [
+                1399.9999999999998,
+                -1049.9999999999998
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.959472273504088,
+                -0.2818030453648371
+              ],
+              "endpoint": [
+                -2250.0,
+                -1.1368683772161603e-13
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "030",
+      "category": "Борьба за мяч",
+      "ball": {
+        "x": -76,
+        "y": -384,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -232,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -226,
+          "y": -384,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 737,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 30,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 74,
+          "y": -384,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -592,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.7172377456350243,
+                0.6968285414909383
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9847561860254803,
+                0.17394037508453747
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "031",
+      "category": "Боковой борт",
+      "ball": {
+        "x": 1031,
+        "y": 1248,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -157,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 881,
+          "y": 1248,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 566,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -264,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1630,
+          "y": 1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -27,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                100
+              ],
+              "direction": [
+                0.7279895678574159,
+                -0.6855882066450479
+              ],
+              "endpoint": [
+                2250.0,
+                100.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9346681283410533,
+                -0.3555214337609371
+              ],
+              "endpoint": [
+                -2250.0,
+                -2.2737367544323206e-13
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "032",
+      "category": "Боковой борт",
+      "ball": {
+        "x": -104,
+        "y": 1325,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -148,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -802,
+          "y": 1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 500,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -231,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 46,
+          "y": 1325,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -280,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.9142155815910278,
+                -0.4052281707583751
+              ],
+              "endpoint": [
+                2250.0,
+                281.5840561313653
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.918757901899214,
+                -0.3948213744185515
+              ],
+              "endpoint": [
+                -2250.0,
+                402.7911485161221
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "033",
+      "category": "Боковой борт",
+      "ball": {
+        "x": 846,
+        "y": 1288,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 98,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 696,
+          "y": 1288,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -456,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 172,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1463,
+          "y": 1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -691,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                300
+              ],
+              "direction": [
+                0.8178064193007666,
+                -0.5754934061746135
+              ],
+              "endpoint": [
+                2250.0,
+                300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9232885368896713,
+                -0.3841071174140493
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "034",
+      "category": "Боковой борт",
+      "ball": {
+        "x": -271,
+        "y": -1320,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 184,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -803,
+          "y": -1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 593,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 220,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -121,
+          "y": -1320,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -1033,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8934596644275865,
+                0.44914343815861807
+              ],
+              "endpoint": [
+                2250.0,
+                -52.689731076666476
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9043365271522519,
+                0.42682015610582935
+              ],
+              "endpoint": [
+                -2250.0,
+                -385.97039534240935
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "035",
+      "category": "Боковой борт",
+      "ball": {
+        "x": 169,
+        "y": -1333,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 239,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 19,
+          "y": -1333,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -756,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -330,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 842,
+          "y": -1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -177,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.9367166749822781,
+                0.3500883757141116
+              ],
+              "endpoint": [
+                2250.0,
+                -555.2473141359957
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9371624232146105,
+                0.3488933827324894
+              ],
+              "endpoint": [
+                -2250.0,
+                -432.4377581476913
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "036",
+      "category": "Боковой борт",
+      "ball": {
+        "x": -1108,
+        "y": -1297,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -266,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1793,
+          "y": -1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 328,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -257,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -958,
+          "y": -1297,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -290,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8225097947797414,
+                0.5687509450465886
+              ],
+              "endpoint": [
+                1717.231110538406,
+                656.5972389532919
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.8233960114580173,
+                0.5674671869941279
+              ],
+              "endpoint": [
+                -2250.0,
+                -509.9576552116488
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "037",
+      "category": "Возврат из обороны",
+      "ball": {
+        "x": -1028,
+        "y": -81,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -261,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1178,
+          "y": -81,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 10,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -314,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -508,
+          "y": 305,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -653,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                100
+              ],
+              "direction": [
+                0.9984790408170983,
+                0.0551326132971003
+              ],
+              "endpoint": [
+                2250.0,
+                100.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9978103767616825,
+                0.06613964035818026
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "038",
+      "category": "Возврат из обороны",
+      "ball": {
+        "x": 922,
+        "y": 11,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 41,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 407,
+          "y": 330,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 902,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 12,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1072,
+          "y": 11,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 779,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.41075767798918117,
+                -0.9117445530261951
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9999939870845059,
+                -0.0034678227799273533
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "039",
+      "category": "Возврат из обороны",
+      "ball": {
+        "x": -1417,
+        "y": -294,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 136,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1567,
+          "y": -294,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 822,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -273,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -857,
+          "y": 142,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 799,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                600,
+                -900
+              ],
+              "direction": [
+                0.957708589433146,
+                -0.2877399133348966
+              ],
+              "endpoint": [
+                600.0,
+                -900.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9429903335828895,
+                0.3328201177351375
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "040",
+      "category": "Возврат из обороны",
+      "ball": {
+        "x": 958,
+        "y": -423,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 145,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 346,
+          "y": -889,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 208,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -4,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1108,
+          "y": -423,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -693,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.28740754035801586,
+                0.9578083867587271
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9914184939798093,
+                0.13072631638200105
+              ],
+              "endpoint": [
+                -2250.0,
+                5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "041",
+      "category": "Возврат из обороны",
+      "ball": {
+        "x": -1294,
+        "y": 65,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 60,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1444,
+          "y": 65,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 595,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 152,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -629,
+          "y": -256,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -1046,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -150
+              ],
+              "direction": [
+                0.9981648872723449,
+                -0.06055458542989677
+              ],
+              "endpoint": [
+                2249.9999999999995,
+                -149.99999999999997
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9976965523236094,
+                -0.0678350166328814
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "042",
+      "category": "Возврат из обороны",
+      "ball": {
+        "x": 1060,
+        "y": 395,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 126,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 526,
+          "y": 59,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 35,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -146,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1210,
+          "y": 395,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 358,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.22903933372554727,
+                -0.9734171683335759
+              ],
+              "endpoint": [
+                1400.0,
+                -1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9929546974753679,
+                -0.11849459380748349
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "043",
+      "category": "Угловая зона",
+      "ball": {
+        "x": 1936,
+        "y": 1010,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -129,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1786,
+          "y": 1010,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -695,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 139,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 2110,
+          "y": 1273,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 756,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                300
+              ],
+              "direction": [
+                0.4044645782999465,
+                -0.9145536643087961
+              ],
+              "endpoint": [
+                2250.0,
+                300.0000000000001
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9721041224290261,
+                -0.2345497285363871
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "044",
+      "category": "Угловая зона",
+      "ball": {
+        "x": -1899,
+        "y": 1128,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -88,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -2110,
+          "y": 1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 1014,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 179,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1749,
+          "y": 1128,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 74,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "contest-block",
+          "decision": "block",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.2971180047739319,
+                -0.9548407674786188
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "045",
+      "category": "Угловая зона",
+      "ball": {
+        "x": 1882,
+        "y": 1124,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -305,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1732,
+          "y": 1124,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -473,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 275,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 2110,
+          "y": 1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 103,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                300
+              ],
+              "direction": [
+                0.4077828306037013,
+                -0.9130789467865486
+              ],
+              "endpoint": [
+                2250.0,
+                300.0000000000001
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9649360651760329,
+                -0.26248502837799154
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "046",
+      "category": "Угловая зона",
+      "ball": {
+        "x": -1885,
+        "y": -1066,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -94,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -2110,
+          "y": -1357,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 687,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 15,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1735,
+          "y": -1066,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -956,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "contest-block",
+          "decision": "block",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.3239385674552616,
+                0.9460781175542708
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "047",
+      "category": "Угловая зона",
+      "ball": {
+        "x": 1856,
+        "y": -1045,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 179,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1706,
+          "y": -1045,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -106,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 139,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 2110,
+          "y": -1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 500,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.46750605229458647,
+                0.8839898704554998
+              ],
+              "endpoint": [
+                2250.0,
+                -300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9691064060210118,
+                0.24664300883876214
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "048",
+      "category": "Угловая зона",
+      "ball": {
+        "x": -1956,
+        "y": -975,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 15,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -2110,
+          "y": -1360,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 412,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 310,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1806,
+          "y": -975,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 229,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "contest-block",
+          "decision": "block",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.288698933297739,
+                0.9574199318547466
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "049",
+      "category": "Движущийся соперник",
+      "ball": {
+        "x": 949,
+        "y": -449,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -174,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 799,
+          "y": -449,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -51,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 140,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1579,
+          "y": -136,
+          "vx": -450,
+          "vy": -700,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 446,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "pass-prepare",
+          "decision": "pass",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender-run"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1394.6378152738953,
+                -984.656653959222
+              ],
+              "direction": [
+                0.6395551144247626,
+                -0.7687452475385644
+              ],
+              "endpoint": [
+                1394.6378152738953,
+                -984.656653959222
+              ],
+              "allow_kick": false
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9902932296256045,
+                0.13899395439259032
+              ],
+              "endpoint": [
+                -2249.9999999999995,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "050",
+      "category": "Движущийся соперник",
+      "ball": {
+        "x": -59,
+        "y": 723,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 147,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -683,
+          "y": 1087,
+          "vx": 450,
+          "vy": -700,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 789,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -283,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 91,
+          "y": 723,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -636,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                -1050
+              ],
+              "direction": [
+                0.6354171636208453,
+                -0.7721690411924323
+              ],
+              "endpoint": [
+                1400.0000000000002,
+                -1050.0000000000002
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9496325185406785,
+                -0.3133657283911048
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "051",
+      "category": "Движущийся соперник",
+      "ball": {
+        "x": 698,
+        "y": 398,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -84,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 548,
+          "y": 398,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 584,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 110,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1307,
+          "y": 976,
+          "vx": -450,
+          "vy": -700,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -92,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.9120094462141416,
+                -0.4101691968153807
+              ],
+              "endpoint": [
+                2250.0,
+                -300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 2,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9910093030456824,
+                -0.13379297917645236
+              ],
+              "endpoint": [
+                -2250.0,
+                5.684341886080802e-14
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "052",
+      "category": "Движущийся соперник",
+      "ball": {
+        "x": -923,
+        "y": -680,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -91,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1454,
+          "y": -1161,
+          "vx": 450,
+          "vy": 700,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 450,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -53,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -773,
+          "y": -680,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -717,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "defend",
+          "decision": "clear",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                1400,
+                1050
+              ],
+              "direction": [
+                0.8020255155003493,
+                0.5972897726283273
+              ],
+              "endpoint": [
+                1400.0,
+                1050.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.8899570678716243,
+                0.4560443151113071
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "053",
+      "category": "Движущийся соперник",
+      "ball": {
+        "x": 948,
+        "y": -677,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 246,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 798,
+          "y": -677,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 717,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -180,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 1498,
+          "y": -1229,
+          "vx": -450,
+          "vy": 700,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 1018,
+          "y": 760,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                2250,
+                -300
+              ],
+              "direction": [
+                0.9605435200397711,
+                0.2781297289208861
+              ],
+              "endpoint": [
+                2250.0,
+                -300.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "defend",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.9783187215738404,
+                0.20710499515493744
+              ],
+              "endpoint": [
+                -2250.0,
+                0.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "054",
+      "category": "Движущийся соперник",
+      "ball": {
+        "x": -1060,
+        "y": 627,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -211,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -1629,
+          "y": -950,
+          "vx": 450,
+          "vy": 700,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 194,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 279,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -910,
+          "y": 627,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -355,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "contest-block",
+          "decision": "block",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "attack",
+          "decision": "shoot",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 1,
+              "target": [
+                -2250,
+                0
+              ],
+              "direction": [
+                -0.8847084823475128,
+                -0.4661447213713365
+              ],
+              "endpoint": [
+                -2250.0,
+                1.1368683772161603e-13
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "055",
+      "category": "Выход вратаря",
+      "ball": {
+        "x": -1856,
+        "y": 114,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1686,
+          "y": 114,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -700,
+          "y": -850,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -11,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -172,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1198,
+          "y": 620,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 196,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                600,
+                900
+              ],
+              "direction": [
+                0.9524151414731166,
+                0.30480386856590785
+              ],
+              "endpoint": [
+                600.0,
+                900.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "defender"
+          },
+          "proposals": []
+        }
+      }
+    },
+    {
+      "id": "056",
+      "category": "Выход вратаря",
+      "ball": {
+        "x": 2030,
+        "y": 44,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 201,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1565,
+          "y": 452,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -18,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1860,
+          "y": 44,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 700,
+          "y": -850,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 664,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                -600,
+                900
+              ],
+              "direction": [
+                -0.9509011297867226,
+                0.3094948163868573
+              ],
+              "endpoint": [
+                -600.0,
+                900.0000000000001
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "057",
+      "category": "Выход вратаря",
+      "ball": {
+        "x": -2012,
+        "y": 90,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1842,
+          "y": 90,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -700,
+          "y": -850,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": 817,
+          "y": 864,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": 331,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1509,
+          "y": 494,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -276,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "attacker"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                600,
+                900
+              ],
+              "direction": [
+                0.9551283643034021,
+                0.2961921803544241
+              ],
+              "endpoint": [
+                600.0,
+                900.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "defender"
+          },
+          "proposals": []
+        }
+      }
+    },
+    {
+      "id": "058",
+      "category": "Выход вратаря",
+      "ball": {
+        "x": 1992,
+        "y": -224,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": -7,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1404,
+          "y": -597,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": -711,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1822,
+          "y": -224,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 700,
+          "y": -850,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": 778,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                -600,
+                -900
+              ],
+              "direction": [
+                -0.9676331281263854,
+                -0.2523611090329616
+              ],
+              "endpoint": [
+                -600.0,
+                -900.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "059",
+      "category": "Выход вратаря",
+      "ball": {
+        "x": -1843,
+        "y": -158,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1673,
+          "y": -158,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": -700,
+          "y": -850,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 171,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1920,
+          "y": -226,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": -1274,
+          "y": -487,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -896,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                600,
+                -900
+              ],
+              "direction": [
+                0.9568397424572346,
+                -0.29061608223629476
+              ],
+              "endpoint": [
+                600.0,
+                -900.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "defender"
+          },
+          "proposals": []
+        }
+      }
+    },
+    {
+      "id": "060",
+      "category": "Выход вратаря",
+      "ball": {
+        "x": 1934,
+        "y": -238,
+        "vx": 0,
+        "vy": 0
+      },
+      "blue": [
+        {
+          "id": 0,
+          "x": -1920,
+          "y": 277,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 1,
+          "x": 1286,
+          "y": -807,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        },
+        {
+          "id": 2,
+          "x": -850,
+          "y": 1052,
+          "vx": 0,
+          "vy": 0,
+          "heading": 0
+        }
+      ],
+      "yellow": [
+        {
+          "id": 0,
+          "x": 1764,
+          "y": -238,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 1,
+          "x": 700,
+          "y": -850,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        },
+        {
+          "id": 2,
+          "x": 850,
+          "y": -327,
+          "vx": 0,
+          "vy": 0,
+          "heading": 3.141592653589793
+        }
+      ],
+      "decisions": {
+        "blue": {
+          "profile": "adaptive",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "attacker",
+            "2": "defender"
+          },
+          "proposals": []
+        },
+        "yellow": {
+          "profile": "baseline",
+          "phase": "penalty-cover",
+          "decision": "idle",
+          "roles": {
+            "0": "keeper",
+            "1": "defender",
+            "2": "defender"
+          },
+          "proposals": [
+            {
+              "robot": 0,
+              "target": [
+                -600,
+                -900
+              ],
+              "direction": [
+                -0.9675280083686827,
+                -0.2527638285477774
+              ],
+              "endpoint": [
+                -600.0,
+                -900.0
+              ],
+              "allow_kick": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

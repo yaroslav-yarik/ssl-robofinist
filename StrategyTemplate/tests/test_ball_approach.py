@@ -12,7 +12,7 @@ class ApproachTests(unittest.TestCase):
         direction=kick_direction(f,b,aux.Point(1500,-1100))
         self.assertIsNotNone(direction)
         self.assertTrue(legal_contact_point(f,b,f.ball.get_pos()-direction*175))
-        self.assertGreater(direction.x,.5)
+        self.assertGreater(direction.x,.3)
     def test_close_side_contact_retreats_without_spinning(self):
         f=field();f.ball._pos=aux.Point(-2086,-1068);b=f.allies[1]
         b._pos=aux.Point(-2130,-1115);b._angle=.24

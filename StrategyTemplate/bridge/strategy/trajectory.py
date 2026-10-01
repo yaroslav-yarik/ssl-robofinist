@@ -5,7 +5,7 @@ from bridge.auxiliary import aux
 
 BOARDS_ENABLED=(const.IS_SIMULATOR_USED and const.DIV==const.Div.C
                 and os.environ.get('FIELD_BOARDS','true').lower()=='true')
-BOARD_MARGIN=200.
+BOARD_MARGIN=0.
 WALL_X=const.FIELD_DX+BOARD_MARGIN-const.BALL_R
 WALL_Y=const.FIELD_DY+BOARD_MARGIN-const.BALL_R
 RESTITUTION=.35  # Measured rolling speed ratio after wall impact in this grSim.
@@ -32,7 +32,7 @@ def trace_motion(position,velocity,horizon,boards=True,deceleration=650):
                     if abs(goal_y)<const.GOAL_DY/2-const.BALL_R:
                         yield t+dt*fraction,aux.Point(sign*plane,goal_y),aux.Point(vx,vy)
                         return
-            if abs(nx)>WALL_X:
+            if abs(nx)>WALL_X and abs(ny)>=const.GOAL_DY/2-const.BALL_R:
                 sign=1 if nx>0 else -1;nx=sign*(2*WALL_X-abs(nx));vx=-sign*abs(vx)*RESTITUTION
         x,y=nx,ny;t+=dt
         yield t,aux.Point(x,y),aux.Point(vx,vy)

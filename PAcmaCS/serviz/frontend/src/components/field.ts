@@ -498,16 +498,30 @@ function drawField(fieldSvg: SVGSVGElement, cfg: FieldConfig): void {
   field.setAttribute("width", String(cfg.width + cfg.borderSize * 2));
   field.setAttribute("height", String(cfg.height + cfg.borderSize * 2));
   field.setAttribute("fill", fieldColor);
-  field.setAttribute("stroke", "#c4cbd4");
-  field.setAttribute("stroke-width", "20");
+
   fieldSvg.appendChild(field);
+  // Training divC boards coincide with the lines, with open goal mouths.
+  if (cfg.width === 4500 && cfg.height === 3000) {
+    const segments = [[-cfg.width/2,-cfg.height/2,cfg.width/2,-cfg.height/2],
+      [-cfg.width/2,cfg.height/2,cfg.width/2,cfg.height/2]];
+    for (const x of [-cfg.width/2,cfg.width/2]) {
+      segments.push([x,-cfg.height/2,x,-cfg.goalWidth/2], [x,cfg.goalWidth/2,x,cfg.height/2]);
+    }
+    for (const [x1,y1,x2,y2] of segments) {
+      const board = document.createElementNS(svgNS, "line");
+      for (const [name,value] of Object.entries({x1,y1,x2,y2})) board.setAttribute(name,String(value));
+      board.setAttribute("stroke", "#c4cbd4");board.setAttribute("stroke-width", "30");
+      fieldSvg.appendChild(board);
+    }
+  }
+
 
   const boarder_rect = document.createElementNS(svgNS, "rect");
   boarder_rect.setAttribute("x", String(-cfg.width / 2));
   boarder_rect.setAttribute("y", String(-cfg.height / 2));
   boarder_rect.setAttribute("width", String(cfg.width));
   boarder_rect.setAttribute("height", String(cfg.height));
-  boarder_rect.setAttribute("fill", fieldColor);
+  boarder_rect.setAttribute("fill", "none");
   boarder_rect.setAttribute("stroke", "white");
   boarder_rect.setAttribute("stroke-width", lineWidth);
   fieldSvg.appendChild(boarder_rect);

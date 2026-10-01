@@ -30,7 +30,9 @@ services:
     command: [ "sh", "-c", "npm run start" ]
 
   grsim:
-    image: robocupssl/grsim:latest
+    image: robocup-ssl/grsim-boards:local
+    build:
+      context: ./grsim/boards
     network_mode: host
     environment:
       - VNC_PASSWORD=vnc

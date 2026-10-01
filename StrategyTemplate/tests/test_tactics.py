@@ -116,7 +116,7 @@ class KeeperMouthTests(unittest.TestCase):
         lateral=delta.x*normal.x+delta.y*normal.y
         self.assertLess((v.vel.x*normal.x+v.vel.y*normal.y)*lateral,0)
         from bridge.strategy.strategy import legal_contact_point
-        self.assertTrue(legal_contact_point(f,r,f.ball.get_pos()-direction*65))
+        self.assertTrue(legal_contact_point(f,r,f.ball.get_pos()-direction*110))
 
     def test_incoming_transverse_ball_is_included_in_kick_budget(self):
         from math import hypot

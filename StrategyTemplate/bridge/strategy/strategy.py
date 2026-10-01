@@ -20,10 +20,14 @@ def lane_clear(field, a, b):
 
 
 def legal_contact_point(field, robot, point):
-    if BOARDS_ENABLED and (abs(point.x)>const.FIELD_DX+BOARD_MARGIN-const.ROBOT_R
-                           or abs(point.y)>const.FIELD_DY+BOARD_MARGIN-const.ROBOT_R):return False
-    # The marked playing area is surrounded by 300mm of grSim runoff.
-    # Bodies may enter that strip to get behind a ball on the painted line.
+    if BOARDS_ENABLED:
+        if abs(point.y)>const.FIELD_DY-const.ROBOT_R:return False
+        # Only the open mouth permits a body to cross the end line.
+        half=const.GOAL_DY/2
+        for sign in (-1,1):
+            x=sign*const.FIELD_DX
+            for a,b in ((aux.Point(x,half),aux.Point(x,const.FIELD_DY)),(aux.Point(x,-half),aux.Point(x,-const.FIELD_DY))):
+                if segment_distance(point,a,b)<const.ROBOT_R:return False
     if abs(point.x)>const.FIELD_DX+180 or abs(point.y)>const.FIELD_DY+180:
         return False
     # Model posts/side walls as segments; the open goal mouth is traversable.
@@ -65,7 +69,7 @@ def kick_direction(field, robot, target, precise=False):
         if precise and direction.x*wanted.x+direction.y*wanted.y<.999:
             continue
         stage=ball-direction*175
-        contact=ball-direction*65
+        contact=ball-direction*110
         if not legal_contact_point(field,robot,stage) or not legal_contact_point(field,robot,contact):
             continue
         landing=ball+direction*700
