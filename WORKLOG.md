@@ -185,3 +185,10 @@
 - PAc e648d25: убран serve -s catch-all, который подменял /training/ главной страницей; URL скрипта, JSON и PNG теперь абсолютные /training/..., cache version2. Ошибка startup видна в статусе, API initial GET timeout4с.
 - tools/check_annotation_ui.mjs: offline DOM mock для /training и /training/, переключение scene/color, клики с сохранением; offline API не блокирует controls; serve-handler с виртуальными файлами подтверждает training HTML и JS routing. Production build/syntax OK.
 - Только serviz_frontend перезапущен, демо active PID73511, fresh 2026-10-01 18:39:32; разметка человека не трогалась. Browser policy unavailable: прямое взаимодействие не подтверждено, обхода нет.
+
+## [2026-10-01 19:23] Codex — НАЧАЛ: LEARN-01 обзор человеческой разметки
+- Только read-only audit labels/cases, tools/review_shot_labels.py, .runtime/label-review, docs/LABEL_REVIEW.md и координация. Исходные83 стрелки, кадры, стратегии и матч не менять. Интерпретация ломаных путей уточняется; off-possession считать отдельно.
+
+## [2026-10-01 19:27] Codex — ЗАВЕРШИЛ: LEARN-01 обзор83 стрелок
+-33 цепочки пас→приём→удар (пользователь подтвердил),31 прямой доступный удар≤12° от кода,20 off-possession.55blue/57blue/60yellow первая передача>2250мм,02blue направление к своим воротам. raw не менять/не исправлять; специальные исключения записаны.
+- Снимок/отчёт/4 иллюстрации в .runtime/label-review; docs/LABEL_REVIEW.md +INBOX для ZCode. Новая политика не обучалась; матч и source checkout не менялись. Остальные37 этого набора размечать не требуется: следующий приоритет цепочки и реальные спорные эпизоды.
