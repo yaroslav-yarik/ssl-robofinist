@@ -42,10 +42,11 @@ def main():
     ap.add_argument('--yellow',choices=['adaptive','baseline'],default='baseline')
     ap.add_argument('--seed',type=int,default=42)
     ap.add_argument('--stall-seconds',type=float,default=15)
+    ap.add_argument('--overlap-seconds',type=float,default=1,help='reset a sustained invalid ball/body overlap; 0 disables')
     ap.add_argument('--round-seconds',type=float,default=90)
     ap.add_argument('--duration',type=float,default=0,help='0 means unlimited')
     args=ap.parse_args()
-    if args.stall_seconds<=0 or args.round_seconds<=0 or args.duration<0:ap.error('invalid duration')
+    if args.stall_seconds<=0 or args.round_seconds<=0 or args.duration<0 or args.overlap_seconds<0:ap.error('invalid duration')
     runtime=ROOT/'.runtime';runtime.mkdir(exist_ok=True)
     lock=open(ROOT/'.training.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     assert_idle()
@@ -57,15 +58,15 @@ def main():
     ctx=zmq.Context();vision=ctx.socket(zmq.SUB);vision.setsockopt(zmq.SUBSCRIBE,b'')
     vision.setsockopt(zmq.CONFLATE,1);vision.connect('tcp://127.0.0.1:4242')
     state={'pid':os.getpid(),'mode':'debug-run-demo','blue':args.blue,'yellow':args.yellow,
-           'round':0,'goals_blue':0,'goals_yellow':0,'outs':0,'stalls':0,'timed_resets':0,'reloads':0,'running':True}
+           'round':0,'goals_blue':0,'goals_yellow':0,'outs':0,'stalls':0,'physics_resets':0,'timed_resets':0,'reloads':0,'running':True}
     runner=None;stream=None;rng=random.Random(args.seed);owned=False
     start=time.monotonic();last_frame=start;next_state=0;next_hash=0;digest=source_hash()
-    anchor=None;last_progress=start;round_start=start;last_ball_seen=start;robot_cache={}
+    anchor=None;last_progress=start;round_start=start;last_ball_seen=start;robot_cache={};overlap_since=None
     def publish():
         state['updated_at']=time.strftime('%Y-%m-%d %H:%M:%S')
         tmp=runtime/'live-match.json.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(runtime/'live-match.json')
     def new_round(reason,restart=False):
-        nonlocal runner,stream,owned,anchor,last_progress,round_start
+        nonlocal runner,stream,owned,anchor,last_progress,round_start,overlap_since
         if restart:
             end_runner(runner)
             if stream:stream.close()
@@ -79,7 +80,7 @@ def main():
             owned=True
         state['runner_pid']=runner.pid;state['source_sha256']=digest
         state['round']+=1;state['last_reset_reason']=reason
-        anchor=None;round_start=last_progress=time.monotonic()
+        anchor=None;overlap_since=None;round_start=last_progress=time.monotonic()
         log.info('ROUND %s %s ball=%s',state['round'],reason,state['ball_start_mm']);publish()
     def interrupt(signum,frame):raise KeyboardInterrupt
     signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGTERM,interrupt)
@@ -112,11 +113,17 @@ def main():
             if now-round_start<1:continue
             if anchor is None or math.dist(ball,anchor)>80:
                 anchor=ball;last_progress=now
+            inside=any(now-ts<.1 and math.hypot(b.x-r['x'],b.y-r['y'])<85
+                       for ts,r in robot_cache.values())
+            overlap_since=(overlap_since if overlap_since is not None else now) if inside else None
             reason=None
             if abs(b.x)>2272 or abs(b.y)>1522:
                 if abs(b.x)>2272 and abs(b.y)<378:
                     color='blue' if b.x>0 else 'yellow';state['goals_'+color]+=1;reason='goal-'+color
                 else:state['outs']+=1;reason='out'
+            elif (args.overlap_seconds>0 and overlap_since is not None
+                  and now-overlap_since>args.overlap_seconds):
+                state['physics_resets']+=1;reason='physics-overlap'
             elif now-last_progress>args.stall_seconds:
                 state['stalls']+=1;reason='stall'
             elif now-round_start>args.round_seconds:

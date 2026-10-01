@@ -20,7 +20,7 @@ def guard(domain, values, commands_fresh=True):
     values.kick_up=False
     if values.auto_kick in (2,3):
         values.auto_kick=0
-    values.kicker_voltage=max(0,min(6,values.kicker_voltage))
+    values.kicker_voltage=max(0,min(7 if const.IS_SIMULATOR_USED else 6,values.kicker_voltage))
     permitted = state==const.State.RUN or (state in (const.State.KICKOFF,const.State.FREE_KICK,const.State.PENALTY) and field.active_team==field.ally_color)
     if not permitted:
         values.auto_kick=0

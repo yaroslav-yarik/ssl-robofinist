@@ -61,4 +61,69 @@ class TacticsTests(unittest.TestCase):
         f=field();p=PassPlan(1,2,aux.Point(1000,700),f.ball.get_pos(),0)
         self.assertEqual(p.update(f,f.allies[1:3],5),'abort')
 
+
+class ReceiveTests(unittest.TestCase):
+    def test_receiver_meets_stopped_pass_without_kicking(self):
+        from bridge.strategy.strategy import ReceivePass
+        f=field();f.ball._pos=aux.Point(600,400);f.ball._vel=aux.Point(0,0)
+        r=f.allies[2];r._pos=aux.Point(800,500)
+        action=ReceivePass(aux.Point(1100,850),aux.Point(200,0));v=ActionValues()
+        action.process(ActionDomain(f,const.State.RUN,True,r),v)
+        self.assertLess(v.vel.x,0);self.assertLess(v.vel.y,0)
+        self.assertEqual(v.auto_kick,0);self.assertFalse(v.kick_forward)
+    def test_boundary_shot_degrades_to_reachable_clear(self):
+        f=field();f.ball._pos=aux.Point(-2280,-1410)
+        f.allies[1]._pos=aux.Point(-2120,-1300)
+        f.allies[2]._pos=aux.Point(-1500,1000)
+        s=Strategy();a=s.process(f)
+        self.assertEqual(s.decision,'clear')
+        self.assertFalse(a[s.attacker].precise)
+
+
+class KeeperMouthTests(unittest.TestCase):
+    def test_near_post_clear_has_reachable_direction(self):
+        from bridge.strategy.strategy import kick_direction,legal_contact_point
+        f=field();f.ball._pos=aux.Point(-2212,-371);r=f.allies[f.gk_id];r._pos=aux.Point(-2009,-411)
+        direction=kick_direction(f,r,aux.Point(600,-900))
+        self.assertIsNotNone(direction)
+        self.assertTrue(legal_contact_point(f,r,f.ball.get_pos()-direction*175))
+        self.assertLess(direction.y,-.5)
+    def test_open_mouth_is_not_a_wall(self):
+        from bridge.strategy.strategy import legal_contact_point
+        f=field();r=f.allies[f.gk_id]
+        self.assertTrue(legal_contact_point(f,r,aux.Point(-2212,-196)))
+        self.assertFalse(legal_contact_point(f,r,aux.Point(-2330,-371)))
+    def test_kick_power_budgets_chassis_speed(self):
+        f=field();f.ball._pos=aux.Point(0,0);r=f.allies[1];r._pos=aux.Point(-110,0);r._angle=0;r._vel=aux.Point(900,0)
+        v=ActionValues();GroundKick(aux.Point(2250,0)).process(ActionDomain(f,const.State.RUN,True,r),v)
+        self.assertEqual(v.auto_kick,0)
+        self.assertLessEqual(v.vel.mag(),250)
+
+    def test_stationary_contact_fires_with_ball_speed_budget(self):
+        f=field();f.ball._pos=aux.Point(0,0);r=f.allies[1]
+        r._pos=aux.Point(-110,0);r._angle=0;r._vel=aux.Point(0,0)
+        v=ActionValues();GroundKick(aux.Point(2250,0)).process(ActionDomain(f,const.State.RUN,True,r),v)
+        self.assertEqual(v.auto_kick,1);self.assertLessEqual(v.vel.mag(),80)
+        self.assertLessEqual(v.kicker_voltage*400,2900)
+
+    def test_near_aligned_keeper_advances_instead_of_orbiting(self):
+        from bridge.strategy.strategy import kick_direction
+        f=field();f.ball._pos=aux.Point(-2199.42,-380.4)
+        r=f.allies[f.gk_id];r._pos=aux.Point(-2252.86,-204.75);r._angle=-1.163
+        direction=kick_direction(f,r,aux.Point(600,-900))
+        v=ActionValues();GroundKick(aux.Point(600,-900)).process(ActionDomain(f,const.State.RUN,True,r),v)
+        delta=r.get_pos()-f.ball.get_pos();normal=aux.Point(-direction.y,direction.x)
+        lateral=delta.x*normal.x+delta.y*normal.y
+        self.assertLess((v.vel.x*normal.x+v.vel.y*normal.y)*lateral,0)
+        from bridge.strategy.strategy import legal_contact_point
+        self.assertTrue(legal_contact_point(f,r,f.ball.get_pos()-direction*65))
+
+    def test_incoming_transverse_ball_is_included_in_kick_budget(self):
+        from math import hypot
+        f=field();f.ball._pos=aux.Point(0,0);f.ball._vel=aux.Point(-1000,2000)
+        r=f.allies[1];r._pos=aux.Point(-110,0);r._angle=0;r._vel=aux.Point(0,0)
+        v=ActionValues();GroundKick(aux.Point(2250,0),precise=True).process(ActionDomain(f,const.State.RUN,True,r),v)
+        self.assertEqual(v.auto_kick,1)
+        self.assertLessEqual(hypot(v.kicker_voltage*400+200,2000),2900)
+
 if __name__=='__main__':unittest.main()

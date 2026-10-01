@@ -19,6 +19,7 @@ help:
 	@echo 'make build    — пересобрать Docker-образы'
 init:
 	$(MAKE) -C PAcmaCS init
+	python3 -m venv StrategyTemplate/.venv
 	cd StrategyTemplate && . .venv/bin/activate && $(MAKE) init
 build:
 	$(MAKE) -C PAcmaCS build
@@ -70,3 +71,7 @@ demo-restart:
 	PAcmaCS/venv/bin/python tools/democtl.py restart --blue $(BLUE) --yellow $(YELLOW)
 demo-status:
 	PAcmaCS/venv/bin/python tools/democtl.py status
+
+.PHONY: team-sync
+team-sync:
+	PAcmaCS/venv/bin/python tools/team_export.py

@@ -24,17 +24,21 @@ def run():
         for s in [vision,tele]:
             while s.poll(0):s.recv()
         log=open(out/(name+'.log'),'w');runner=subprocess.Popen([str(ROOT/'StrategyTemplate/.venv/bin/python'),'main.py','--blue','adaptive','--yellow','none'],cwd=ROOT/'StrategyTemplate',env=dict(os.environ,DEBUG_MODE='True',DEBUG_GAME_STATE='RUN'),stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-        begin=time.monotonic();end=begin+20;record={'scenario':name,'ball_path_mm':0,'goal':False,'keeper_furthest_x':-3000,'max_ball_speed':0,'tactics':[],'samples':[],'code':code_version()};previous=None;next_sample=0
+        begin=time.monotonic();end=begin+20;record={'scenario':name,'ball_path_mm':0,'goal':False,'keeper_furthest_x':-3000,'max_ball_speed':0,'tactics':[],'samples':[],'commands':[],'code':code_version()};previous=None;next_sample=0;last_vision=begin
         try:
             while time.monotonic()<end:
                 if runner.poll() is not None:raise RuntimeError('strategy exited')
                 if tele.poll(0):
                     d=tele.recv_json();v=d.get('TACTICS')
+                    if d.get('COMMANDS TO ROBOTS') and time.monotonic()-begin<5:
+                        record['commands'].append([time.monotonic()-begin,d['COMMANDS TO ROBOTS']])
                     if v and (not record['tactics'] or record['tactics'][-1]!=v):record['tactics'].append(v)
-                if not vision.poll(10):continue
+                if not vision.poll(10):
+                    if time.monotonic()-last_vision>5:raise RuntimeError('No fresh vision for 5s; check simulator services')
+                    continue
                 packet=SSL_WrapperPacket.FromString(vision.recv())
                 if not packet.HasField('detection'):continue
-                det=packet.detection
+                det=packet.detection;last_vision=time.monotonic()
                 for b in det.robots_blue:
                     if b.robot_id==0:record['keeper_furthest_x']=max(record['keeper_furthest_x'],b.x)
                 if not det.balls:continue
@@ -54,7 +58,7 @@ def run():
                 try:runner.wait(timeout=4)
                 except subprocess.TimeoutExpired:os.killpg(runner.pid,signal.SIGKILL);runner.wait()
             stop();log.close()
-        results.append(record);(out/'results.json').write_text(json.dumps(results,indent=2));print({k:v for k,v in record.items() if k not in ['tactics','samples','code']},record['tactics'][-3:],flush=True)
+        results.append(record);(out/'results.json').write_text(json.dumps(results,indent=2));print({k:v for k,v in record.items() if k not in ['tactics','samples','commands','code']},record['tactics'][-3:],flush=True)
     vision.close();tele.close();ctx.term();print(out)
     failures=[]
     for record in results:

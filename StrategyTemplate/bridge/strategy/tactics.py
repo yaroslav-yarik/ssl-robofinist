@@ -1,5 +1,4 @@
 """Predictive shot windows and explicit two-player passing decisions (mm, seconds)."""
-from math import cos
 from bridge import const
 from bridge.auxiliary import aux
 

@@ -18,7 +18,7 @@ class ApproachTests(unittest.TestCase):
         b._pos=aux.Point(-2130,-1115);b._angle=.24
         values=ActionValues();GroundKick(aux.Point(2250,0)).behavior(ActionDomain(f,const.State.RUN,True,b),values)
         self.assertAlmostEqual(values.angle,b.get_angle())
-        self.assertLess(values.vel.x,0);self.assertLess(values.vel.y,0)
+        self.assertEqual(values.vel.mag(),0)
         self.assertEqual(values.auto_kick,0)
     def test_wrong_side_goes_around_ball(self):
         f=field();f.ball._pos=aux.Point(0,0);b=f.allies[1];b._pos=aux.Point(120,0);b._angle=0

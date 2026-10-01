@@ -1,9 +1,11 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "a491c9ca2edd651ddd0adcacc76a73922a378918",
+    "StrategyTemplate": "4b2ef7d89ad3b2aa59bb27e7bfa91fd866a08700",
     "PAcmaCS": "963dc97c695e9ea7afff930c6e7e063013b8a912"
   },
   "files": [
+    ".github/pull_request_template.md",
+    ".github/workflows/strategy-tests.yml",
     "AGENTS.md",
     "CLAUDE.md",
     "HANDOFF_ZCODE.md",
@@ -297,6 +299,7 @@
     "config/game-controller/engine.yaml",
     "config/game-controller/ssl-game-controller.yaml",
     "docs/FIX_APPROACH.md",
+    "docs/GAME_02.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LIVE_MATCH.md",
     "docs/TEAM_GIT.md",

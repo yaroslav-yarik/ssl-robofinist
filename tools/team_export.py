@@ -10,7 +10,7 @@ for name in ('StrategyTemplate','PAcmaCS'):
     for item in listed:
         p=repo/item
         if item and p.is_file() and p.name!='.env' and not p.is_symlink():paths.add(p.relative_to(ROOT))
-for folder in ('tools','config','docs'):
+for folder in ('tools','config','docs','.github'):
     for p in (ROOT/folder).rglob('*'):
         if not p.is_file() or p.is_symlink() or '__pycache__' in p.parts:continue
         if 'references' in p.parts:continue

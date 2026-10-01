@@ -1,6 +1,6 @@
 """Original divC tactics. Positions in mm; separate memory for each color."""
 from time import time
-from math import pi
+from math import pi, sqrt
 from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
@@ -23,9 +23,15 @@ def legal_contact_point(field, robot, point):
     # Bodies may enter that strip to get behind a ball on the painted line.
     if abs(point.x)>const.FIELD_DX+180 or abs(point.y)>const.FIELD_DY+180:
         return False
-    # Goal side walls and posts occupy the runoff behind the goal line.
-    if abs(point.x)>const.FIELD_DX-80 and abs(point.y)<const.GOAL_DY/2+100:
-        return False
+    # Model posts/side walls as segments; the open goal mouth is traversable.
+    # A rectangle across the whole mouth incorrectly blocks a vertical clear
+    # from a ball beside a post, even while the keeper is still inside the field.
+    half=const.GOAL_DY/2
+    for sign in (-1,1):
+        front=sign*const.FIELD_DX;back=sign*(const.FIELD_DX+180)
+        walls=[(aux.Point(front,y),aux.Point(back,y)) for y in (-half,half)]
+        walls.append((aux.Point(back,-half),aux.Point(back,half)))
+        if any(segment_distance(point,a,b)<100 for a,b in walls):return False
     if robot.r_id != field.gk_id:
         if abs(point.x)>const.FIELD_DX-const.GOAL_PEN_DX-120 and abs(point.y)<const.GOAL_PEN_DY/2+120:
             return False
@@ -50,8 +56,9 @@ def kick_direction(field, robot, target, precise=False):
                 and legal_contact_point(field,robot,ball-immediate*65)):
             wanted=immediate
     candidates=[]
-    for i in range(32):
-        direction=aux.rotate(wanted,i*pi/16)
+    samples=512 if robot.r_id==field.gk_id and abs(ball.x)>const.FIELD_DX-200 else 128
+    for i in range(samples):
+        direction=aux.rotate(wanted,i*2*pi/samples)
         if precise and direction.x*wanted.x+direction.y*wanted.y<.999:
             continue
         stage=ball-direction*175
@@ -59,7 +66,10 @@ def kick_direction(field, robot, target, precise=False):
         if not legal_contact_point(field,robot,stage) or not legal_contact_point(field,robot,contact):
             continue
         landing=ball+direction*700
-        inside=abs(landing.x)<=const.FIELD_DX-40 and abs(landing.y)<=const.FIELD_DY-40
+        # A keeper beside a post may clear along the painted side of the
+        # goal; the ball need not finish 40mm inside the end line.
+        end_margin=5 if robot.r_id==field.gk_id else 40
+        inside=abs(landing.x)<=const.FIELD_DX-end_margin and abs(landing.y)<=const.FIELD_DY-40
         goal_shot=abs(target.x)>=const.FIELD_DX and abs(target.y)<const.GOAL_DY/2-50
         if not inside and not goal_shot:
             continue
@@ -70,18 +80,31 @@ def kick_direction(field, robot, target, precise=False):
 
 class GroundKick(Action):
     """Reachable staging, stable near-ball approach, then an aligned ground kick."""
-    def __init__(self,target,power=6,allow_kick=True,precise=False):
+    def __init__(self,target,power=7,allow_kick=True,precise=False):
         self.target=target
         self.power=power
         self.allow_kick=allow_kick
         self.precise=precise
 
+    def bypass(self,domain):
+        remembered=getattr(domain.robot,'post_bypass',None)
+        if remembered is None:return None
+        target,origin=remembered
+        if aux.dist(origin,domain.field.ball.get_pos())>200 or aux.dist(target,domain.robot.get_pos())<80:
+            domain.robot.post_bypass=None
+            domain.robot.kick_orbit_sign=1 if origin.y>0 else -1
+            return None
+        return target
+
     def use_behavior_of(self,domain,values):
+        bypass=self.bypass(domain)
+        if bypass is not None:return [Actions.GoToPoint(bypass,domain.robot.get_angle())]
         # Use the existing obstacle router for travel; near the ball do not run its
         # tangent planner against a target inside the ball's inflated obstacle.
         ball=domain.field.ball.get_pos()
         pos=domain.robot.get_pos()
-        if abs(pos.x)>const.FIELD_DX-80 and abs(pos.y)<const.GOAL_DY/2+100:
+        if (abs(pos.x)>const.FIELD_DX and abs(pos.y)<const.GOAL_DY/2+100
+                and not legal_contact_point(domain.field,domain.robot,pos)):
             return []
         direction=kick_direction(domain.field,domain.robot,self.target,self.precise)
         if direction is not None and aux.dist(domain.robot.get_pos(),ball)>430:
@@ -90,9 +113,11 @@ class GroundKick(Action):
 
     def behavior(self,domain,values):
         robot,field=domain.robot,domain.field
+        if self.bypass(domain) is not None:return
         ball=field.ball.get_pos()
         pos=robot.get_pos()
-        if abs(pos.x)>const.FIELD_DX-80 and abs(pos.y)<const.GOAL_DY/2+100:
+        if (abs(pos.x)>const.FIELD_DX and abs(pos.y)<const.GOAL_DY/2+100
+                and not legal_contact_point(field,robot,pos)):
             # Leave the goal mouth forward before routing around its posts.
             values.vel=aux.Point(-350 if pos.x>0 else 350,0)
             values.angle=robot.get_angle()
@@ -110,8 +135,12 @@ class GroundKick(Action):
         lateral=delta.x*normal.x+delta.y*normal.y
         yaw=abs(aux.wind_down_angle(robot.get_angle()-direction.arg()))
         # Continuous contact corridor, wide enough to tolerate noisy detections.
-        if along < -45 and abs(lateral)<18:
-            goal=ball-direction*65
+        if along < -45 and abs(lateral)<60:
+            # Align sideways while holding the current distance. Switching
+            # between 175mm staging and 65mm contact makes a noisy lateral
+            # threshold alternate forward/backward commands indefinitely.
+            distance=65 if abs(lateral)<18 else max(95,-along)
+            goal=ball-direction*distance
             robot.kick_orbit_sign=None
         elif along < -80:
             goal=ball-direction*175
@@ -129,14 +158,21 @@ class GroundKick(Action):
         velocity=(goal-robot.get_pos())*6-robot.get_vel()*.25
         if velocity.mag()>1000:
             velocity=velocity.unity()*1000
-        contact_corridor=along < -45 and abs(lateral)<18
+        contact_corridor=along < -45 and abs(lateral)<60
         if not contact_corridor and 1<delta.mag()<230:
             radial=delta/delta.mag()
             inward=velocity.x*radial.x+velocity.y*radial.y
             minimum=max(0,(185-delta.mag())*3)
             if inward<minimum:
                 velocity=velocity+radial*(minimum-inward)
-        retreating=delta.mag()<125 and (yaw>.25 or abs(lateral)>18)
+        retreating=delta.mag()<125 and (yaw>.25 or
+                    (abs(lateral)>18 and (not contact_corridor or delta.mag()<95)))
+        if retreating and delta.mag()<85:
+            # An overlapping simulator replacement can trap the ball inside
+            # the chassis. Hold safely; the demo stall watchdog resets it.
+            values.vel=aux.Point(0,0)
+            values.angle=robot.get_angle()
+            return
         if retreating:
             # Rotating a chassis while the ball touches its side sweeps the ball
             # away. Make space first, keeping the current body orientation.
@@ -167,14 +203,38 @@ class GroundKick(Action):
             velocity=aux.Point(0,0)
         if not legal_contact_point(field,robot,robot.get_pos()+velocity*.15):
             # Approach the post via a point in front of the goal, then around.
-            bypass=aux.Point((const.FIELD_DX-180)*(1 if ball.x>0 else -1),goal.y)
+            bypass_y=goal.y
+            if robot.r_id==field.gk_id and abs(ball.y)>const.GOAL_DY/2+100:
+                bypass_y=(1 if ball.y>0 else -1)*min(const.FIELD_DY-200,abs(ball.y)+220)
+                robot.post_bypass=(aux.Point((const.FIELD_DX-220)*(1 if ball.x>0 else -1),bypass_y),ball)
+            bypass=aux.Point((const.FIELD_DX-180)*(1 if ball.x>0 else -1),bypass_y)
             velocity=(bypass-robot.get_pos())*3
             if velocity.mag()>650:
                 velocity=velocity.unity()*650
+        # Brake only at contact distance; keep the 200mm approach fast.
+        if contact_corridor and delta.mag()<145 and velocity.mag()>80:
+            velocity=velocity.unity()*80
         values.vel=velocity
         if (self.allow_kick and delta.mag()<145 and along < -45 and abs(lateral)<18 and yaw<.12):
-            values.auto_kick=1
-            values.kicker_voltage=self.power
+            # grSim adds chassis motion to the launch. Budget that contribution
+            # below the ball-speed limit; fire only after braking at contact.
+            if delta.mag()<145:
+                # Continue the last centimeters at low speed: stopping at
+                # 115mm may leave the ball outside grSim's physical kick zone.
+                values.vel=velocity.unity()*min(80,velocity.mag())
+                if delta.mag()<95:values.vel=aux.Point(0,0)
+                measured=max(0,robot.get_vel().x*direction.x+robot.get_vel().y*direction.y)
+                if measured<=100:
+                    incoming=field.ball.get_vel()
+                    longitudinal=incoming.x*direction.x+incoming.y*direction.y
+                    transverse=incoming.x*(-direction.y)+incoming.y*direction.x
+                    # grSim retains transverse ball motion and damps normal
+                    # incoming motion by0.2; account for both before kicking.
+                    room=sqrt(max(0,2900**2-transverse**2))+.2*longitudinal-measured
+                    voltage=min(self.power,int(max(0,room)/400))
+                    if voltage>=1:
+                        values.auto_kick=1
+                        values.kicker_voltage=voltage
 
 
 class ReceivePass(Action):
@@ -401,7 +461,9 @@ class Strategy:
                 field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: {self.phase} {self.pass_events}')
                 return actions
             self.decision='shoot' if clearance>=165 else 'clear'
-            if clearance<165:target=aux.Point(attack_sign*1400,-1050 if ball.y>=0 else 1050)
+            if clearance<165 or kick_direction(field,best,target,True) is None:
+                self.decision='clear'
+                target=aux.Point(attack_sign*1400,-1050 if ball.y>=0 else 1050)
         old=self.aims.get(best.r_id)
         if old and now-old[0]<.2 and aux.dist(ball,old[2])<80 and lane_margin(field,ball,old[1])>=165:
             target=old[1]

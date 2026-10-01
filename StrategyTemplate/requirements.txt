@@ -1,4 +1,4 @@
-strategy-bridge @ git+https://github.com/SPbUnited/strategy-bridge.git
+strategy-bridge @ git+https://github.com/SPbUnited/strategy-bridge.git@d1fbc56a54c3ba57d421ad3d87eed08673ab6dd9
 numpy==1.26.4
 filterpy==1.4.5
 python-dotenv==1.2.2
