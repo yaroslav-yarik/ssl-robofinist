@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "aee45ad5d0ac255d353ca263942672e7d520bf8b",
+    "StrategyTemplate": "7111800f4333a7c97482f80fe4a5c12009e502af",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -493,6 +493,7 @@
     "StrategyTemplate/tests/test_contest.py",
     "StrategyTemplate/tests/test_flanks.py",
     "StrategyTemplate/tests/test_game12.py",
+    "StrategyTemplate/tests/test_goal_cover.py",
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
     "StrategyTemplate/tests/test_pressure.py",
@@ -518,6 +519,7 @@
     "docs/GAME_10.md",
     "docs/GAME_11.md",
     "docs/GAME_12.md",
+    "docs/GAME_13.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
