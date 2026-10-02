@@ -6,6 +6,7 @@ from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
 from bridge.strategy.trajectory import BOARDS_ENABLED, BOARD_MARGIN, predict_ball, project_ball
 from bridge.strategy.pressure import shot_threat,shot_opportunity
+from bridge.strategy.attack_selection import finish_combination
 from bridge.strategy.formation import keeper_arc,flank_support,flank_cover
 from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, combination_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
@@ -96,10 +97,20 @@ def kick_direction(field, robot, target, precise=False, bank=False):
     return max(candidates,key=lambda v:v[0])[1] if candidates else None
 
 
-def wall_clear_target(field):
+def wall_clear_target(field,aggressive=False):
     """Clear a slow ball off a nearby board, including double-bank corners."""
     ball=field.ball.get_pos()
-    if not BOARDS_ENABLED or field.ball.get_vel().mag()>500:return None
+    if not BOARDS_ENABLED:return None
+    velocity=field.ball.get_vel()
+    limit=1000 if aggressive else 500
+    if velocity.mag()>limit:return None
+    if aggressive:
+        # A ball already escaping inward can be intercepted normally. A ball
+        # rolling along a board still needs a reachable, decisive bank contact.
+        inward_y=-velocity.y*(1 if ball.y>=0 else -1)
+        inward_x=-velocity.x*(1 if ball.x>=0 else -1)
+        if abs(ball.y)>const.FIELD_DY-180 and inward_y>300:return None
+        if abs(ball.x)>const.FIELD_DX-180 and inward_x>300:return None
     side=abs(ball.y)>const.FIELD_DY-180
     end=abs(ball.x)>const.FIELD_DX-180 and abs(ball.y)>const.GOAL_DY/2+150
     if not side and not end:return None
@@ -259,7 +270,7 @@ class GroundKick(Action):
             velocity=velocity.unity()*80
         # Project inward at the pitch limits instead of allowing target clipping
         # to leave an outward feed-forward velocity.
-        if self.bank:
+        if self.bank or (self.rapid and (abs(ball.y)>const.FIELD_DY-250 or abs(ball.x)>const.FIELD_DX-250)):
             # grSim's physical body radius is 90mm. Use that radius
             # at board contact; retain the usual 100mm staging allowance.
             # Clip the velocity, not the entire command, so a wall-limited
@@ -273,9 +284,9 @@ class GroundKick(Action):
             velocity.x=(max(-const.FIELD_DX-180,min(const.FIELD_DX+180,future.x))-robot.get_pos().x)/.15
         if abs(future.y)>const.FIELD_DY+180:
             velocity.y=(max(-const.FIELD_DY-180,min(const.FIELD_DY+180,future.y))-robot.get_pos().y)/.15
-        if robot.r_id!=field.gk_id and not legal_contact_point(field,robot,robot.get_pos()+velocity*.15,board_radius=90 if self.bank else const.ROBOT_R):
+        if robot.r_id!=field.gk_id and not legal_contact_point(field,robot,robot.get_pos()+velocity*.15,board_radius=90 if self.bank or self.rapid and (abs(ball.y)>const.FIELD_DY-250 or abs(ball.x)>const.FIELD_DX-250) else const.ROBOT_R):
             velocity=aux.Point(0,0)
-        if not legal_contact_point(field,robot,robot.get_pos()+velocity*.15,board_radius=90 if self.bank else const.ROBOT_R):
+        if not legal_contact_point(field,robot,robot.get_pos()+velocity*.15,board_radius=90 if self.bank or self.rapid and (abs(ball.y)>const.FIELD_DY-250 or abs(ball.x)>const.FIELD_DX-250) else const.ROBOT_R):
             # Approach the post via a point in front of the goal, then around.
             bypass_y=goal.y
             if robot.r_id==field.gk_id and abs(ball.y)>const.GOAL_DY/2+100:
@@ -403,10 +414,11 @@ class NoTouch(Action):
 
 
 class Strategy:
-    def __init__(self, profile="adaptive"):
+    def __init__(self, profile="adaptive",free_keeper=False):
         if profile not in ("adaptive", "baseline"):
             raise ValueError(profile)
         self.profile = profile
+        self.free_keeper=free_keeper
         self.attacker = None
         self.phase = "halt"
         self.last_state = None
@@ -507,10 +519,10 @@ class Strategy:
         own = field.ally_goal.center.x
         attack_sign = -field.polarity
         keeper = next((b for b in bots if b.r_id == field.gk_id), None)
-        players = [b for b in bots if b.r_id != field.gk_id]
+        players = bots if self.free_keeper and state==const.State.RUN else [b for b in bots if b.r_id != field.gk_id]
         self.keeper_claim=False
         self.roles={b.r_id:("keeper" if b.r_id==field.gk_id else "defender") for b in bots}
-        if keeper:
+        if keeper and not (self.free_keeper and state==const.State.RUN):
             y = max(-280, min(280, ball.y*.3))
             # Project a fast incoming shot onto the keeper's x line.
             vx = field.ball.get_vel().x
@@ -535,8 +547,8 @@ class Strategy:
                 nearest_enemy=min((aux.dist(e.get_pos(),ball) for e in field.active_enemies(True)),default=10000)
                 self.keeper_claim=nearest_enemy>max(350,aux.dist(keeper.get_pos(),ball)+80)
             if self.keeper_claim:
-                bank_target=wall_clear_target(field)
-                actions[keeper.r_id] = GroundKick(bank_target,bank=True) if bank_target is not None else self.kick(aux.Point(attack_sign*600, 900 if ball.y>=0 else -900))
+                bank_target=wall_clear_target(field,aggressive=self.profile=="adaptive")
+                actions[keeper.r_id] = GroundKick(bank_target,bank=True,rapid=self.profile=="adaptive") if bank_target is not None else self.kick(aux.Point(attack_sign*600, 900 if ball.y>=0 else -900))
         if not players:
             return actions
         if state != self.last_state:
@@ -563,6 +575,12 @@ class Strategy:
         # No field player touches either penalty area, including ball radius at edge.
         if (abs(ball.x)>1720 and abs(ball.y)<700) or self.keeper_claim:
             self.phase = "penalty-cover"
+            if self.free_keeper and keeper is not None and ball.x*attack_sign<0 and not self.keeper_claim:
+                target=wall_clear_target(field,aggressive=True)
+                actions[keeper.r_id]=GroundKick(target,bank=True,rapid=True) if target is not None else self.kick(aux.Point(attack_sign*600,900 if ball.y>=0 else -900),rapid=True)
+                players=[b for b in players if b.r_id!=keeper.r_id]
+                self.keeper_claim=True
+                self.roles[keeper.r_id]='free-keeper'
             if self.profile=="adaptive":
                 positions=flank_cover(field,players)
                 for b in players:
@@ -595,6 +613,8 @@ class Strategy:
                 self.finish_receiver=None
             elif aux.dist(finisher.get_pos(),ball)<450:
                 best=finisher
+        if self.free_keeper and keeper is not None and not (self.pass_plan and self.pass_plan.launched is not None):
+            best=keeper
         self.attacker = best.r_id
         deep_defence=False  # Ball handler remains attacker; partner covers a wing or opponent.
         self.roles[best.r_id]="defender" if deep_defence else "attacker"
@@ -604,14 +624,14 @@ class Strategy:
         self.phase = "attack" if ball.x*attack_sign > -500 else "defend"
         target = field.enemy_goal.center
         self.decision = "shoot"
-        bank_target=wall_clear_target(field) if state==const.State.RUN else None
+        bank_target=wall_clear_target(field,aggressive=self.profile=="adaptive") if state==const.State.RUN else None
         if bank_target is not None and kick_direction(field,best,bank_target,bank=True) is not None:
             if self.pass_plan:self.pass_events['aborted']+=1
             self.pass_plan=None;self.finish_receiver=None;self.pass_cooldown=now+.7
             self.phase='wall-clear';self.decision='bank';self.aims.pop(best.r_id,None)
             # Both profiles share this recovery; keep orbit disabled next to
             # boards so it cannot demand a circle outside the playable area.
-            actions[best.r_id]=GroundKick(bank_target,bank=True)
+            actions[best.r_id]=GroundKick(bank_target,bank=True,rapid=self.profile=="adaptive")
             for b in support:
                 actions[b.r_id]=self.cover(field,best,b) if self.profile=='adaptive' else self.go(field,aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800))
             field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: wall-clear bank roles={self.roles}')
@@ -637,9 +657,12 @@ class Strategy:
             self.shot_opportunity=shot_opportunity(field)
             target=self.shot_opportunity.target;clearance=self.shot_opportunity.clearance
             in_flight=self.pass_plan is not None and self.pass_plan.launched is not None
-            if self.shot_opportunity.close_zone and not in_flight:
+            goal_available=(clearance>=165 and self.shot_opportunity.opening>=.18
+                            and self.shot_opportunity.score>=.28
+                            and kick_direction(field,best,target,True) is not None)
+            if self.shot_opportunity.close_zone and goal_available and not in_flight:
                 return self.close_goal_shot(field,best,support,actions,now)
-            if contested:
+            if contested and not in_flight and not (self.shot_opportunity.close_zone and not goal_available):
                 if self.pass_plan:self.pass_events['aborted']+=1
                 self.pass_plan=None;self.finish_receiver=None;self.pass_cooldown=now+.7
                 self.phase='contest-play';self.decision='shoot' if clearance>=165 else 'clear'
@@ -663,11 +686,18 @@ class Strategy:
                         support=[b for b in players if b.r_id!=best.r_id]
                         for b in players:self.roles[b.r_id]=("defender" if b is best else "attacker") if deep_defence else ("attacker" if b is best else "defender")
                     self.pass_plan=None;self.pass_cooldown=now+1.5
-            if self.shot_opportunity.close_zone and self.pass_plan is None:
+            if self.shot_opportunity.close_zone and goal_available and self.pass_plan is None:
                 return self.close_goal_shot(field,best,support,actions,now)
             if self.pass_plan is None and support and now>self.pass_cooldown:
-                receiver=support[0];choice=combination_point(field,receiver,clearance)
-                if choice is not None:
+                choices=[]
+                for receiver in support:
+                    choice=finish_combination(field,receiver) if self.shot_opportunity.close_zone and not goal_available else combination_point(field,receiver,clearance)
+                    if choice is not None:
+                        point,lead,finish,window=choice
+                        preview=shot_opportunity(field,point)
+                        choices.append((preview.opening,window,receiver,choice))
+                if choices:
+                    _,_,receiver,choice=max(choices,key=lambda c:(c[0],c[1]))
                     point,lead,finish,window=choice
                     self.pass_plan=PassPlan(best.r_id,receiver.r_id,point,ball,now,lead=lead,finish_target=finish)
                     self.pass_events['attempts']+=1
@@ -689,8 +719,8 @@ class Strategy:
                 self.attacker=plan.sender
                 field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: {self.phase} {self.pass_events} roles={self.roles}')
                 return actions
-            self.decision='shoot' if clearance>=165 else 'clear'
-            if clearance<165 or kick_direction(field,best,target,True) is None:
+            self.decision='shoot' if goal_available else 'clear'
+            if not goal_available:
                 self.decision='clear'
                 target=aux.Point(attack_sign*1400,-1050 if ball.y>=0 else 1050)
         if self.profile=='adaptive' and self.finish_receiver==best.r_id and self.decision=='shoot':
@@ -710,6 +740,9 @@ class Strategy:
 
 
 def create_strategy(profile):
+    if profile=='adaptive-free':
+        from bridge.strategy.free_keeper import FreeKeeperStrategy
+        return FreeKeeperStrategy()
     if profile=='adaptive-old':
         from bridge.strategy.strategy_game09 import Strategy as FrozenStrategy
         return FrozenStrategy('adaptive')

@@ -284,3 +284,13 @@
 ## [2026-10-02 14:32] Codex — ЗАВЕРШИЛ: GAME-11 / LIVE-06
 - Тактика0f945d3/наблюдение50d78ed,97unit;142543-attack cleancentral/flank2/2, target2250/300, central полёт288мм/flank420мм рядом со штангой. Frozen yellow/sharedhelpers unchanged.
 - LIVE-06: квартильное время, наблюдаемые удары и фактические launched/received обеих стратегий.6statsunit/actualscoreboard+fieldregression/build; UI screenshot /tmp/ssl-match-stats.png. Реальный рестарт сохраняет stats.started_at14:27:38/107+с и счёт2:0. Demo running adaptive/adaptive-old. Публикация завершается.
+
+- GAME-11/LIVE-06 публикация: командный7f511a1 успешно отправлен origin/main. Fresh14:33:17 running True adaptive/adaptive-old, shots7/3, пасы3/1 и10/0, четверти суммарно323с; подтверждены реальные launch/reception обеих сторон и счётчики в UI. Snapshot yellow SHA тест и чистые source checkout сохранены.
+
+## [2026-10-02 15:10] Codex — НАЧАЛ: GAME-12 стены/осмысленный пас/свободный GK
+- codex/divc-match50d78ed clean. strategy.py/pressure.py/new attack_selection.py/free_keeper.py, tests, main/controller selectors (по необходимости); tools/demo/train/check_game12, Makefile/docs/координация. Старый fixed keeper/adaptive-old сохранить, frozen yellow/sharedhelpers не менять. Новуюblueadaptive-free включить после smoke; углы вне задачи.
+
+## [2026-10-02 15:23] Codex — ЗАВЕРШИЛ: GAME-12
+- aee45ad clean;103strategy+6stats tests OK. Frozen yellow/sharedhelpers unchanged. Новые adaptive: rapid bank/мяч вдоль стены, closedgoal→finish_combination, внятный futuregoal/ETA/lane и после приёма пересчёт.
+- adaptive-free отдельный от фиксированногоadaptive: nearestballGK только ownhalf, all3attack иначе; role view приходит вrouter, собственная штрафная разрешена выбранномуGK, HALT/границы сохранены.
+-151637-game125/5 clean и обе команды активны: стены1496/1496/end593мм,1приём+close-goal-shot,free-ownkeeper2 ball1608мм, own_goal False. Демо восстановленаadaptive-free/adaptive-old, fresh 2026-10-02 15:23:35, screenshot /tmp/ssl-game12-live.png; новая серия и прежняя копия .runtime/score-history/adaptive-vs-adaptive-old-before-game12-20261002-151851.json. Публикация завершается.

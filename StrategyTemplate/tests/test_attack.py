@@ -21,10 +21,10 @@ class AttackTests(unittest.TestCase):
         for color in (const.Color.BLUE,const.Color.YELLOW):
             self.assertFalse(shot_opportunity(self.setup_field(color,749)).close_zone)
             for x in (750,1125,1500):self.assertTrue(shot_opportunity(self.setup_field(color,x)).close_zone)
-    def test_close_shot_does_not_plan_pass_even_with_low_score(self):
+    def test_close_open_shot_does_not_plan_pass(self):
         for color in (const.Color.BLUE,const.Color.YELLOW):
             f=self.setup_field(color);sign=-f.polarity
-            f.enemies[1]._pos=aux.Point(sign*1200,100)
+            f.enemies[1]._pos=aux.Point(-sign*500,1000)
             s=Strategy()
             with patch('bridge.strategy.strategy.combination_point',side_effect=AssertionError('close pass')):
                 actions=s.process(f)

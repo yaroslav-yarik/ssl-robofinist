@@ -40,8 +40,8 @@ def end_runner(runner):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--blue',choices=['adaptive','adaptive-old','baseline'],default='adaptive')
-    ap.add_argument('--yellow',choices=['adaptive','adaptive-old','baseline'],default='adaptive-old')
+    ap.add_argument('--blue',choices=['adaptive','adaptive-free','adaptive-old','baseline'],default='adaptive-free')
+    ap.add_argument('--yellow',choices=['adaptive','adaptive-free','adaptive-old','baseline'],default='adaptive-old')
     ap.add_argument('--seed',type=int,default=42)
     ap.add_argument('--stall-seconds',type=float,default=15)
     ap.add_argument('--overlap-seconds',type=float,default=1,help='reset a sustained invalid ball/body overlap; 0 disables')

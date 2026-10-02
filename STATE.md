@@ -1,6 +1,6 @@
 # robocup SSL — текущее состояние
 
-Обновлено: 2026-10-02 14:32 (Europe/Moscow), Codex. Рабочая папка `/home/abudfv/Documents/robocup SSL`; MTS не трогать.
+Обновлено: 2026-10-02 15:23 (Europe/Moscow), Codex. Рабочая папка `/home/abudfv/Documents/robocup SSL`; MTS не трогать.
 
 ## Разрешение и Git
 
@@ -113,3 +113,9 @@ GitHub: GAME-10 и ранее задержанная LIVE-05 опубликов�
 BLUE adaptive: последняя треть (1500мм до чужого торца) → точка свободного створа/удар вместо подготовки паса, уже летящий пас доводится до приёма. YELLOW adaptive-old и shared tactics/formation сохранены.97unit, central/flank2/2 выбора удара и движения к воротам; flank близкий промах, не утверждать2гола. docs/GAME_11.md.
 
 Под счётом: удары по траектории, фактически запущенные/принятые пасы, четыре вертикальные четверти по времени.6stats unit + actual TS scoreboard/field regression/build; реальный restart сохраняет накопленные данные. Счёт2:0 из предыдущих розыгрышей сохранён, статистика с14:27:38. Demo adaptive/adaptive-old running, docs/MATCH_STATS.md; коммиты/публикация в WORKLOG.
+
+## GAME-12 — 2026-10-02 15:23
+
+aee45ad clean,103+6unit; закрытый створ в последней трети → безопасная точка паса с большим углом/будущим ударом, вместо безусловного удара. Быстрый bank у боковых/торцевых стен и мяч вдоль борта. adaptive фиксированный GK сохранён; отдельный adaptive-free: ближайший к мячу keeper только в своей половине, без дуги/лимита области, в чужой половине играют все3. Frozen yellow/shared helpers не менялись. docs/GAME_12.md.
+
+151637-game12 на clean aee45ad5/5:side1496/1496мм,end593мм,closed-pass1приём+удар,freeGK№2+1608мм; собственных голов нет. Бесконечная demo ACTIVE BLUE adaptive-free/YELLOW adaptive-old, свежие данные 2026-10-02 15:23:35. Новая серия с15:18:53, прежние счёт/статистика в .runtime/score-history/adaptive-vs-adaptive-old-before-game12-20261002-151851.json. В обычном матче уже есть успешные синие передачи; сила новой версии не доказана.

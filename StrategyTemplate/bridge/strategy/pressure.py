@@ -52,11 +52,11 @@ class ShotOpportunity:
     close_zone:bool
 
 
-def shot_opportunity(field):
+def shot_opportunity(field,ball=None,time_offset=0):
     """Rank a direct goal lane; score is a heuristic, not a measured success rate."""
     from bridge.strategy.tactics import shot_window
-    ball=field.ball.get_pos();goal=field.enemy_goal.center
-    target,clearance=shot_window(field)
+    ball=field.ball.get_pos() if ball is None else ball;goal=field.enemy_goal.center
+    target,clearance=shot_window(field,ball,time_offset=time_offset)
     distance=aux.dist(ball,goal)
     half=const.GOAL_DY/2-const.BALL_R
     opening=abs(aux.wind_down_angle((aux.Point(goal.x,half)-ball).arg()
@@ -66,7 +66,7 @@ def shot_opportunity(field):
     close_zone=0<=depth<=2*const.FIELD_DX/3
     # Predicted corridor includes the keeper in shot_window. Report its gap
     # separately so a high score can be inspected rather than hiding blockers.
-    keeper=next((e for e in field.active_enemies(True) if e.r_id==field.gk_id),None)
+    keeper=next((e for e in field.active_enemies(True) if e.r_id==field.enemy_gk_id),None)
     keeper_gap=10000.
     if keeper is not None:
         lane=target-ball;length=lane.mag()

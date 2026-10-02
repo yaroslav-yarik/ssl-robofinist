@@ -5,10 +5,10 @@ export PATH := $(CURDIR)/.runtime/node/bin:$(PATH)
 help:
 	@echo 'make up       — запустить PAcmaCS, grSim и autoreferee'
 	@echo 'make strategy — запустить стратегию (Ctrl+C для остановки)'
-	@echo 'make match    — adaptive против adaptive-old (DEBUG/RUN)'
+	@echo 'make match    — adaptive-free против adaptive-old (DEBUG/RUN)'
 	@echo 'make demo     — бесконечная фоновая игра с новым мячом'
 	@echo 'make demo-stop / demo-status — остановка / состояние игры'
-	@echo 'make selfplay — adaptive против adaptive'
+	@echo 'make selfplay — текущая стратегия против себя'
 	@echo 'make train    — парные эпизоды, смена цветов, метрики в runs/'
 	@echo 'make referee-match — обе команды под GameController'
 	@echo 'make test     — локальные проверки'
@@ -36,7 +36,7 @@ strategy:
 
 # Foreground sessions: Ctrl+C stops owned teams.
 .PHONY: match selfplay train test
-BLUE ?= adaptive
+BLUE ?= adaptive-free
 YELLOW ?= adaptive-old
 SECONDS ?= 60
 EPISODES ?= 2
@@ -44,7 +44,7 @@ SEED ?= 42
 match:
 	cd StrategyTemplate && DEBUG_MODE=True DEBUG_GAME_STATE=RUN .venv/bin/python main.py --blue $(BLUE) --yellow $(YELLOW)
 selfplay:
-	$(MAKE) match BLUE=adaptive YELLOW=adaptive
+	$(MAKE) match BLUE=$(BLUE) YELLOW=$(BLUE)
 train:
 	PAcmaCS/venv/bin/python tools/train.py --blue $(BLUE) --yellow $(YELLOW) --seconds $(SECONDS) --episodes $(EPISODES) --seed $(SEED) --swap
 test:
