@@ -333,3 +333,9 @@
 
 ## [2026-10-03 00:00] Codex — ЗАВЕРШИЛ: GAME-14 стены
 -136bbf5/108unit; боковые3/3, торец/своястойка20сек OK, own_goal false. Повторmissingvision — контейнеры остановлены, подняты снова. HTTP200/fresh demo BLUEfree/YELLOWold, статистика сохранена. docs/координация записаны.
+
+## [2026-10-03 00:09] Codex — НАЧАЛ: GAME-15 пас в удар
+- codex/divc-match136bbf5 clean; новый one_touch.py, стратегия/tests/живые сцены. Только новые синие; yellow frozen/shared PassPlan не менять. Подготовка угла/прямой удар при открытом створе, fallback обычный приём.
+
+## [2026-10-03 00:19] Codex — ЗАВЕРШИЛ: GAME-15 пас в удар
+-e18bf9f,114unit, подготовленнаяlive001819 подтвердилone-touch-flight/5armed№2/received1. Первые пробы/ограничения docs/GAME_15. SharedPassPlan/frozenyellow untouched. Demo active/HTTP200/Tracebackнет; статистика сохранена.

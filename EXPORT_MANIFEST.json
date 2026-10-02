@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "136bbf5c448cab006ab6e55f51885e3611d5bcb1",
+    "StrategyTemplate": "e18bf9f7a071f8370cdc2159ec095d62dbbde89b",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -473,6 +473,7 @@
     "StrategyTemplate/bridge/strategy/attack_selection.py",
     "StrategyTemplate/bridge/strategy/formation.py",
     "StrategyTemplate/bridge/strategy/free_keeper.py",
+    "StrategyTemplate/bridge/strategy/one_touch.py",
     "StrategyTemplate/bridge/strategy/pressure.py",
     "StrategyTemplate/bridge/strategy/safety.py",
     "StrategyTemplate/bridge/strategy/strategy.py",
@@ -496,6 +497,7 @@
     "StrategyTemplate/tests/test_goal_cover.py",
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
+    "StrategyTemplate/tests/test_one_touch.py",
     "StrategyTemplate/tests/test_pressure.py",
     "StrategyTemplate/tests/test_shape.py",
     "StrategyTemplate/tests/test_tactics.py",
@@ -521,6 +523,7 @@
     "docs/GAME_12.md",
     "docs/GAME_13.md",
     "docs/GAME_14.md",
+    "docs/GAME_15.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
@@ -545,6 +548,7 @@
     "tools/check_field_view.mjs",
     "tools/check_flanks.py",
     "tools/check_game12.py",
+    "tools/check_one_touch.py",
     "tools/check_pressure.py",
     "tools/check_scoreboard.mjs",
     "tools/check_shape.py",

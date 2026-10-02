@@ -703,23 +703,27 @@ class Strategy:
                 if choices:
                     _,_,receiver,choice=max(choices,key=lambda c:(c[0],c[1]))
                     point,lead,finish,window=choice
-                    self.pass_plan=PassPlan(best.r_id,receiver.r_id,point,ball,now,lead=lead,finish_target=finish)
+                    from bridge.strategy.one_touch import FinishPassPlan
+                    self.pass_plan=FinishPassPlan(best.r_id,receiver.r_id,point,ball,now,lead=lead,finish_target=finish)
                     self.pass_events['attempts']+=1
                     self.pass_plan.update(field,players,now)
             if self.pass_plan:
                 plan=self.pass_plan;self.phase=('lead-pass-' if plan.lead else 'pass-')+plan.phase;self.decision='pass'
                 sender=next(b for b in players if b.r_id==plan.sender)
                 receiver=next(b for b in players if b.r_id==plan.receiver)
+                from bridge.strategy.one_touch import ReceiveShot
+                one_touch=getattr(plan,'one_touch',False)
+                if one_touch:self.phase='one-touch-'+plan.phase
                 if plan.launched is not None:
                     actions[sender.r_id]=NoTouch(self.cover(field,receiver,sender))
                     self.roles[receiver.r_id]="attacker"
-                    actions[receiver.r_id]=ReceivePass(plan.point,plan.origin,lead=plan.lead)
+                    actions[receiver.r_id]=ReceiveShot(plan) if one_touch else ReceivePass(plan.point,plan.origin,lead=plan.lead)
                 else:
                     direction=(plan.point-ball).unity()
-                    pass_target=plan.point-direction*85
+                    pass_target=plan.point if one_touch else plan.point-direction*85
                     actions[sender.r_id]=self.kick(pass_target,6,plan.phase=='kick',True)
                     self.roles[sender.r_id]="attacker";self.roles[receiver.r_id]="defender-run"
-                    actions[receiver.r_id]=ReceivePass(plan.point,plan.origin,lead=True,preparing=True) if plan.lead else self.go(field,plan.point)
+                    actions[receiver.r_id]=ReceiveShot(plan) if one_touch else (ReceivePass(plan.point,plan.origin,lead=True,preparing=True) if plan.lead else self.go(field,plan.point))
                 self.attacker=plan.sender
                 field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: {self.phase} {self.pass_events} roles={self.roles}')
                 return actions

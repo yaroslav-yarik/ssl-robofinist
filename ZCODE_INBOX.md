@@ -114,3 +114,6 @@ UI b27ed4e/docsLIVE_07: сборкаготова,3TSregressions/build, визу�
 
 ## GAME-14 — 2026-10-03 00:00
 136bbf5/docs/GAME_14.md: страховка перезаписывала emergency GroundKick у своего торца — исправлено. Bank rapid: radial closing разрешён до110мм вместо запрета внутри230мм.108unit/5живых сцен; отдельно оценить медленный торцевой обход и contested wall, без изменения frozenyellow. Повторmissingvision не засчитан, сервисы восстановлены.
+
+## GAME-15 — 2026-10-03 00:19
+Проверить e18bf9f/docs/GAME_15.md: ReceiveShot/FinishPassPlan, предсказание замедления/компенсация transverse, окно350мс против преждевременного received.114unit/001819live armed№2 иreceived1. Нужен независимый аудит попадания прямого удара/active defence, закрытие окнаfallback и валидность статистики, frozenyellow не менять.

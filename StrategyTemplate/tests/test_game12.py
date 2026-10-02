@@ -29,13 +29,20 @@ class Game12Tests(unittest.TestCase):
             self.assertIsNotNone(plan.finish_target)
     def test_opening_recomputed_after_pass_reception(self):
         f=self.closed_field();s=Strategy();s.process(f);p=s.pass_plan
-        f.allies[p.receiver]._pos=p.point;f.allies[p.receiver]._angle=(f.ball.get_pos()-p.point).arg()
+        from bridge.strategy.one_touch import finish_geometry
+        geometry=finish_geometry(f,p.point,p.origin)
+        if geometry is not None:
+            f.allies[p.receiver]._pos=geometry[0];f.allies[p.receiver]._angle=geometry[1].arg()
+        else:
+            f.allies[p.receiver]._pos=p.point;f.allies[p.receiver]._angle=(f.ball.get_pos()-p.point).arg()
         s.process(f);self.assertTrue(s.pass_plan is not None)
         self.assertEqual(s.pass_plan.phase,'kick')
         # Travel in smaller samples so it is not treated as a simulator reset.
         p.launched=time();p.phase='flight'
         f.ball._pos=(p.origin+p.point)/2;s.process(f)
-        f.ball._pos=p.point-aux.Point(30,0);s.process(f);s.process(f)
+        f.ball._pos=p.point-aux.Point(30,0);s.process(f)
+        if getattr(p,'one_touch',False):p.touch_seen=time()-.4
+        s.process(f)
         self.assertEqual(s.pass_events['received'],1)
         self.assertEqual(s.decision,'shoot');self.assertEqual(s.phase,'close-goal-shot')
     def test_wall_approach_is_rapid_and_parallel_moving_ball_is_played(self):

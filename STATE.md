@@ -139,3 +139,7 @@ Demo и все пять контейнеров RoboCup корректно ост
 ## GAME-14 — 2026-10-03 00:00
 
 136bbf5: страховка не заменяет действующий GroundKick; bank+rapid допускает сближение сбоку внутри230мм до110мм.108unit, боковые3/3 выход~1493мм, торец20сек2250мм, своястойка1790мм. Yellow frozen неизменна. Повторный тест missingvision после остановки контейнеров; сервисы восстановлены, demo active/HTTP200, счёт6:50 сохранён. docs/GAME_14.md.
+
+## GAME-15 — 2026-10-03 00:19
+
+e18bf9f: новый FinishPassPlan/ReceiveShot — подготовка под угол, компенсация поперечной скорости и контактный auto-kick; fallback обычный приём. Yellow snapshot/sharedPassPlan unchanged.114unit,001819live:one-touch-flight/5armed№2/1received. Эффективность против активной защиты не измерена. Demo BLUEfree/YELLOWold active, HTTP200, счёт6:50 сохранён. docs/GAME_15.md.
