@@ -36,3 +36,21 @@ class GoalCoverTests(unittest.TestCase):
         self.assertLessEqual(aux.dist(a[s.safety_id].movement.target_pos,f.ally_goal.center),400)
         f.game_state=const.State.HALT;a=s.process(f)
         self.assertIsNone(s.safety_id);self.assertTrue(all(isinstance(x,Actions.Stop) for x in a))
+
+    def test_own_post_clear_is_not_replaced_by_cover(self):
+        from bridge.strategy.strategy import GroundKick
+        f=field();f.ball._pos=aux.Point(-2210,600)
+        f.allies[0]._pos=aux.Point(-700,900);f.allies[1]._pos=aux.Point(600,-800)
+        f.allies[2]._pos=aux.Point(-2090,600)
+        s=create_strategy('adaptive-free');a=s.process(f)
+        self.assertIsInstance(a[2].movement,GroundKick)
+        self.assertNotEqual(s.safety_id,2)
+    def test_sideways_bank_can_approach_inside_230mm_ring(self):
+        from bridge.strategy.strategy import GroundKick,wall_clear_target
+        from bridge.router.actions.action import ActionDomain,ActionValues
+        f=field();f.ball._pos=aux.Point(2210,1000);r=f.allies[1]
+        r._pos=aux.Point(1980.636,1007.095);r._angle=-.582364
+        move=GroundKick(wall_clear_target(f,aggressive=True),bank=True,rapid=True)
+        v=ActionValues();move.behavior(ActionDomain(f,f.game_state,True,r),v)
+        radial=(r.get_pos()-f.ball.get_pos()).unity()
+        self.assertLess(v.vel.x*radial.x+v.vel.y*radial.y,-50)

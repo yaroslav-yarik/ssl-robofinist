@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "7111800f4333a7c97482f80fe4a5c12009e502af",
+    "StrategyTemplate": "136bbf5c448cab006ab6e55f51885e3611d5bcb1",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -520,6 +520,7 @@
     "docs/GAME_11.md",
     "docs/GAME_12.md",
     "docs/GAME_13.md",
+    "docs/GAME_14.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
@@ -549,6 +550,7 @@
     "tools/check_shape.py",
     "tools/check_shot_labels.py",
     "tools/check_tactics.py",
+    "tools/check_wall14.py",
     "tools/check_wall_clear.py",
     "tools/demo.py",
     "tools/democtl.py",

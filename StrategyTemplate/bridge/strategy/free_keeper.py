@@ -2,7 +2,7 @@
 from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action
-from bridge.strategy.strategy import Strategy
+from bridge.strategy.strategy import Strategy,GroundKick
 
 class KeeperFieldView:
     def __init__(self,field,keeper_id):self.source=field;self.gk_id=keeper_id
@@ -38,6 +38,7 @@ class FreeKeeperStrategy(Strategy):
         self.safety_radius=min(aux.dist(e.get_pos(),goal) for e in enemies)*2/3
         # Preserve sender/receiver commands, including preparation and reception.
         busy={self.attacker,self.finish_receiver}
+        busy.update(b.r_id for b in bots if isinstance(actions[b.r_id],GroundKick))
         if self.pass_plan:busy.update((self.pass_plan.sender,self.pass_plan.receiver))
         candidates=[b for b in bots if b.r_id not in busy]
         if not candidates:

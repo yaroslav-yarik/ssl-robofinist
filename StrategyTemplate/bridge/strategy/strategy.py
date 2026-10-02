@@ -234,6 +234,10 @@ class GroundKick(Action):
             radial=delta/delta.mag()
             inward=velocity.x*radial.x+velocity.y*radial.y
             minimum=max(0,((110 if self.rapid else 185)-delta.mag())*3)
+            if self.bank and self.rapid:
+                # A bank approach from the side must converge to staging,
+                # not discard every inward component inside a 230mm ring.
+                minimum=(110-delta.mag())*6
             if inward<minimum:
                 velocity=velocity+radial*(minimum-inward)
         retreating=delta.mag()<125 and (yaw>.25 or

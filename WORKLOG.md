@@ -327,3 +327,9 @@
 
 ## [2026-10-02 23:43] Codex — ЗАВЕРШИЛ: GAME-13 переходящая страховка ворот
 -7111800,106unit OK; только adaptive-free, пасовые роли не отменяются, цель внутри2/3 nearestenemy radius. Demo active BLUEfree/YELLOWold, live736мм<=827мм, HTTP200, Traceback нет. Счёт/статистика сохранены. Командная публикация далее.
+
+## [2026-10-02 23:47] Codex — НАЧАЛ: GAME-14 проверка зависаний у стен
+- codex/divc-match7111800 clean. Контакт/подход у бортов, страховка; tools/check_wall14.py, tests/docs при обнаружении причины. Yellow frozen без изменения.
+
+## [2026-10-03 00:00] Codex — ЗАВЕРШИЛ: GAME-14 стены
+-136bbf5/108unit; боковые3/3, торец/своястойка20сек OK, own_goal false. Повторmissingvision — контейнеры остановлены, подняты снова. HTTP200/fresh demo BLUEfree/YELLOWold, статистика сохранена. docs/координация записаны.
