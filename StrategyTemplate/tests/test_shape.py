@@ -40,7 +40,7 @@ class ShapeTests(unittest.TestCase):
     def test_contest_attacker_blocks_own_goal_line(self):
         f=field();f.ball._pos=aux.Point(0,0)
         f.allies[1]._pos=aux.Point(160,50);f.allies[2]._pos=aux.Point(-800,400)
-        f.enemies[1]._pos=aux.Point(120,-50)
+        f.enemies[1]._pos=aux.Point(90,-30)
         s=Strategy();a=s.process(f)
         self.assertEqual(s.phase,'contest-block');self.assertIsInstance(a[s.attacker],BlockShot)
         self.assertLess(a[s.attacker].target_pos.x,0)

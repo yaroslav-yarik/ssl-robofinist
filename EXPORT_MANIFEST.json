@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "014a2153c9705601a11eb4c74ad6f1c2232c54ea",
+    "StrategyTemplate": "bf0f4094d6a1811b827c1b6c35b88a9a22bf01b4",
     "PAcmaCS": "e648d250c2a08e11bbed3120fa7cf564d60b3bc3"
   },
   "files": [
@@ -484,6 +484,7 @@
     "StrategyTemplate/tests/test_ball_approach.py",
     "StrategyTemplate/tests/test_boards.py",
     "StrategyTemplate/tests/test_combinations.py",
+    "StrategyTemplate/tests/test_contest.py",
     "StrategyTemplate/tests/test_flanks.py",
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
@@ -505,6 +506,7 @@
     "docs/GAME_06.md",
     "docs/GAME_07.md",
     "docs/GAME_08.md",
+    "docs/GAME_09.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_MATCH.md",
@@ -521,6 +523,7 @@
     "tools/check_annotation_ui.mjs",
     "tools/check_ball_approach.py",
     "tools/check_boards.py",
+    "tools/check_contest.py",
     "tools/check_flanks.py",
     "tools/check_shape.py",
     "tools/check_shot_labels.py",

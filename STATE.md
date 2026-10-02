@@ -89,3 +89,7 @@ make up/referee-up/demo выполнены. Demo active, свежая телем
 Общий wall-clear для adaptive/baseline: достижимый bank-удар и продолжение выноса после первого отражения. StrategyTemplate014a215 clean,85unit. Final131133-wall-clear на b46d558:4/4, углы вышли на540/588мм от обеих стен, стороны1487/1489мм. Промежуточные FAIL сохранены.
 
 Demo снова active: BLUE adaptive/YELLOW adaptive, running True и обе команды движутся; свежие данные 2026-10-02 13:14:28, счёт новой пары 0:0. Старый счёт adaptive/baseline в .runtime/score-history/adaptive-vs-baseline-before-game08.json. Make demo/match теперь по умолчанию selfplay, baseline доступен через YELLOW=baseline. Документ docs/GAME_08.md, независимый аудит через ZCODE_INBOX.md.
+
+## GAME-09 — 2026-10-02 13:35
+
+Исправлен взаимный contest-block и ожидание паса при свободном спорном мяче. Явное преимущество соперника в контакте нужно для блока, иначе удар/вынос без pass preparation. bf0f409 clean,87unit,133322-contest2/2 (2332/2256мм). Demo adaptive/adaptive восстановлена, running True, первые12с мяч прошёл между крайними положениями3225мм. Счёт пока 0:0; это не доказательство устранения всех застреваний (ранний1stall сохраняется). docs/GAME_09.md/INBOX.

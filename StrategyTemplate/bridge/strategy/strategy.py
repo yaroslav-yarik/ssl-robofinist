@@ -601,9 +601,13 @@ class Strategy:
             return actions
         if self.profile=="adaptive" and state==const.State.RUN:
             nearest=min(field.active_enemies(True),key=lambda e:aux.dist(e.get_pos(),ball),default=None)
-            threatened=(nearest is not None and aux.dist(nearest.get_pos(),ball)<280
-                        and aux.dist(best.get_pos(),ball)<500
-                        and aux.dist(nearest.get_pos(),ball)<aux.dist(best.get_pos(),ball)+60)
+            enemy_distance=aux.dist(nearest.get_pos(),ball) if nearest is not None else 10000
+            own_distance=aux.dist(best.get_pos(),ball)
+            contested=enemy_distance<280 and own_distance<450
+            # Proximity is not possession. Two equal strategies must not
+            # both wait for the other one to release an unclaimed ball.
+            threatened=(nearest is not None and enemy_distance<125
+                        and own_distance<500 and enemy_distance+35<own_distance)
             goal_line=(field.ally_goal.center-ball).unity();relative=best.get_pos()-ball
             behind=(relative.x*goal_line.x+relative.y*goal_line.y>45
                     and abs(relative.x*goal_line.y-relative.y*goal_line.x)<105)
@@ -616,6 +620,16 @@ class Strategy:
                 field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.phase} roles={self.roles}")
                 return actions
             target,clearance=shot_window(field)
+            if contested:
+                if self.pass_plan:self.pass_events['aborted']+=1
+                self.pass_plan=None;self.finish_receiver=None;self.pass_cooldown=now+.7
+                self.phase='contest-play';self.decision='shoot' if clearance>=165 else 'clear'
+                if clearance<165 or kick_direction(field,best,target,True) is None:
+                    target=aux.Point(attack_sign*1400,-1050 if ball.y>=0 else 1050)
+                actions[best.r_id]=self.kick(target)
+                for b in support:actions[b.r_id]=self.cover(field,best,b)
+                field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: contest-play {self.decision} roles={self.roles}')
+                return actions
             if self.pass_plan:
                 outcome=self.pass_plan.update(field,players,now)
                 if outcome in ('received','intercepted','abort'):
