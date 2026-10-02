@@ -20,15 +20,15 @@ def lane_clear(field, a, b):
     return all(segment_distance(e.get_pos(), a, b) > 220 for e in field.active_enemies(True))
 
 
-def legal_contact_point(field, robot, point):
+def legal_contact_point(field, robot, point, board_radius=const.ROBOT_R):
     if BOARDS_ENABLED:
-        if abs(point.y)>const.FIELD_DY-const.ROBOT_R:return False
+        if abs(point.y)>const.FIELD_DY-board_radius:return False
         # Only the open mouth permits a body to cross the end line.
         half=const.GOAL_DY/2
         for sign in (-1,1):
             x=sign*const.FIELD_DX
             for a,b in ((aux.Point(x,half),aux.Point(x,const.FIELD_DY)),(aux.Point(x,-half),aux.Point(x,-const.FIELD_DY))):
-                if segment_distance(point,a,b)<const.ROBOT_R:return False
+                if segment_distance(point,a,b)<board_radius:return False
     if abs(point.x)>const.FIELD_DX+180 or abs(point.y)>const.FIELD_DY+180:
         return False
     # Model posts/side walls as segments; the open goal mouth is traversable.
@@ -46,7 +46,7 @@ def legal_contact_point(field, robot, point):
     return True
 
 
-def kick_direction(field, robot, target, precise=False):
+def kick_direction(field, robot, target, precise=False, bank=False):
     """Select a reachable staging point, rather than silently clipping behind the ball."""
     ball=field.ball.get_pos()
     wanted=(target-ball).unity()
@@ -55,13 +55,13 @@ def kick_direction(field, robot, target, precise=False):
     # If the ball already touches the front-side of the body, face the ball
     # and clear it inward rather than rotating away and sweeping it with the rim.
     to_ball=ball-robot.get_pos()
-    if not precise and 45<to_ball.mag()<130:
+    if not precise and 45<to_ball.mag()<(145 if bank else 130):
         immediate=to_ball.unity()
         landing=ball+immediate*700
         alignment=immediate.x*wanted.x+immediate.y*wanted.y
-        if (alignment>.5 and abs(landing.x)<const.FIELD_DX-40
+        if ((bank and alignment>.8) or (alignment>.5 and abs(landing.x)<const.FIELD_DX-40
                 and abs(landing.y)<const.FIELD_DY-40
-                and legal_contact_point(field,robot,ball-immediate*65)):
+                and legal_contact_point(field,robot,ball-immediate*65))):
             wanted=immediate
     candidates=[]
     samples=512 if robot.r_id==field.gk_id and abs(ball.x)>const.FIELD_DX-200 else 128
@@ -70,7 +70,7 @@ def kick_direction(field, robot, target, precise=False):
         if precise and direction.x*wanted.x+direction.y*wanted.y<.999:
             continue
         stage=ball-direction*175
-        contact=ball-direction*110
+        contact=ball-direction*(125 if bank else 110)
         if not legal_contact_point(field,robot,stage) or not legal_contact_point(field,robot,contact):
             continue
         landing=ball+direction*700
@@ -79,6 +79,15 @@ def kick_direction(field, robot, target, precise=False):
         end_margin=5 if robot.r_id==field.gk_id else 40
         inside=abs(landing.x)<=const.FIELD_DX-end_margin and abs(landing.y)<=const.FIELD_DY-40
         goal_shot=abs(target.x)>=const.FIELD_DX and abs(target.y)<const.GOAL_DY/2-50
+        if bank and BOARDS_ENABLED:
+            # Bank shots are intentional: validate the reflected path rather
+            # than rejecting its unreflected endpoint outside the pitch.
+            from bridge.strategy.trajectory import trace_motion
+            path=list(trace_motion(ball,direction*2400,.65))
+            # A wall within 200mm must be hit before a possible goal entry.
+            hit_y=direction.y*ball.y>0 and abs(ball.y)>const.FIELD_DY-200
+            hit_x=direction.x*ball.x>0 and abs(ball.x)>const.FIELD_DX-200 and abs(ball.y)>const.GOAL_DY/2+100
+            inside=(hit_x or hit_y) and path and abs(path[-1][1].x)<const.FIELD_DX and abs(path[-1][1].y)<const.FIELD_DY
         if not inside and not goal_shot:
             continue
         score=direction.x*wanted.x+direction.y*wanted.y
@@ -86,19 +95,40 @@ def kick_direction(field, robot, target, precise=False):
     return max(candidates,key=lambda v:v[0])[1] if candidates else None
 
 
+def wall_clear_target(field):
+    """Clear a slow ball off a nearby board, including double-bank corners."""
+    ball=field.ball.get_pos()
+    if not BOARDS_ENABLED or field.ball.get_vel().mag()>500:return None
+    side=abs(ball.y)>const.FIELD_DY-180
+    end=abs(ball.x)>const.FIELD_DX-180 and abs(ball.y)>const.GOAL_DY/2+150
+    if not side and not end:return None
+    sx=1 if ball.x>=0 else -1;sy=1 if ball.y>=0 else -1
+    gap_x=const.FIELD_DX-abs(ball.x);gap_y=const.FIELD_DY-abs(ball.y)
+    if side and end and gap_x<110 and gap_y<110:
+        direction=aux.Point(sx,sy).unity()
+    elif side and (not end or gap_y<=gap_x):
+        tangent=max(0,min(.55,(gap_x-const.ROBOT_R)/175-.01))
+        direction=aux.Point(-sx*tangent,sy*sqrt(1-tangent*tangent))
+    else:
+        tangent=max(0,min(.55,(gap_y-const.ROBOT_R)/175-.01))
+        direction=aux.Point(sx*sqrt(1-tangent*tangent),-sy*tangent)
+    return ball+direction*700
+
+
 class GroundKick(Action):
     """Reachable staging, stable near-ball approach, then an aligned ground kick."""
-    def __init__(self,target,power=7,allow_kick=True,precise=False,orbit=False):
+    def __init__(self,target,power=7,allow_kick=True,precise=False,orbit=False,bank=False):
         self.target=target
         self.power=power
         self.allow_kick=allow_kick
         self.precise=precise
         self.orbit=orbit
+        self.bank=bank
 
     def direction(self,field,robot):
-        direction=kick_direction(field,robot,self.target,self.precise or self.orbit)
+        direction=kick_direction(field,robot,self.target,self.precise or self.orbit,self.bank)
         if direction is None and self.orbit and not self.precise:
-            direction=kick_direction(field,robot,self.target,False)
+            direction=kick_direction(field,robot,self.target,False,self.bank)
         return direction
 
     def bypass(self,domain):
@@ -220,16 +250,30 @@ class GroundKick(Action):
                 minimum=-max(0,distance-190)/.15
                 if closing<minimum:
                     velocity=velocity+radial*(minimum-closing)
+        # Brake before checking the predicted board contact. Otherwise a
+        # full-speed prediction crosses the wall and becomes Stop 125mm out,
+        # beyond the simulator's kicker reach.
+        if contact_corridor and delta.mag()<145 and velocity.mag()>80:
+            velocity=velocity.unity()*80
         # Project inward at the pitch limits instead of allowing target clipping
         # to leave an outward feed-forward velocity.
+        if self.bank:
+            # grSim's physical body radius is 90mm. Use that radius
+            # at board contact; retain the usual 100mm staging allowance.
+            # Clip the velocity, not the entire command, so a wall-limited
+            # component cannot cancel travel along the wall.
+            margin=90
+            future=robot.get_pos()+velocity*.15
+            velocity.x=(max(-const.FIELD_DX+margin,min(const.FIELD_DX-margin,future.x))-robot.get_pos().x)/.15
+            velocity.y=(max(-const.FIELD_DY+margin,min(const.FIELD_DY-margin,future.y))-robot.get_pos().y)/.15
         future=robot.get_pos()+velocity*.15
         if abs(future.x)>const.FIELD_DX+180:
             velocity.x=(max(-const.FIELD_DX-180,min(const.FIELD_DX+180,future.x))-robot.get_pos().x)/.15
         if abs(future.y)>const.FIELD_DY+180:
             velocity.y=(max(-const.FIELD_DY-180,min(const.FIELD_DY+180,future.y))-robot.get_pos().y)/.15
-        if robot.r_id!=field.gk_id and not legal_contact_point(field,robot,robot.get_pos()+velocity*.15):
+        if robot.r_id!=field.gk_id and not legal_contact_point(field,robot,robot.get_pos()+velocity*.15,board_radius=90 if self.bank else const.ROBOT_R):
             velocity=aux.Point(0,0)
-        if not legal_contact_point(field,robot,robot.get_pos()+velocity*.15):
+        if not legal_contact_point(field,robot,robot.get_pos()+velocity*.15,board_radius=90 if self.bank else const.ROBOT_R):
             # Approach the post via a point in front of the goal, then around.
             bypass_y=goal.y
             if robot.r_id==field.gk_id and abs(ball.y)>const.GOAL_DY/2+100:
@@ -474,7 +518,8 @@ class Strategy:
                 nearest_enemy=min((aux.dist(e.get_pos(),ball) for e in field.active_enemies(True)),default=10000)
                 self.keeper_claim=nearest_enemy>max(350,aux.dist(keeper.get_pos(),ball)+80)
             if self.keeper_claim:
-                actions[keeper.r_id] = self.kick(aux.Point(attack_sign*600, 900 if ball.y>=0 else -900))
+                bank_target=wall_clear_target(field)
+                actions[keeper.r_id] = GroundKick(bank_target,bank=True) if bank_target is not None else self.kick(aux.Point(attack_sign*600, 900 if ball.y>=0 else -900))
         if not players:
             return actions
         if state != self.last_state:
@@ -542,6 +587,18 @@ class Strategy:
         self.phase = "attack" if ball.x*attack_sign > -500 else "defend"
         target = field.enemy_goal.center
         self.decision = "shoot"
+        bank_target=wall_clear_target(field) if state==const.State.RUN else None
+        if bank_target is not None and kick_direction(field,best,bank_target,bank=True) is not None:
+            if self.pass_plan:self.pass_events['aborted']+=1
+            self.pass_plan=None;self.finish_receiver=None;self.pass_cooldown=now+.7
+            self.phase='wall-clear';self.decision='bank';self.aims.pop(best.r_id,None)
+            # Both profiles share this recovery; keep orbit disabled next to
+            # boards so it cannot demand a circle outside the playable area.
+            actions[best.r_id]=GroundKick(bank_target,bank=True)
+            for b in support:
+                actions[b.r_id]=self.cover(field,best,b) if self.profile=='adaptive' else self.go(field,aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800))
+            field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: wall-clear bank roles={self.roles}')
+            return actions
         if self.profile=="adaptive" and state==const.State.RUN:
             nearest=min(field.active_enemies(True),key=lambda e:aux.dist(e.get_pos(),ball),default=None)
             threatened=(nearest is not None and aux.dist(nearest.get_pos(),ball)<280

@@ -76,7 +76,7 @@ class ReceiveTests(unittest.TestCase):
         f.allies[1]._pos=aux.Point(-2120,-1300)
         f.allies[2]._pos=aux.Point(-1500,1000)
         s=Strategy();a=s.process(f)
-        self.assertEqual(s.decision,'clear')
+        self.assertEqual(s.decision,'bank')
         self.assertFalse(a[s.attacker].precise)
 
 
