@@ -294,3 +294,13 @@
 - aee45ad clean;103strategy+6stats tests OK. Frozen yellow/sharedhelpers unchanged. Новые adaptive: rapid bank/мяч вдоль стены, closedgoal→finish_combination, внятный futuregoal/ETA/lane и после приёма пересчёт.
 - adaptive-free отдельный от фиксированногоadaptive: nearestballGK только ownhalf, all3attack иначе; role view приходит вrouter, собственная штрафная разрешена выбранномуGK, HALT/границы сохранены.
 -151637-game125/5 clean и обе команды активны: стены1496/1496/end593мм,1приём+close-goal-shot,free-ownkeeper2 ball1608мм, own_goal False. Демо восстановленаadaptive-free/adaptive-old, fresh 2026-10-02 15:23:35, screenshot /tmp/ssl-game12-live.png; новая серия и прежняя копия .runtime/score-history/adaptive-vs-adaptive-old-before-game12-20261002-151851.json. Публикация завершается.
+
+- GAME-12 публикация: после двух разрывов GitHub SSH повторный обычный push успешен, origin/main978dd64. Командный commit содержит исходники, tests/tools/docs/координацию; старый GK и frozen yellow сохранены.
+
+## [2026-10-02 19:34] Codex — НАЧАЛ: LIVE-07 исчезновение поля
+- Пользователь уточнил render. Все сервисы/vision/draw/geometry живы; browser action заблокирована URL policy, обход не делать. PAcmaCS5fab4d8 clean: field.ts/new field_view.ts, tests tools/check_field_view.mjs и координация. Стратегии/счёт не менять. Потенциальный потерянный mouseup/панорамирование и invalidgeometry; добавить восстановление вида/ограничениепанорамирования/изоляцию ошибок.
+- LIVE-07 дополнительный UI scope: main.ts/scoreboard.ts, восстановление закрытой панели и повреждённого savedState. Стратегии/матч не меняются.
+
+## [2026-10-02 19:41] Codex — ЗАВЕРШИЛ: LIVE-07 код/сборка
+- b27ed4e: safegeometry/viewport, resetкнопка, lostmouseup/blur, savedState/closedpane, exceptionfinally.3actual TS regression+vite89modules OK,HTTP200/geometry4500×3000/draw7objects. Стратегии/профили/счёт не менялись.
+- UI refresh/screenshot заблокированыbrowser URLsecuritypolicy; обхода нет. Для загрузки исправления нужно обычное обновление вкладки. Восстановление конкретного экрана не подтверждено. docs/LIVE_07.md/STATE/TASKS обновлены, публикация завершается.

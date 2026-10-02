@@ -1,7 +1,7 @@
 {
   "upstream_revisions": {
     "StrategyTemplate": "aee45ad5d0ac255d353ca263942672e7d520bf8b",
-    "PAcmaCS": "5fab4d81032f17297450c76f3d99bea57aa4a0be"
+    "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
     ".github/pull_request_template.md",
@@ -284,6 +284,7 @@
     "PAcmaCS/serviz/frontend/public/training/index.html",
     "PAcmaCS/serviz/frontend/src/components/drawing_layers.ts",
     "PAcmaCS/serviz/frontend/src/components/field.ts",
+    "PAcmaCS/serviz/frontend/src/components/field_view.ts",
     "PAcmaCS/serviz/frontend/src/components/hotkeys.ts",
     "PAcmaCS/serviz/frontend/src/components/playback_control.ts",
     "PAcmaCS/serviz/frontend/src/components/sim_control.ts",
@@ -519,6 +520,7 @@
     "docs/GAME_12.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
+    "docs/LIVE_07.md",
     "docs/LIVE_MATCH.md",
     "docs/MATCH_STATS.md",
     "docs/SHOT_LABELING.md",
@@ -537,6 +539,7 @@
     "tools/check_boards.py",
     "tools/check_contest.py",
     "tools/check_field_render.mjs",
+    "tools/check_field_view.mjs",
     "tools/check_flanks.py",
     "tools/check_game12.py",
     "tools/check_pressure.py",

@@ -6,7 +6,7 @@ const root=new URL('../',import.meta.url);
 const require=createRequire(new URL('PAcmaCS/serviz/frontend/package.json',root));
 const ts=require('typescript');
 const elements=new Map();let listener;
-const header={setAttribute(){},querySelector(key){if(!elements.has(key))elements.set(key,{textContent:'',style:{}});return elements.get(key);}};
+const header={setAttribute(){},querySelector(key){if(!elements.has(key))elements.set(key,{textContent:'',style:{},addEventListener(){}});return elements.get(key);}};
 const source=fs.readFileSync(new URL('PAcmaCS/serviz/frontend/src/scoreboard.ts',root),'utf8').replace(/^import .*;$/gm,'');
 const code=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
 vm.runInNewContext(code,{document:{createElement:()=>header,body:{appendChild(){}}},bus:{on(name,fn){listener=fn;}},performance:{now:()=>100},setInterval(){},console});

@@ -70,3 +70,5 @@
 
 | GAME-12 | Активные стены, пас из закрытого створа, отдельный свободный GK | Codex | Готово aee45ad |103+6unit/5sim; BLUE adaptive-free vs frozen yellow, fixed GK доступен |
 | BENCH-12 | Независимый аудит GAME-12 | ZCode | Готово к проверке | Зеркальные стены/движущийся мяч, перехват пасов, роли GK; одинаковые seed, отчёт OUTBOX |
+
+| LIVE-07 | Восстановление исчезнувшего поля и устойчивость UI | Codex | Сборка исправлена; визуальная проверка ожидает обновления вкладки | actual TS regressions/build/HTTP OK, browser URLpolicy блокирует refresh |

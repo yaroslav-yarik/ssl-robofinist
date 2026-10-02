@@ -1,4 +1,5 @@
 import Component from "../loadComponents";
+import { safeViewport, safeGeometry } from "./field_view";
 import { getRobotImageHref, getRobotSkinMode } from "../robotSkin";
 import { bus, subscribeToTopic, sendMessage } from "../socketManager";
 
@@ -43,6 +44,16 @@ const Field: Component = {
     drawingSvg.style.touchAction = "none";
     drawingSvg.style.pointerEvents = "none";
     container.element.append(drawingSvg);
+
+    for (const svg of [fieldSvg,textSvg,drawingSvg]) {
+      svg.style.width='100%';svg.style.height='100%';
+    }
+    const resetButton=document.createElement('button');
+    resetButton.textContent='Вернуть поле';resetButton.title='Вернуть масштаб и положение поля';
+    resetButton.style.cssText='position:absolute;top:8px;right:8px;z-index:2;padding:6px 10px;background:#243746;color:#fff;border:1px solid #65798a;border-radius:4px;cursor:pointer';
+    resetButton.addEventListener('mousedown',event=>event.stopPropagation());
+    resetButton.addEventListener('click',()=>resetView());
+    container.element.append(resetButton);
 
     // Create display with coords
     const coordsDisplay = document.createElement("div");
@@ -94,7 +105,14 @@ const Field: Component = {
     });
 
     // Settings of field image
+    function resetView() {
+      isDragging=false;isDrawingArrow=false;scale=.9;originX=0;originY=0;
+      updateTransform();
+    }
     function updateTransform() {
+      const rect=container.element.getBoundingClientRect();
+      const view=safeViewport(rect.width,rect.height,scale,originX,originY);
+      scale=view.scale;originX=view.x;originY=view.y;
       fieldSvg.style.transform = `translate(${originX}px, ${originY}px) scale(${scale})`;
       drawingSvg.style.transform = fieldSvg.style.transform;
       textSvg.style.transform = fieldSvg.style.transform;
@@ -140,13 +158,15 @@ const Field: Component = {
       }
       isDragging = true;
     });
-    window.addEventListener("mouseup", () => {
-      isDragging = false;
-      isDrawingArrow = false;
-      finishArrow();
-    });
-    window.addEventListener("mousemove", (e) => {
+    const releaseDrag=()=>{isDragging=false;isDrawingArrow=false;finishArrow();};
+    const cancelDrag=()=>{isDragging=false;isDrawingArrow=false;clearArrow();};
+    const onVisibility=()=>{if(document.hidden)cancelDrag();};
+    window.addEventListener('mouseup',releaseDrag);
+    window.addEventListener('blur',cancelDrag);
+    document.addEventListener('visibilitychange',onVisibility);
+    const onPanMove=(e:MouseEvent)=>{
       if (!isDragging) return;
+      if (e.buttons===0) {cancelDrag();return;}
       if (isDrawingArrow) {
         const coords = convertCoordsToField(fieldSvg, e);
 
@@ -157,23 +177,16 @@ const Field: Component = {
         originY = e.clientY - dragStartY;
         updateTransform();
       }
-    });
+    };
+    window.addEventListener('mousemove',onPanMove);
+    bus.on('reset_field_view',resetView);
 
     subscribeToTopic("update_geometry");
     const onUpdateGeometry = (data) => {
       // console.log("Update field with new data:", data);
-      fieldConfig = {
-        width: data.length,
-        height: data.width,
-        leftGoalColor: data.leftGoalColor ?? defaultFieldCfg.leftGoalColor,
-        rightGoalColor: data.rightGoalColor ?? defaultFieldCfg.rightGoalColor,
-        goalWidth: data.goalWidth,
-        goalDepth: data.goalDepth,
-        penaltyAreaWidth: data.penaltyAreaWidth,
-        penaltyAreaDepth: data.penaltyAreaDepth,
-        centerCircleRadius: data.centerCircleRadius,
-        borderSize: data.borderSize,
-      };
+      const next=safeGeometry(data,fieldConfig);
+      if (!next) return;
+      fieldConfig=next;
       drawField(fieldSvg, fieldConfig);
       updateViewBox([drawingSvg, fieldSvg, textSvg], fieldConfig);
       updateTransform();
@@ -219,6 +232,7 @@ const Field: Component = {
       isDrawing = true;
 
       requestAnimationFrame(() => {
+        try {
         if (lastSprites) {
           robotsOnField = [];
           drawImageSvg(drawingSvg, lastSprites, robotsOnField);
@@ -236,19 +250,17 @@ const Field: Component = {
           }
           lastSprites = null;
         }
-        isDrawing = false;
+        } catch (error) {
+          console.warn('Skipped invalid drawing frame',error);
+        } finally {isDrawing = false;}
       });
     }
 
     drawField(fieldSvg, fieldConfig);
     updateViewBox([drawingSvg, fieldSvg, textSvg], fieldConfig);
-    requestAnimationFrame(() => {
-      const windowRect = container.element.getBoundingClientRect();
-      const fieldRect = fieldSvg.getBoundingClientRect();
-      originX = (windowRect.width - fieldRect.width) / 2;
-      originY = (windowRect.height - fieldRect.height) / 2;
-      updateTransform();
-    });
+    requestAnimationFrame(()=>resetView());
+    const resizeObserver=new ResizeObserver(()=>updateTransform());
+    resizeObserver.observe(container.element);
 
     let arrowLayer: SVGGElement | null = null;
     let arrowLine: SVGLineElement | null = null;
@@ -422,6 +434,12 @@ const Field: Component = {
     });
 
     return () => {
+      cancelDrag();resizeObserver.disconnect();
+      window.removeEventListener('mousemove',onPanMove);
+      bus.off('reset_field_view',resetView);
+      window.removeEventListener('mouseup',releaseDrag);
+      window.removeEventListener('blur',cancelDrag);
+      document.removeEventListener('visibilitychange',onVisibility);
       bus.off("update_geometry", onUpdateGeometry);
       bus.off("update_sprites", onUpdateSprites);
       bus.off("robot_skin_mode_changed", onRobotSkinModeChanged);

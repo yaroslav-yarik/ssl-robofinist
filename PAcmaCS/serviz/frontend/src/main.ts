@@ -4,7 +4,9 @@ import { GoldenLayout, LayoutConfig } from "golden-layout";
 import "./styles.css";
 import { loadComponents } from "./loadComponents.ts";
 import { loadLayouts } from "./layout_templates/load_layout.ts";
-import DefaultConfig from "./layout_templates/Guide.json";
+import DefaultConfig from "./layout_templates/Only field.json";
+import { bus } from "./socketManager";
+import { containsField } from "./components/field_view";
 
 const menuContainerElement = document.querySelector("#menuContainer");
 const layoutElement: HTMLElement | null =
@@ -20,8 +22,12 @@ if (menuContainerElement && layoutElement) {
 
   if (savedState) {
     console.log("Previous state restored");
-    const resolvedConfig = JSON.parse(savedState);
-    layoutConfig = LayoutConfig.fromResolved(resolvedConfig);
+    try {
+      const resolvedConfig=JSON.parse(savedState);
+      layoutConfig=LayoutConfig.fromResolved(resolvedConfig);
+    } catch (error) {
+      console.warn('Invalid saved layout; restored field',error);
+    }
   } else {
     console.log("No saved state, loading default layout");
   }
@@ -95,10 +101,16 @@ if (menuContainerElement && layoutElement) {
     localStorage.setItem("savedState", JSON.stringify(state));
   });
 
+  const restoreField=()=>{
+    if (!containsField(goldenLayout.saveLayout())) goldenLayout.addComponent('Field',{},'Field');
+    bus.emit('reset_field_view');
+  };
+  bus.on('restore_field',restoreField);
   try {
     goldenLayout.loadLayout(layoutConfig);
   } catch (err) {
     goldenLayout.loadLayout(LayoutConfig.fromResolved(DefaultConfig as any));
     console.warn("Error in saved state, loading default layout");
   }
+  restoreField();
 }
