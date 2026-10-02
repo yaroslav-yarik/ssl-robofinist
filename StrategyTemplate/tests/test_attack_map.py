@@ -1,0 +1,73 @@
+import unittest
+from unittest.mock import patch
+from bridge import const
+from bridge.auxiliary import aux
+from bridge.strategy.attack_map import plan_attack,AttackMapStrategy,Route
+from bridge.strategy.strategy import create_strategy
+from bridge.strategy.free_keeper import KeeperFieldView
+import test_game12
+from test_match import field
+
+class AttackMapTests(unittest.TestCase):
+    def test_open_cells_and_route_have_legal_short_passes(self):
+        for color in (const.Color.BLUE,const.Color.YELLOW):
+            f=test_game12.Game12Tests().closed_field(color);sign=-f.polarity
+            f.allies[2]._pos=aux.Point(sign*1450,-750)
+            route,cells=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
+            self.assertEqual(len(cells),28);self.assertIsNotNone(route)
+            self.assertEqual(route.ids[-1],2)
+            self.assertTrue(all(350<aux.dist(a,b)<=2250 for a,b in zip(route.points,route.points[1:])))
+    def test_relay_when_direct_lane_blocked(self):
+        f=field();f.ball._pos=aux.Point(900,100);f.allies[1]._pos=aux.Point(800,100)
+        f.allies[2]._pos=aux.Point(1400,-700);f.allies[0]._pos=aux.Point(-300,-500)
+        def lane(_field,a,b,offset=0):
+            if aux.dist(a,f.ball.get_pos())<1 and b.x>=750:return None
+            return 1,400
+        with patch('bridge.strategy.attack_map.pass_lane',side_effect=lane),patch('bridge.strategy.attack_map.lane_margin',return_value=400):
+            route,_=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
+        self.assertIsNotNone(route);self.assertEqual(route.ids,[1,0,2])
+    def test_finisher_is_nearest_goal_and_map_drawn(self):
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        s=create_strategy('attack-map');s.process(f)
+        self.assertIsNotNone(s.route);self.assertEqual(s.route.ids[-1],2)
+        self.assertTrue(any(d['type']=='line' for d in f.strategy_image.data))
+        self.assertTrue(any(d['type']=='text' and 'ATTACK MAP' in d['text'] for d in f.strategy_image.data))
+    def test_relay_reception_advances_to_finisher(self):
+        f=field();f.ball._pos=aux.Point(800,100)
+        s=AttackMapStrategy();s.route=Route([1,0,2],[f.ball.get_pos(),aux.Point(0,-650),aux.Point(1300,-700)],aux.Point(2250,-300),500)
+        from time import time
+        s.route_started=time();s.make_leg(f,time())
+        with patch.object(s.pass_plan,'update',return_value='received'):
+            s.process(f)
+        self.assertEqual(s.leg,1);self.assertEqual(s.pass_plan.sender,0);self.assertEqual(s.pass_plan.receiver,2)
+    def test_halt_and_saved_strategy_survive(self):
+        f=field();f.game_state=const.State.HALT;s=create_strategy('attack-map');a=s.process(f)
+        self.assertIsNone(s.route)
+        from bridge.router.actions import Actions
+        self.assertTrue(all(isinstance(x,Actions.Stop) for x in a))
+        self.assertNotIsInstance(create_strategy('adaptive-free'),AttackMapStrategy)
+
+    def test_real_geometry_selects_relay_without_mock(self):
+        f=field();f.ball._pos=aux.Point(1000,850)
+        f.allies[1]._pos=aux.Point(900,850);f.allies[2]._pos=aux.Point(1450,-850);f.allies[0]._pos=aux.Point(-300,-450)
+        for e,p in zip(f.enemies[:3],[(2000,0),(1276,-186),(1307,-639)]):e._pos=aux.Point(*p)
+        route,_=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
+        self.assertEqual(route.ids,[1,0,2])
+
+    def test_blue_map_survives_yellow_strategy_image(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from bridge import drawing
+        from bridge.processors.drawing_processor import Drawer
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        AttackMapStrategy().process(f)
+        self.assertEqual(f.strategy_image.topic,drawing.ImageTopic.ATTACK_MAP)
+        yellow=drawing.Image(drawing.ImageTopic.STRATEGY)
+        drawer=Drawer();drawer.feedback_timer=drawing.FeedbackTimer(0,1,1)
+        drawer.images={topic:drawing.Image(topic) for topic in drawing.ImageTopic}
+        drawer.image_reader=Mock();drawer.image_reader.read_new.return_value=[SimpleNamespace(content=f.strategy_image),SimpleNamespace(content=yellow)]
+        drawer.field_reader=Mock();drawer.field_reader.read_last.return_value=None
+        drawer.draw_socket=Mock();drawer.telemetry_socket=Mock()
+        drawer.process();payload=drawer.draw_socket.send_json.call_args.args[0]
+        self.assertTrue(payload['ATTACK_MAP']['is_visible']);self.assertGreater(len(payload['ATTACK_MAP']['data']),0)
+        self.assertEqual(payload['STRATEGY']['data'],[])

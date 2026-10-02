@@ -339,3 +339,15 @@
 
 ## [2026-10-03 00:19] Codex — ЗАВЕРШИЛ: GAME-15 пас в удар
 -e18bf9f,114unit, подготовленнаяlive001819 подтвердилone-touch-flight/5armed№2/received1. Первые пробы/ограничения docs/GAME_15. SharedPassPlan/frozenyellow untouched. Demo active/HTTP200/Tracebackнет; статистика сохранена.
+
+## [2026-10-03 00:23] Codex — НАЧАЛ: сравнение с baseline
+- Архив финальной статистики BLUEadaptive-free/YELLOWadaptive-old, затем новая серия BLUEadaptive-free/YELLOWbaseline. Код/ветка codex/divc-matche18bf9f clean не меняются.
+
+## [2026-10-03 00:24] Codex — ЗАВЕРШИЛ: сравнение с baseline
+- Старые score/stats сохранены атомарным score и отдельным.runtime/score-history/adaptive-free-vs-adaptive-old-before-baseline-20261003-002338.json; итог7:50,145/274shots,590/1001и86/313passes. Новая параfree/baseline active, новаяstatseries/3+3robots/HTTP200, Traceback нет. Изменений кода нет.
+
+## [2026-10-03 00:55] Codex — НАЧАЛ: GAME-16 общая карта атаки
+- Сохранить e18bf9f/tag и текущую free/baseline статистику. Новый отдельный attack-map: выбор finisher ближайшего к enemygoal, точки будущего удара и direct/relayroute, drawmap. strategy новыймодуль/tests/main/profile tools, код старойfree сохранить.
+
+## [2026-10-03 01:35] Codex — ЗАВЕРШИЛ: GAME-16 карта атаки
+-4bd2a2e+d183559/121unit; direct/relay живые сцены прошли. Старый e18bf9f/tag и14:0stats архив005519 сохранены. Новый attack-map/baselineactive/HTTP200, ATTACK_MAP drawingvisible/28cells подтверждён. Отдельныйlayer устранил конкуренцию сyellowSTRATEGY. Документы/INBOX обновлены, публикация далее.

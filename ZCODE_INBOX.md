@@ -117,3 +117,6 @@ UI b27ed4e/docsLIVE_07: сборкаготова,3TSregressions/build, визу�
 
 ## GAME-15 — 2026-10-03 00:19
 Проверить e18bf9f/docs/GAME_15.md: ReceiveShot/FinishPassPlan, предсказание замедления/компенсация transverse, окно350мс против преждевременного received.114unit/001819live armed№2 иreceived1. Нужен независимый аудит попадания прямого удара/active defence, закрытие окнаfallback и валидность статистики, frozenyellow не менять.
+
+## GAME-16 — 2026-10-03 01:35
+Проверить docs/GAME_16.md/source d183559: новая attack-map, старыйfree tage18bf9f/14:0stats сохранены. Nearestgoalfinisher/28points/directилиrelay, роли на всю цепочку, recovery старое.121unit/direct1received+4armed/relay2received; drawing ATTACK_MAP отдельный visiblelayer. Аудит движенияfinisher/своевременногопереплана/сохранениястраховки/совместимостиone-touch против активногоbaseline. Кодстаройfree/yellow не переписывать.

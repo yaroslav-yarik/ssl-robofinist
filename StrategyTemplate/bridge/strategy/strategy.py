@@ -748,6 +748,9 @@ class Strategy:
 
 
 def create_strategy(profile):
+    if profile=='attack-map':
+        from bridge.strategy.attack_map import AttackMapStrategy
+        return AttackMapStrategy()
     if profile=='adaptive-free':
         from bridge.strategy.free_keeper import FreeKeeperStrategy
         return FreeKeeperStrategy()

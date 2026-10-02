@@ -143,3 +143,11 @@ Demo и все пять контейнеров RoboCup корректно ост
 ## GAME-15 — 2026-10-03 00:19
 
 e18bf9f: новый FinishPassPlan/ReceiveShot — подготовка под угол, компенсация поперечной скорости и контактный auto-kick; fallback обычный приём. Yellow snapshot/sharedPassPlan unchanged.114unit,001819live:one-touch-flight/5armed№2/1received. Эффективность против активной защиты не измерена. Demo BLUEfree/YELLOWold active, HTTP200, счёт6:50 сохранён. docs/GAME_15.md.
+
+## Baseline comparison — 2026-10-03 00:24
+
+Текущая demo BLUEadaptive-free/YELLOWbaseline активна, отдельная статистика с2026-10-03 00:23:38, HTTP200/3+3robots. Предыдущая накопленная серия7:50 (shots145/274, passes590/1001 и86/313) сохранена в.runtime/score-history/adaptive-free-vs-adaptive-old-before-baseline-20261003-002338.json и соседнем-live.json. Возобновлять эту пару командой make demo BLUE=adaptive-free YELLOW=baseline; стандартный Makefile по-прежнему oldyellow. Тактики не менялись.
+
+## GAME-16 — 2026-10-03 01:35
+
+d183559/4bd2a2e: отдельный attack-map против baseline,121unit,010448direct1received/4armed и010705relay2received. Общая28точек карта/выборnearestenemygoalfinisher/directилиrelay, отдельный видимый drawinglayer подтверждён протоколом. Старыйadaptive-free tagpasses-one-touch-v1=e18bf9f; серия14:0+stats архив005519. Make demo теперь attack-map/baseline, возобновляет новую серию; старая make demo BLUE=adaptive-free YELLOW=baseline. Браузерная визуальная проверка не проведена. docs/GAME_16.md.

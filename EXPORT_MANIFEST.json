@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "e18bf9f7a071f8370cdc2159ec095d62dbbde89b",
+    "StrategyTemplate": "d183559c5b32465840725853eeb6cdcac11dd0d8",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -470,6 +470,7 @@
     "StrategyTemplate/bridge/router/actions/strategy_actions.py",
     "StrategyTemplate/bridge/router/path_generation/__init__.py",
     "StrategyTemplate/bridge/router/path_generation/path_generation.py",
+    "StrategyTemplate/bridge/strategy/attack_map.py",
     "StrategyTemplate/bridge/strategy/attack_selection.py",
     "StrategyTemplate/bridge/strategy/formation.py",
     "StrategyTemplate/bridge/strategy/free_keeper.py",
@@ -488,6 +489,7 @@
     "StrategyTemplate/mypy.ini",
     "StrategyTemplate/requirements.txt",
     "StrategyTemplate/tests/test_attack.py",
+    "StrategyTemplate/tests/test_attack_map.py",
     "StrategyTemplate/tests/test_ball_approach.py",
     "StrategyTemplate/tests/test_boards.py",
     "StrategyTemplate/tests/test_combinations.py",
@@ -524,6 +526,7 @@
     "docs/GAME_13.md",
     "docs/GAME_14.md",
     "docs/GAME_15.md",
+    "docs/GAME_16.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
@@ -541,6 +544,7 @@
     "tools/arena.py",
     "tools/check_annotation_ui.mjs",
     "tools/check_attack.py",
+    "tools/check_attack_map.py",
     "tools/check_ball_approach.py",
     "tools/check_boards.py",
     "tools/check_contest.py",

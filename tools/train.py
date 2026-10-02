@@ -59,8 +59,8 @@ def code_version():
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--blue",choices=("adaptive","adaptive-free","adaptive-old","baseline"),default="adaptive")
-    ap.add_argument("--yellow",choices=("adaptive","adaptive-free","adaptive-old","baseline"),default="baseline")
+    ap.add_argument("--blue",choices=("adaptive","adaptive-free","attack-map","adaptive-old","baseline"),default="adaptive")
+    ap.add_argument("--yellow",choices=("adaptive","adaptive-free","attack-map","adaptive-old","baseline"),default="baseline")
     ap.add_argument("--seconds",type=float,default=60);ap.add_argument("--episodes",type=int,default=2)
     ap.add_argument("--seed",type=int,default=42);ap.add_argument("--swap",action="store_true")
     args=ap.parse_args()

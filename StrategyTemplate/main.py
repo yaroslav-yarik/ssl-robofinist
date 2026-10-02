@@ -65,7 +65,7 @@ class SafeRunner(Runner):
 def main():
     parser=argparse.ArgumentParser()
     for color in ("blue","yellow"):
-        parser.add_argument("--"+color, choices=("adaptive","adaptive-free","adaptive-old","baseline","none"))
+        parser.add_argument("--"+color, choices=("adaptive","adaptive-free","attack-map","adaptive-old","baseline","none"))
     args=parser.parse_args()
     profiles={const.COLOR:"adaptive"}
     if get_from_env("TWO_TEAMS_PLAYING",bool):

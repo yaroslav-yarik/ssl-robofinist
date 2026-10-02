@@ -70,7 +70,7 @@ class Drawer(BaseProcessor):
                 {
                     str(topic.name): {
                         "data": image.data,
-                        "is_visible": topic in [drawing.ImageTopic.ROUTER, drawing.ImageTopic.STRATEGY],
+                        "is_visible": topic in [drawing.ImageTopic.ROUTER, drawing.ImageTopic.STRATEGY, drawing.ImageTopic.ATTACK_MAP],
                     }
                 }
             )
