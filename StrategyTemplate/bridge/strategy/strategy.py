@@ -5,6 +5,7 @@ from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
 from bridge.strategy.trajectory import BOARDS_ENABLED, BOARD_MARGIN, predict_ball, project_ball
+from bridge.strategy.pressure import shot_threat
 from bridge.strategy.formation import keeper_arc,flank_support,flank_cover
 from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, combination_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
@@ -117,13 +118,14 @@ def wall_clear_target(field):
 
 class GroundKick(Action):
     """Reachable staging, stable near-ball approach, then an aligned ground kick."""
-    def __init__(self,target,power=7,allow_kick=True,precise=False,orbit=False,bank=False):
+    def __init__(self,target,power=7,allow_kick=True,precise=False,orbit=False,bank=False,rapid=False):
         self.target=target
         self.power=power
         self.allow_kick=allow_kick
         self.precise=precise
         self.orbit=orbit
         self.bank=bank
+        self.rapid=rapid
 
     def direction(self,field,robot):
         direction=kick_direction(field,robot,self.target,self.precise or self.orbit,self.bank)
@@ -211,16 +213,16 @@ class GroundKick(Action):
         if orbiting:
             radial=delta.unity();tangent=aux.Point(-radial.y,radial.x)
             turn=aux.wind_down_angle((-direction).arg()-delta.arg())
-            radius=125 if delta.mag()<145 else 145
+            radius=(110 if delta.mag()<145 else 125) if self.rapid else (125 if delta.mag()<145 else 145)
             velocity=radial*((radius-delta.mag())*6)+tangent*max(-750,min(750,turn*900))
             values.angle=(-delta).arg()
-            if delta.mag()<112:
-                velocity=radial*max(0,(125-delta.mag())*6)
+            if delta.mag()<(100 if self.rapid else 112):
+                velocity=radial*max(0,((110 if self.rapid else 125)-delta.mag())*6)
                 values.angle=robot.get_angle()
         if not orbiting and not contact_corridor and 1<delta.mag()<230:
             radial=delta/delta.mag()
             inward=velocity.x*radial.x+velocity.y*radial.y
-            minimum=max(0,(185-delta.mag())*3)
+            minimum=max(0,((110 if self.rapid else 185)-delta.mag())*3)
             if inward<minimum:
                 velocity=velocity+radial*(minimum-inward)
         retreating=delta.mag()<125 and (yaw>.25 or
@@ -247,13 +249,13 @@ class GroundKick(Action):
             if 1<distance<250:
                 radial=away/distance
                 closing=velocity.x*radial.x+velocity.y*radial.y
-                minimum=-max(0,distance-190)/.15
+                minimum=-max(0,distance-(180 if self.rapid and obstacle.color!=robot.color else 190))/(.08 if self.rapid else .15)
                 if closing<minimum:
                     velocity=velocity+radial*(minimum-closing)
         # Brake before checking the predicted board contact. Otherwise a
         # full-speed prediction crosses the wall and becomes Stop 125mm out,
         # beyond the simulator's kicker reach.
-        if contact_corridor and delta.mag()<145 and velocity.mag()>80:
+        if contact_corridor and delta.mag()<(100 if self.rapid else 145) and velocity.mag()>80:
             velocity=velocity.unity()*80
         # Project inward at the pitch limits instead of allowing target clipping
         # to leave an outward feed-forward velocity.
@@ -284,7 +286,7 @@ class GroundKick(Action):
             if velocity.mag()>650:
                 velocity=velocity.unity()*650
         # Brake only at contact distance; keep the 200mm approach fast.
-        if contact_corridor and delta.mag()<145 and velocity.mag()>80:
+        if contact_corridor and delta.mag()<(100 if self.rapid else 145) and velocity.mag()>80:
             velocity=velocity.unity()*80
         values.vel=velocity
         if (self.allow_kick and delta.mag()<145 and along < -45 and abs(lateral)<18 and yaw<.12):
@@ -293,10 +295,10 @@ class GroundKick(Action):
             if delta.mag()<145:
                 # Continue the last centimeters at low speed: stopping at
                 # 115mm may leave the ball outside grSim's physical kick zone.
-                values.vel=velocity.unity()*min(80,velocity.mag())
+                values.vel=velocity.unity()*min(250 if self.rapid and delta.mag()>100 else 80,velocity.mag())
                 if delta.mag()<95:values.vel=aux.Point(0,0)
                 measured=max(0,robot.get_vel().x*direction.x+robot.get_vel().y*direction.y)
-                if measured<=100:
+                if measured<=(450 if self.rapid else 100):
                     incoming=field.ball.get_vel()
                     longitudinal=incoming.x*direction.x+incoming.y*direction.y
                     transverse=incoming.x*(-direction.y)+incoming.y*direction.x
@@ -422,9 +424,10 @@ class Strategy:
         self.keeper_claim = False
         self.roles = {}
         self.flank_side=None
+        self.shot_threat=None
 
-    def kick(self,target,power=7,allow_kick=True,precise=False):
-        return GroundKick(target,power,allow_kick,precise,orbit=self.profile=="adaptive")
+    def kick(self,target,power=7,allow_kick=True,precise=False,rapid=False):
+        return GroundKick(target,power,allow_kick,precise,orbit=self.profile=="adaptive",rapid=rapid)
 
     def cover(self,field,handler,partner):
         ball=field.ball.get_pos()
@@ -604,20 +607,18 @@ class Strategy:
             enemy_distance=aux.dist(nearest.get_pos(),ball) if nearest is not None else 10000
             own_distance=aux.dist(best.get_pos(),ball)
             contested=enemy_distance<280 and own_distance<450
-            # Proximity is not possession. Two equal strategies must not
-            # both wait for the other one to release an unclaimed ball.
-            threatened=(nearest is not None and enemy_distance<125
-                        and own_distance<500 and enemy_distance+35<own_distance)
-            goal_line=(field.ally_goal.center-ball).unity();relative=best.get_pos()-ball
-            behind=(relative.x*goal_line.x+relative.y*goal_line.y>45
-                    and abs(relative.x*goal_line.y-relative.y*goal_line.x)<105)
-            if threatened and not behind:
+            self.shot_threat=shot_threat(field,nearest)
+            if contested and self.shot_threat.score>=.60:
                 if self.pass_plan:self.pass_events['aborted']+=1
-                self.pass_plan=None;self.pass_cooldown=now+.7
-                self.phase="contest-block";self.decision="block"
-                actions[best.r_id]=BlockShot(ball+(field.ally_goal.center-ball).unity()*150)
+                self.pass_plan=None;self.finish_receiver=None;self.pass_cooldown=now+.7
+                self.phase='threat-challenge';self.decision='block-clear'
+                self.roles[best.r_id]='challenge-block'
+                line=(self.shot_threat.target-ball).unity()
+                # Stand between ball and own mouth, then release it away from
+                # that mouth. This blocks and plays instead of waiting in Stop.
+                actions[best.r_id]=self.kick(ball-line*1000,rapid=True)
                 for b in support:actions[b.r_id]=self.cover(field,best,b)
-                field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.phase} roles={self.roles}")
+                field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: threat-challenge risk={self.shot_threat.score:.2f} distance={self.shot_threat.distance:.0f} opening={self.shot_threat.opening:.2f} aim_error={self.shot_threat.aim_error:.2f} roles={self.roles}')
                 return actions
             target,clearance=shot_window(field)
             if contested:
@@ -626,7 +627,7 @@ class Strategy:
                 self.phase='contest-play';self.decision='shoot' if clearance>=165 else 'clear'
                 if clearance<165 or kick_direction(field,best,target,True) is None:
                     target=aux.Point(attack_sign*1400,-1050 if ball.y>=0 else 1050)
-                actions[best.r_id]=self.kick(target)
+                actions[best.r_id]=self.kick(target,rapid=True)
                 for b in support:actions[b.r_id]=self.cover(field,best,b)
                 field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: contest-play {self.decision} roles={self.roles}')
                 return actions
@@ -678,7 +679,7 @@ class Strategy:
         if old and now-old[0]<.2 and aux.dist(ball,old[2])<80 and lane_margin(field,ball,old[1])>=165:
             target=old[1]
         else:self.aims[best.r_id]=(now,target,ball)
-        actions[best.r_id] = self.kick(target,precise=self.profile=='adaptive' and self.decision=='shoot')
+        actions[best.r_id] = self.kick(target,precise=self.profile=='adaptive' and self.decision=='shoot',rapid=self.profile=='adaptive')
         for b in support:
             if self.profile=='adaptive':actions[b.r_id]=self.cover(field,best,b)
             else:actions[b.r_id]=self.go(field,aux.Point(-attack_sign*500,-800 if ball.y>=0 else 800))
@@ -686,3 +687,10 @@ class Strategy:
             actions[self.restart_kicker]=NoTouch(actions[self.restart_kicker])
         field.strategy_image.send_telemetry("TACTICS",f"{field.ally_color.name}: {self.profile} {self.phase} attacker={self.attacker} {self.decision} passes={self.pass_events} roles={self.roles}")
         return actions
+
+
+def create_strategy(profile):
+    if profile=='adaptive-old':
+        from bridge.strategy.strategy_game09 import Strategy as FrozenStrategy
+        return FrozenStrategy('adaptive')
+    return Strategy(profile)

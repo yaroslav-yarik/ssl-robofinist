@@ -15,7 +15,7 @@ class ContestTests(unittest.TestCase):
             self.assertIsInstance(actions[s.attacker],GroundKick)
             self.assertTrue(actions[s.attacker].allow_kick);self.assertIsNone(s.pass_plan)
     def test_closer_enemy_in_contact_can_trigger_defensive_block(self):
-        f=field();f.ball._pos=aux.Point(0,0)
-        f.allies[1]._pos=aux.Point(250,140);f.enemies[1]._pos=aux.Point(90,0)
+        f=field();f.ball._pos=aux.Point(-700,0)
+        f.allies[1]._pos=aux.Point(-450,140);f.enemies[1]._pos=aux.Point(-610,0);f.enemies[1]._angle=3.14159265
         s=Strategy();actions=s.process(f)
-        self.assertEqual(s.phase,'contest-block');self.assertIsInstance(actions[s.attacker],BlockShot)
+        self.assertEqual(s.phase,'threat-challenge');self.assertIsInstance(actions[s.attacker],GroundKick)

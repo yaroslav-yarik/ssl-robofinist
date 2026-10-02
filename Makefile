@@ -5,7 +5,7 @@ export PATH := $(CURDIR)/.runtime/node/bin:$(PATH)
 help:
 	@echo 'make up       — запустить PAcmaCS, grSim и autoreferee'
 	@echo 'make strategy — запустить стратегию (Ctrl+C для остановки)'
-	@echo 'make match    — adaptive против adaptive (DEBUG/RUN)'
+	@echo 'make match    — adaptive против adaptive-old (DEBUG/RUN)'
 	@echo 'make demo     — бесконечная фоновая игра с новым мячом'
 	@echo 'make demo-stop / demo-status — остановка / состояние игры'
 	@echo 'make selfplay — adaptive против adaptive'
@@ -37,7 +37,7 @@ strategy:
 # Foreground sessions: Ctrl+C stops owned teams.
 .PHONY: match selfplay train test
 BLUE ?= adaptive
-YELLOW ?= adaptive
+YELLOW ?= adaptive-old
 SECONDS ?= 60
 EPISODES ?= 2
 SEED ?= 42

@@ -38,13 +38,13 @@ class ShapeTests(unittest.TestCase):
         self.assertEqual(v.vel.mag(),0)
 
     def test_contest_attacker_blocks_own_goal_line(self):
-        f=field();f.ball._pos=aux.Point(0,0)
-        f.allies[1]._pos=aux.Point(160,50);f.allies[2]._pos=aux.Point(-800,400)
-        f.enemies[1]._pos=aux.Point(90,-30)
+        f=field();f.ball._pos=aux.Point(-700,0)
+        f.allies[1]._pos=aux.Point(-540,140);f.allies[2]._pos=aux.Point(-1400,900)
+        f.enemies[1]._pos=aux.Point(-610,-30);f.enemies[1]._angle=3.14159265
         s=Strategy();a=s.process(f)
-        self.assertEqual(s.phase,'contest-block');self.assertIsInstance(a[s.attacker],BlockShot)
-        self.assertLess(a[s.attacker].target_pos.x,0)
-        self.assertAlmostEqual(a[s.attacker].target_pos.y,0)
+        self.assertEqual(s.phase,'threat-challenge');self.assertIsInstance(a[s.attacker],GroundKick)
+        self.assertGreater(a[s.attacker].target.x,f.ball.get_pos().x)
+        self.assertTrue(a[s.attacker].rapid)
 
     def test_pass_over_half_field_is_aborted(self):
         f=field();f.ball._pos=aux.Point(-1000,0)

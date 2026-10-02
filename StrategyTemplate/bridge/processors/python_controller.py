@@ -56,7 +56,7 @@ class SSLController(BaseProcessor):
         self.field = fld.Field(self.ally_color)
         self.field.strategy_image.timer = drawing.FeedbackTimer(time(), 0.05, 40)
 
-        self.strategy = strategy.Strategy(self.profile)
+        self.strategy = strategy.create_strategy(self.profile)
         self.actions: list[Optional[Action]] = []
 
     def read_vision(self) -> None:

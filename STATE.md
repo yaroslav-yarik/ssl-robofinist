@@ -97,3 +97,11 @@ Demo снова active: BLUE adaptive/YELLOW adaptive, running True и обе к
 ## LIVE-05 — 2026-10-02 13:58
 
 PAcmaCS364e286: пустые слои очищаются, SVG-группы изолированы по экземплярам поля; устранены ghost robots/lines. Цвета ворот при geometry update сохраняются из конфигурации (в текущем матче синие слева). Offline actual-renderer regression100cycles/twofields/empty+missinglayers прошёл, production build OK. Страница обновлена через CUA, видны6 роботов/мяч/табло0:1. Матч adaptive/adaptive восстановлен после обнаруженной остановки сервисов, running True.
+
+LIVE-05 Git: исходный364e286/командный локальный734f4e3 сохранены; push не завершён из-за двух разрывов SSH GitHub22. При восстановлении соединения отправить накопленный commit обычным push.
+
+## GAME-10 — 2026-10-02 14:13
+
+ad7080e clean,92unit: новая синяя adaptive оценивает геометрическую угрозу своих ворот, при score>=.60 и борьбе выходит на линию и выбивает, ближний контакт полевых ускорен. Жёлтая adaptive-old — побайтовый snapshot strategy_game09.py изbf0f409, SHA защищён тестом; общие formation/tactics/safety не менялись.141034-pressure2/2:near линия+2877мм/far2276мм, own_goal False.
+
+Демо восстановлена BLUE adaptive/YELLOW adaptive-old, обе команды движутся, fresh 2026-10-02 14:13:40, счёт пары 0:0. Предыдущий счёт в .runtime/score-history/adaptive-selfplay-before-game10.json. Make demo/match по умолчанию новаяblue/oldyellow. docs/GAME_10.md, аудит INBOX. Эвристика — не калиброванная вероятность/не доказательство преимущества.

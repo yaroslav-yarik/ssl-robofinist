@@ -264,3 +264,12 @@
 ## [2026-10-02 13:58] Codex — ЗАВЕРШИЛ: LIVE-05 старые линии/роботы
 -364e286 clean: replaceChildren до empty continue, WeakMap групп по SVG, цвета ворот изконфига. tools/check_field_render.mjs проверяет настоящий TSrenderer100циклов, пустой/исчезший слой и независимые2поля. Production build OK.
 - Сервисы были остановлены, восстановлены adaptive/adaptive; страница reload через CUA,6роботов/мяч/0:1. Screenshot /tmp/ssl-render-fixed.png. Стратегии/разметка не менялись.
+
+- LIVE-05 публикация: командный локальный commit734f4e3 сохранён, push дважды прерван Connection closed github port22. Удалённая публикация не подтверждена; повторить при восстановлении SSH, без force-push.
+
+## [2026-10-02 14:07] Codex — НАЧАЛ: GAME-10 угроза ворот/активный синий контакт
+- Сначала exact snapshot strategy_game09.py изbf0f409 для adaptive-old yellow. strategy.py/pressure.py, controller/main selectors, tests/test_pressure.py/shape/contest, tools/check_pressure.py, defaults/docs/координация. Синийadaptive меняется, жёлтыйfrozenold без правок; свояdemo остановится на проверки.
+
+## [2026-10-02 14:13] Codex — ЗАВЕРШИЛ: GAME-10 угроза ворот/активный синий контакт
+- ad7080e clean,92unit; exact frozen bf0f409 yellow в strategy_game09.py, create_strategy selector. Синий: угроза distance/aperture/aim/contact/incoming, block-clear вместо Stop; rapid только полевые, 145→100мм торможение и удалён искусственный185мм отступ. Скорости/физические границы сохранены.
+-141034-pressure near/far2/2, линия достигнута/мяч2877/2276мм/own_goal False. Демо adaptive/adaptive-old активна, обе команды движутся, fresh 2026-10-02 14:13:40; предыдущий счёт отдельно. Длительный аудит INBOX. Публикация завершается.

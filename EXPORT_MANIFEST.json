@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "bf0f4094d6a1811b827c1b6c35b88a9a22bf01b4",
+    "StrategyTemplate": "ad7080ef7f439337f388cab210f56d621821b3ab",
     "PAcmaCS": "364e286a3089d1d6afaa16283631b120af249f9c"
   },
   "files": [
@@ -470,8 +470,10 @@
     "StrategyTemplate/bridge/router/path_generation/__init__.py",
     "StrategyTemplate/bridge/router/path_generation/path_generation.py",
     "StrategyTemplate/bridge/strategy/formation.py",
+    "StrategyTemplate/bridge/strategy/pressure.py",
     "StrategyTemplate/bridge/strategy/safety.py",
     "StrategyTemplate/bridge/strategy/strategy.py",
+    "StrategyTemplate/bridge/strategy/strategy_game09.py",
     "StrategyTemplate/bridge/strategy/tactics.py",
     "StrategyTemplate/bridge/strategy/trajectory.py",
     "StrategyTemplate/docs/LINE_PLAY.md",
@@ -488,6 +490,7 @@
     "StrategyTemplate/tests/test_flanks.py",
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
+    "StrategyTemplate/tests/test_pressure.py",
     "StrategyTemplate/tests/test_shape.py",
     "StrategyTemplate/tests/test_tactics.py",
     "StrategyTemplate/tests/test_wall_clear.py",
@@ -507,6 +510,7 @@
     "docs/GAME_07.md",
     "docs/GAME_08.md",
     "docs/GAME_09.md",
+    "docs/GAME_10.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_MATCH.md",
@@ -526,6 +530,7 @@
     "tools/check_contest.py",
     "tools/check_field_render.mjs",
     "tools/check_flanks.py",
+    "tools/check_pressure.py",
     "tools/check_shape.py",
     "tools/check_shot_labels.py",
     "tools/check_tactics.py",
