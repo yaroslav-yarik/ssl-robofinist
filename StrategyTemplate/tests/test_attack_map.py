@@ -14,7 +14,7 @@ class AttackMapTests(unittest.TestCase):
             f=test_game12.Game12Tests().closed_field(color);sign=-f.polarity
             f.allies[2]._pos=aux.Point(sign*1450,-750)
             route,cells=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
-            self.assertEqual(len(cells),28);self.assertIsNotNone(route)
+            self.assertEqual(len(cells),36);self.assertIsNotNone(route)
             self.assertEqual(route.ids[-1],2)
             self.assertTrue(all(350<aux.dist(a,b)<=2250 for a,b in zip(route.points,route.points[1:])))
     def test_relay_when_direct_lane_blocked(self):
@@ -36,7 +36,7 @@ class AttackMapTests(unittest.TestCase):
         f=field();f.ball._pos=aux.Point(800,100)
         s=AttackMapStrategy();s.route=Route([1,0,2],[f.ball.get_pos(),aux.Point(0,-650),aux.Point(1300,-700)],aux.Point(2250,-300),500)
         from time import time
-        s.route_started=time();s.make_leg(f,time())
+        s.route_started=time();s.make_leg(f,time());s.pass_plan.launched=time()
         with patch.object(s.pass_plan,'update',return_value='received'):
             s.process(f)
         self.assertEqual(s.leg,1);self.assertEqual(s.pass_plan.sender,0);self.assertEqual(s.pass_plan.receiver,2)
@@ -71,3 +71,40 @@ class AttackMapTests(unittest.TestCase):
         drawer.process();payload=drawer.draw_socket.send_json.call_args.args[0]
         self.assertTrue(payload['ATTACK_MAP']['is_visible']);self.assertGreater(len(payload['ATTACK_MAP']['data']),0)
         self.assertEqual(payload['STRATEGY']['data'],[])
+
+    def test_rechecks_blocked_prepare_route_in_150ms(self):
+        from time import time
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        s=AttackMapStrategy();s.process(f);old=s.route
+        self.assertIsNotNone(old);s.route_checked=time()-.16
+        alternate=Route([1,2],[f.ball.get_pos(),aux.Point(1050,150)],aux.Point(2250,-300),old.score+200)
+        with patch('bridge.strategy.attack_map.plan_attack',return_value=(alternate,[])),patch('bridge.strategy.attack_map.pass_lane',return_value=None):
+            s.process(f)
+        self.assertEqual(s.replans,1);self.assertIs(s.route,alternate)
+    def test_in_flight_pass_is_not_replanned(self):
+        from time import time
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        s=AttackMapStrategy();s.process(f);s.pass_plan.launched=time();s.route_checked=time()-1
+        with patch('bridge.strategy.attack_map.plan_attack') as planner,patch.object(s.pass_plan,'update',return_value='flight'):
+            s.process(f)
+        planner.assert_not_called()
+    def test_central_points_are_scored(self):
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        _,cells=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
+        self.assertEqual(len([p for p,_ in cells if abs(p.y)<=150]),12)
+
+    def test_defender_can_close_lane_during_receiver_preparation(self):
+        from bridge.strategy.attack_map import pass_lane
+        f=field()
+        for e in f.enemies[:3]:e._pos=aux.Point(-1800,1300);e._vel=aux.Point(0,0)
+        f.enemies[1]._pos=aux.Point(600,800);f.enemies[1]._vel=aux.Point(0,-500)
+        a,b=aux.Point(0,0),aux.Point(1200,0)
+        self.assertIsNotNone(pass_lane(f,a,b,0))
+        self.assertIsNone(pass_lane(f,a,b,1))
+    def test_real_relay_uses_center(self):
+        f=field();f.ball._pos=aux.Point(1000,850)
+        f.allies[1]._pos=aux.Point(1140,890);f.allies[2]._pos=aux.Point(1450,-850);f.allies[0]._pos=aux.Point(-300,450)
+        for e,p in zip(f.enemies[:3],[(2000,0),(1276,-186),(1307,-639)]):e._pos=aux.Point(*p)
+        route,_=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
+        self.assertEqual(route.ids,[1,0,2]);self.assertLessEqual(abs(route.points[1].y),200)
+        self.assertLessEqual(abs(route.points[-1].y),150)

@@ -120,3 +120,6 @@ UI b27ed4e/docsLIVE_07: сборкаготова,3TSregressions/build, визу�
 
 ## GAME-16 — 2026-10-03 01:35
 Проверить docs/GAME_16.md/source d183559: новая attack-map, старыйfree tage18bf9f/14:0stats сохранены. Nearestgoalfinisher/28points/directилиrelay, роли на всю цепочку, recovery старое.121unit/direct1received+4armed/relay2received; drawing ATTACK_MAP отдельный visiblelayer. Аудит движенияfinisher/своевременногопереплана/сохранениястраховки/совместимостиone-touch против активногоbaseline. Кодстаройfree/yellow не переписывать.
+
+## GAME-17 — 2026-10-03 01:54
+6e44bcc/docs/GAME_17: ждатьпозициюreceiver учтено в timeoffset defender, map150мс до запуска, centre36cells/relay y0±200.126unit/015021direct/015242relay-shortcut passed. Проверить routechurn/реальныеперехваты, быстрыйпереплан→shortcuts допустим вместообязательных2пасов; flightнепрерывается. Старыепрофилине менять.

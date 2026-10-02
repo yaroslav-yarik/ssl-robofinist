@@ -151,3 +151,7 @@ e18bf9f: новый FinishPassPlan/ReceiveShot — подготовка под �
 ## GAME-16 — 2026-10-03 01:35
 
 d183559/4bd2a2e: отдельный attack-map против baseline,121unit,010448direct1received/4armed и010705relay2received. Общая28точек карта/выборnearestenemygoalfinisher/directилиrelay, отдельный видимый drawinglayer подтверждён протоколом. Старыйadaptive-free tagpasses-one-touch-v1=e18bf9f; серия14:0+stats архив005519. Make demo теперь attack-map/baseline, возобновляет новую серию; старая make demo BLUE=adaptive-free YELLOW=baseline. Браузерная визуальная проверка не проведена. docs/GAME_16.md.
+
+## GAME-17 — 2026-10-03 01:54
+
+6e44bcc: attack-map переплан150мс до запуска, ожиданиеприёмника в прогнозахзащитников,36точек удара/y0±200 relay, предпочтение безопасногоцентра.126unit/015021directpass/015242centralrelay-shortcut проходят; один расчёт11.64мс. Полёт не перенаправляется, маленькие изменения не отменяют план. Demo attack-map/baseline ACTIVE, HTTP200, счёт4:0 иstats сохранены; отдельныйархивbefore-fast-centre. docs/GAME_17.md.

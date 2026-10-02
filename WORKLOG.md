@@ -351,3 +351,9 @@
 
 ## [2026-10-03 01:35] Codex — ЗАВЕРШИЛ: GAME-16 карта атаки
 -4bd2a2e+d183559/121unit; direct/relay живые сцены прошли. Старый e18bf9f/tag и14:0stats архив005519 сохранены. Новый attack-map/baselineactive/HTTP200, ATTACK_MAP drawingvisible/28cells подтверждён. Отдельныйlayer устранил конкуренцию сyellowSTRATEGY. Документы/INBOX обновлены, публикация далее.
+
+## [2026-10-03 01:47] Codex — НАЧАЛ: GAME-17 быстрый переплан и центр
+- codex/divc-matchd183559 clean; attack_map.py/tests/tools/docs. Проверять маршрут перед запуском каждые150мс, оценивать защитников с учётом ожидания приёма; добавить центр и предпочтение безопасного центрального маршрута. Старыеfree/yellow сохраняются.
+
+## [2026-10-03 01:54] Codex — ЗАВЕРШИЛ: GAME-17 быстрый переплан и центр
+-6e44bcc/126unit; direct1received/5armed, fastrelay-shortcut1received/noown_goal. Старыйrelay тест ожидал2приёма, новаяпроверкаshortcuts отдельная. ДемоACTIVE/HTTP200/Tracebackнет, stats сохранены и архивированы. Изменены только attack-map/test, docs/tools/координация.

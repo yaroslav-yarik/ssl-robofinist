@@ -33,34 +33,35 @@ def plan_attack(field,handler,finisher):
     radius=min((aux.dist(e.get_pos(),own) for e in field.active_enemies(True)),default=4500)*2/3-100
     relay_points=[]
     if relay:
-        relay_points=[relay.get_pos()]+[aux.Point(sign*x,y) for x in (-900,-300,300,900) for y in (-900,-450,450,900)]
+        relay_points=[relay.get_pos()]+[aux.Point(sign*x,y) for x in (-900,-300,300,900) for y in (-900,-450,-200,0,200,450,900)]
         relay_points=[p for p in relay_points if aux.dist(p,own)<=radius and legal_contact_point(field,relay,p)]
     for x in (750,1050,1350,1500):
-        for y in (-1000,-650,-300,0,300,650,1000):
+        for y in (-1000,-650,-300,-150,0,150,300,650,1000):
             point=aux.Point(sign*x,y);shot=shot_opportunity(field,point)
             valid=shot.clearance>=165 and shot.opening>=.18 and shot.score>=.28
             cells.append((point,shot.score if valid else 0))
             if handler.r_id==finisher.r_id or not valid or not legal_contact_point(field,finisher,point):continue
             # Penalise travel and route duration instead of maximising aperture alone.
             movement=receiver_arrival(finisher,point)
-            first=pass_lane(field,ball,point)
+            first=pass_lane(field,ball,point,min(2.5,movement))
             if first and movement<=first[0]+2.5 and lane_margin(field,finisher.get_pos(),point,1000)>=180:
-                future=shot_opportunity(field,point,first[0]+movement*.3)
+                future=shot_opportunity(field,point,first[0]+min(2.5,movement))
                 if future.clearance>=165:
-                    score=future.opening*800+future.score*250-first[0]*60-movement*35
+                    score=future.opening*800+future.score*250-first[0]*60-movement*35+180*max(0,1-abs(point.y)/650)
                     routes.append(Route([handler.r_id,finisher.r_id],[ball,point],future.target,score))
             if relay:
                 for middle in relay_points:
-                    leg1=pass_lane(field,ball,middle)
+                    eta=receiver_arrival(relay,middle)
+                    leg1=pass_lane(field,ball,middle,min(2,eta))
                     if leg1 is None:continue
-                    leg2=pass_lane(field,middle,point,leg1[0]+.4)
+                    leg2=pass_lane(field,middle,point,min(2,eta)+leg1[0]+.4)
                     if leg2 is None:continue
                     eta=receiver_arrival(relay,middle)
                     if eta>leg1[0]+2 or movement>leg1[0]+leg2[0]+2.5:continue
                     if lane_margin(field,relay.get_pos(),middle,1000)<180:continue
                     future=shot_opportunity(field,point,leg1[0]+leg2[0]+.4)
                     if future.clearance<165:continue
-                    score=future.opening*800+future.score*250-(leg1[0]+leg2[0]) *60-movement*35-100
+                    score=future.opening*800+future.score*250-(leg1[0]+leg2[0]) *60-movement*35-100+180*max(0,1-abs(point.y)/650)+140*max(0,1-abs(middle.y)/650)
                     routes.append(Route([handler.r_id,relay.r_id,finisher.r_id],[ball,middle,point],future.target,score))
     return max(routes,key=lambda r:r.score,default=None),cells
 
@@ -68,7 +69,7 @@ def plan_attack(field,handler,finisher):
 class AttackMapStrategy(FreeKeeperStrategy):
     def __init__(self):
         super().__init__();self.route=None;self.leg=0;self.route_started=0
-        self.cells=[];self.map_updated=0;self.shooting_until=0
+        self.cells=[];self.map_updated=0;self.shooting_until=0;self.route_checked=0;self.replans=0
     def draw_map(self,field):
         from bridge import drawing
         image=field.strategy_image
@@ -81,7 +82,7 @@ class AttackMapStrategy(FreeKeeperStrategy):
             image.draw_circle(self.route.points[-1],(255,255,255),65)
             for i,rid in enumerate(self.route.ids):
                 image.print(self.route.points[i]+aux.Point(0,120),f'{rid}: '+('SHOT' if i==len(self.route.ids)-1 else 'PASS'),font_size=85)
-            image.print(aux.Point(0,1250),'ATTACK MAP: '+('DIRECT' if len(self.route.ids)==2 else 'RELAY'),(80,230,255),100)
+            image.print(aux.Point(0,1250),'ATTACK MAP: '+('DIRECT' if len(self.route.ids)==2 else 'RELAY / CENTRE' if abs(self.route.points[1].y)<=200 else 'RELAY'),(80,230,255),100)
         else:image.print(aux.Point(0,1250),'ATTACK MAP: recovery / no safe route',(150,200,220),90)
     def fallback(self,field):
         if self.route is not None:
@@ -105,10 +106,29 @@ class AttackMapStrategy(FreeKeeperStrategy):
             if self.pass_plan is not None and self.pass_plan.launched is not None:return self.fallback(field)
             handler=min(bots,key=lambda b:aux.dist(b.get_pos(),ball))
             finisher=min(bots,key=lambda b:(aux.dist(b.get_pos(),field.enemy_goal.center),b.r_id))
-            if now-self.map_updated>.5:
+            if now-self.map_updated>.15:
                 self.route,self.cells=plan_attack(view,handler,finisher);self.map_updated=now
             if self.route is None:return self.fallback(field)
-            self.leg=0;self.route_started=now;self.make_leg(view,now)
+            self.leg=0;self.route_started=now;self.route_checked=now;self.make_leg(view,now)
+        # Reconsider the map while receivers prepare, never redirect a ball
+        # already in flight. Protect valid routes against small score noise.
+        if (not self.shooting_until and self.pass_plan is not None
+                and self.pass_plan.launched is None and now-self.route_checked>=.15):
+            self.route_checked=now
+            receiver=next(b for b in bots if b.r_id==self.pass_plan.receiver)
+            wait=min(2.5,receiver_arrival(receiver,self.pass_plan.point))
+            blocked=pass_lane(view,ball,self.pass_plan.point,wait) is None
+            final_blocked=shot_opportunity(view,self.route.points[-1],wait+.5).clearance<165
+            handler=next(b for b in bots if b.r_id==self.pass_plan.sender)
+            finisher=next(b for b in bots if b.r_id==self.route.ids[-1])
+            candidate,self.cells=plan_attack(view,handler,finisher)
+            if blocked or final_blocked or (candidate and candidate.score>self.route.score+100):
+                if candidate is None:return self.fallback(field)
+                changed=(candidate.ids!=self.route.ids[self.leg:] or aux.dist(candidate.points[-1],self.route.points[-1])>100
+                         or (len(candidate.points)>2 and aux.dist(candidate.points[1],self.pass_plan.point)>100))
+                if changed or blocked or aux.dist(ball,self.pass_plan.origin)>80:
+                    self.pass_events['aborted']+=1;self.replans+=1
+                    self.route=candidate;self.leg=0;self.route_started=now;self.make_leg(view,now)
         route=self.route
         self.roles={b.r_id:'support' for b in bots};self.finish_receiver=route.ids[-1]
         actions=[Actions.Stop() for _ in range(const.TEAM_ROBOTS_MAX_COUNT)]
@@ -151,5 +171,5 @@ class AttackMapStrategy(FreeKeeperStrategy):
                 self.roles[finisher.r_id]='map-shooter-run'
         self.protect_goal(view,actions)
         self.draw_map(field)
-        field.strategy_image.send_telemetry('ATTACK_MAP',f'{field.ally_color.name}: ids={route.ids} leg={self.leg} score={route.score:.1f} roles={self.roles}')
+        field.strategy_image.send_telemetry('ATTACK_MAP',f'{field.ally_color.name}: ids={route.ids} leg={self.leg} points={[(round(p.x),round(p.y)) for p in route.points]} score={route.score:.1f} replans={self.replans} roles={self.roles}')
         return [KeeperRoleAction(a,self.safety_id if i==self.safety_id else -1) for i,a in enumerate(actions)]
