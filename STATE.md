@@ -93,3 +93,7 @@ Demo снова active: BLUE adaptive/YELLOW adaptive, running True и обе к
 ## GAME-09 — 2026-10-02 13:35
 
 Исправлен взаимный contest-block и ожидание паса при свободном спорном мяче. Явное преимущество соперника в контакте нужно для блока, иначе удар/вынос без pass preparation. bf0f409 clean,87unit,133322-contest2/2 (2332/2256мм). Demo adaptive/adaptive восстановлена, running True, первые12с мяч прошёл между крайними положениями3225мм. Счёт пока 0:0; это не доказательство устранения всех застреваний (ранний1stall сохраняется). docs/GAME_09.md/INBOX.
+
+## LIVE-05 — 2026-10-02 13:58
+
+PAcmaCS364e286: пустые слои очищаются, SVG-группы изолированы по экземплярам поля; устранены ghost robots/lines. Цвета ворот при geometry update сохраняются из конфигурации (в текущем матче синие слева). Offline actual-renderer regression100cycles/twofields/empty+missinglayers прошёл, production build OK. Страница обновлена через CUA, видны6 роботов/мяч/табло0:1. Матч adaptive/adaptive восстановлен после обнаруженной остановки сервисов, running True.

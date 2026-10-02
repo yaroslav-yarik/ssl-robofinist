@@ -1,7 +1,7 @@
 {
   "upstream_revisions": {
     "StrategyTemplate": "bf0f4094d6a1811b827c1b6c35b88a9a22bf01b4",
-    "PAcmaCS": "e648d250c2a08e11bbed3120fa7cf564d60b3bc3"
+    "PAcmaCS": "364e286a3089d1d6afaa16283631b120af249f9c"
   },
   "files": [
     ".github/pull_request_template.md",
@@ -524,6 +524,7 @@
     "tools/check_ball_approach.py",
     "tools/check_boards.py",
     "tools/check_contest.py",
+    "tools/check_field_render.mjs",
     "tools/check_flanks.py",
     "tools/check_shape.py",
     "tools/check_shot_labels.py",

@@ -257,3 +257,10 @@
 ## [2026-10-02 13:35] Codex — ЗАВЕРШИЛ: GAME-09 симметричный тупик у мяча
 - Старый adaptive:47round/44stalls/0:0 и live contest-block. bf0f409 clean:87unit,133322-contestbalanced/offset2332/2256мм2/2.
 - Demo active adaptive/adaptive, свежий статус 2026-10-02 13:35:39, первые12с мяч перемещался3225мм; ещё1stall и пока0:0, не утверждать непрерывность/силу. Код/документация/INBOX сохранены, публикация завершается.
+
+## [2026-10-02 13:55] Codex — НАЧАЛ: LIVE-05 старые линии/роботы
+- Пользователь подтвердил ghost sprites. PAcmaCS codex/divc-referee clean e648d25; field.ts, tools/check_field_render.mjs и координация. Матч adaptive/adaptive восстановлен, стратегии не менять.
+
+## [2026-10-02 13:58] Codex — ЗАВЕРШИЛ: LIVE-05 старые линии/роботы
+-364e286 clean: replaceChildren до empty continue, WeakMap групп по SVG, цвета ворот изконфига. tools/check_field_render.mjs проверяет настоящий TSrenderer100циклов, пустой/исчезший слой и независимые2поля. Production build OK.
+- Сервисы были остановлены, восстановлены adaptive/adaptive; страница reload через CUA,6роботов/мяч/0:1. Screenshot /tmp/ssl-render-fixed.png. Стратегии/разметка не менялись.

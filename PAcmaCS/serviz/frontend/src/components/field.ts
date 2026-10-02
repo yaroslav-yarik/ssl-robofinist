@@ -165,8 +165,8 @@ const Field: Component = {
       fieldConfig = {
         width: data.length,
         height: data.width,
-        leftGoalColor: "#FFFF00",
-        rightGoalColor: "#0000FF",
+        leftGoalColor: data.leftGoalColor ?? defaultFieldCfg.leftGoalColor,
+        rightGoalColor: data.rightGoalColor ?? defaultFieldCfg.rightGoalColor,
         goalWidth: data.goalWidth,
         goalDepth: data.goalDepth,
         penaltyAreaWidth: data.penaltyAreaWidth,
@@ -715,8 +715,17 @@ export interface FeedData {
   };
 }
 
-const layerGroups = new Map<string, SVGGElement>();
+const layersBySvg = new WeakMap<SVGSVGElement, Map<string, SVGGElement>>();
+function getLayerGroups(svg: SVGSVGElement): Map<string, SVGGElement> {
+  let layers = layersBySvg.get(svg);
+  if (!layers) {
+    layers = new Map<string, SVGGElement>();
+    layersBySvg.set(svg, layers);
+  }
+  return layers;
+}
 function getLayerGroup(svg: SVGSVGElement, layerName: string): SVGGElement {
+  const layerGroups = getLayerGroups(svg);
   let g = layerGroups.get(layerName);
 
   if (!g) {
@@ -735,6 +744,7 @@ function drawImageSvg(
   robotsList?: RobotOnField[],
 ) {
   if (robotsList) robotsList.length = 0;
+  const layerGroups = getLayerGroups(svg);
 
   for (const [name, g] of layerGroups) {
     if (!(name in json)) {
@@ -764,10 +774,12 @@ function drawImageSvg(
     const group = getLayerGroup(svg, layerName);
     group.style.display = layer.is_visible ? "block" : "none";
 
+    // Every update replaces the layer, including an empty one. Otherwise
+    // vanished robots and debug lines survive until the next non-empty frame.
+    group.replaceChildren();
     if (!layer.data || layer.data.length === 0) {
       continue;
     }
-    group.innerHTML = "";
 
     const isVisionFeed = layerName === "vision_feed";
 
