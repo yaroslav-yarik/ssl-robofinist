@@ -39,3 +39,44 @@ def shot_threat(field,enemy):
         if 0<t<2 and abs(y)<=half:
             score=max(score,.9);target=aux.Point(goal.x,y)
     return ShotThreat(min(1,score),distance,opening,aim_error,target)
+
+
+@dataclass(frozen=True)
+class ShotOpportunity:
+    score:float
+    distance:float
+    opening:float
+    clearance:float
+    keeper_gap:float
+    target:aux.Point
+    close_zone:bool
+
+
+def shot_opportunity(field):
+    """Rank a direct goal lane; score is a heuristic, not a measured success rate."""
+    from bridge.strategy.tactics import shot_window
+    ball=field.ball.get_pos();goal=field.enemy_goal.center
+    target,clearance=shot_window(field)
+    distance=aux.dist(ball,goal)
+    half=const.GOAL_DY/2-const.BALL_R
+    opening=abs(aux.wind_down_angle((aux.Point(goal.x,half)-ball).arg()
+                                  -(aux.Point(goal.x,-half)-ball).arg()))
+    sign=-field.polarity
+    depth=(goal.x-ball.x)*sign
+    close_zone=0<=depth<=2*const.FIELD_DX/3
+    # Predicted corridor includes the keeper in shot_window. Report its gap
+    # separately so a high score can be inspected rather than hiding blockers.
+    keeper=next((e for e in field.active_enemies(True) if e.r_id==field.gk_id),None)
+    keeper_gap=10000.
+    if keeper is not None:
+        lane=target-ball;length=lane.mag()
+        velocity=keeper.get_vel()
+        if velocity.mag()>1000:velocity=velocity.unity()*1000
+        position=keeper.get_pos()+velocity*min(1.5,length/2200)
+        t=max(0,min(1,((position-ball).x*lane.x+(position-ball).y*lane.y)/max(1,length**2)))
+        keeper_gap=aux.dist(position,ball+lane*t)
+    near=max(0,min(1,(4500-distance)/3500))
+    aperture=max(0,min(1,opening/.55))
+    corridor=max(0,min(1,(clearance-const.ROBOT_R-const.BALL_R)/240))
+    score=(.35*near+.65*aperture)*(.1+.9*corridor)
+    return ShotOpportunity(score,distance,opening,clearance,keeper_gap,target,close_zone)

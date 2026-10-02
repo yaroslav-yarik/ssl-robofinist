@@ -5,6 +5,7 @@ from pathlib import Path
 import zmq
 from train import ROOT,assert_idle,send,stop,grSim_Packet,SSL_WrapperPacket
 from arena import arena_event
+from match_stats import MatchStats
 
 
 def source_hash():
@@ -68,14 +69,18 @@ def main():
             if prior.get('blue')==args.blue and prior.get('yellow')==args.yellow:
                 for key in ('goals_blue','goals_yellow'):state[key]=max(0,int(prior.get(key,0)))
         except (ValueError,TypeError):log.warning('Ignoring invalid saved score')
+    statistics=MatchStats(prior.get('stats')) if prior_path.exists() and 'prior' in locals() and prior.get('blue')==args.blue and prior.get('yellow')==args.yellow else MatchStats()
+    if not statistics.started_at:statistics.started_at=time.strftime('%Y-%m-%d %H:%M:%S')
+    events=ctx.socket(zmq.SUB);events.setsockopt(zmq.SUBSCRIBE,b'');events.connect('ipc:///tmp/ether.telemetry.xpub')
     score_pub=ctx.socket(zmq.PUB);score_pub.connect('ipc:///tmp/ether.telemetry.xsub')
     runner=None;stream=None;rng=random.Random(args.seed);owned=False
     start=time.monotonic();last_frame=start;next_state=0;next_hash=0;digest=source_hash()
     anchor=None;last_progress=start;round_start=start;last_ball_seen=start;robot_cache={};overlap_since=None;previous_ball=None
     def publish():
+        state['stats']=statistics.snapshot()
         state['updated_at']=time.strftime('%Y-%m-%d %H:%M:%S')
         tmp=runtime/'live-match.json.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(runtime/'live-match.json')
-        score={key:state[key] for key in ('blue','yellow','goals_blue','goals_yellow')}
+        score={key:state[key] for key in ('blue','yellow','goals_blue','goals_yellow','stats')}
         saved=runtime/'match-score.json.tmp';saved.write_text(json.dumps(score));saved.replace(score_path)
         score_pub.send_json({'MATCH_SCORE':{**score,'round':state['round'],'running':state['running'],'boards':state['boards'],'updated_at':state['updated_at']}})
     def new_round(reason,restart=False):
@@ -84,6 +89,7 @@ def main():
             end_runner(runner)
             if stream:stream.close()
             assert_idle()
+        statistics.reset_observation()
         state['ball_start_mm']=reset_round(rng)
         previous_ball=state['ball_start_mm']
         if runner is None or restart:
@@ -107,6 +113,13 @@ def main():
                 current=source_hash();next_hash=now+3
                 if current!=digest:
                     digest=current;state['reloads']+=1;new_round('source-change',restart=True);continue
+            for _ in range(100):
+                if not events.poll(0):break
+                message=events.recv_json()
+                for color in ('blue','yellow'):
+                    event=message.get('TEAM_EVENTS_'+color.upper())
+                    if isinstance(event,dict) and event.get('runner_pid')==runner.pid:
+                        statistics.team_events(color,runner.pid,event.get('events',{}))
             if not vision.poll(100):
                 if now-last_frame>3:raise RuntimeError('vision missing for 3 seconds')
                 continue
@@ -125,6 +138,7 @@ def main():
             b=d.balls[0];ball=[b.x,b.y];state['ball_mm']=ball
             # Ignore queued observations immediately after a teleport.
             if now-round_start<1:continue
+            statistics.observe(last_frame,ball,{c:[r for (color,i),(ts,r) in robot_cache.items() if color==c and last_frame-ts<.1] for c in ('blue','yellow')})
             if anchor is None or math.dist(ball,anchor)>80:
                 anchor=ball;last_progress=now
             inside=any(now-ts<.1 and math.hypot(b.x-r['x'],b.y-r['y'])<85
@@ -153,6 +167,6 @@ def main():
     finally:
         if owned:end_runner(runner);stop()
         if stream:stream.close()
-        state['running']=False;publish();vision.close();score_pub.close();ctx.term();lock.close()
+        state['running']=False;publish();vision.close();events.close();score_pub.close();ctx.term();lock.close()
 
 if __name__=='__main__':main()

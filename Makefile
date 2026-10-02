@@ -48,6 +48,7 @@ selfplay:
 train:
 	PAcmaCS/venv/bin/python tools/train.py --blue $(BLUE) --yellow $(YELLOW) --seconds $(SECONDS) --episodes $(EPISODES) --seed $(SEED) --swap
 test:
+	PAcmaCS/venv/bin/python tools/test_match_stats.py
 	cd StrategyTemplate && .venv/bin/python -m unittest discover -s tests -v
 
 .PHONY: referee-up referee-down referee-match

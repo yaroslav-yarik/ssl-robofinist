@@ -1,7 +1,7 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "ad7080ef7f439337f388cab210f56d621821b3ab",
-    "PAcmaCS": "364e286a3089d1d6afaa16283631b120af249f9c"
+    "StrategyTemplate": "50d78ed347dd6dedec1b070ab87e66e58be2e15f",
+    "PAcmaCS": "5fab4d81032f17297450c76f3d99bea57aa4a0be"
   },
   "files": [
     ".github/pull_request_template.md",
@@ -483,6 +483,7 @@
     "StrategyTemplate/main.py",
     "StrategyTemplate/mypy.ini",
     "StrategyTemplate/requirements.txt",
+    "StrategyTemplate/tests/test_attack.py",
     "StrategyTemplate/tests/test_ball_approach.py",
     "StrategyTemplate/tests/test_boards.py",
     "StrategyTemplate/tests/test_combinations.py",
@@ -511,9 +512,11 @@
     "docs/GAME_08.md",
     "docs/GAME_09.md",
     "docs/GAME_10.md",
+    "docs/GAME_11.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_MATCH.md",
+    "docs/MATCH_STATS.md",
     "docs/SHOT_LABELING.md",
     "docs/TEAM_GIT.md",
     "docs/TRAINING.md",
@@ -525,12 +528,14 @@
     "docs/reviews/ZCODE_BENCHMARK.md",
     "tools/arena.py",
     "tools/check_annotation_ui.mjs",
+    "tools/check_attack.py",
     "tools/check_ball_approach.py",
     "tools/check_boards.py",
     "tools/check_contest.py",
     "tools/check_field_render.mjs",
     "tools/check_flanks.py",
     "tools/check_pressure.py",
+    "tools/check_scoreboard.mjs",
     "tools/check_shape.py",
     "tools/check_shot_labels.py",
     "tools/check_tactics.py",
@@ -538,6 +543,7 @@
     "tools/demo.py",
     "tools/democtl.py",
     "tools/generate_shot_cases.py",
+    "tools/match_stats.py",
     "tools/referee.mjs",
     "tools/render_label_review.py",
     "tools/render_shot_cases.py",
@@ -546,6 +552,7 @@
     "tools/scenarios/scenario_runner.py",
     "tools/scenarios/summarize.py",
     "tools/team_export.py",
+    "tools/test_match_stats.py",
     "tools/tests/test_arena.py",
     "tools/train.py",
     "tools/verify_referee.py"

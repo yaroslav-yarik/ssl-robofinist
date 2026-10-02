@@ -5,6 +5,8 @@
 from time import time
 from typing import Optional
 
+import os
+import zmq
 import attr
 from strategy_bridge.bus import DataBus, DataReader, DataWriter
 from strategy_bridge.processors import BaseProcessor
@@ -58,6 +60,14 @@ class SSLController(BaseProcessor):
 
         self.strategy = strategy.create_strategy(self.profile)
         self.actions: list[Optional[Action]] = []
+        self.stats_socket=zmq.Context.instance().socket(zmq.PUB)
+        self.stats_socket.setsockopt(zmq.LINGER,0)
+        self.stats_socket.connect('ipc:///tmp/ether.telemetry.xsub')
+        self.stats_next=0
+        self.stats_epoch=os.getppid()
+        self.stats_launched=0
+        self.stats_last_launched=None
+
 
     def read_vision(self) -> None:
         """
@@ -74,7 +84,21 @@ class SSLController(BaseProcessor):
         """
         Рассчитать стратегию, тактику и физику для роботов на поле
         """
+        before=self.strategy.pass_plan
         self.actions = self.strategy.process(self.field)
+        for plan in (before,self.strategy.pass_plan):
+            if plan is not None and plan.launched is not None and plan is not self.stats_last_launched:
+                self.stats_launched+=1;self.stats_last_launched=plan
+        now=time()
+        if now>=self.stats_next:
+            self.stats_next=now+.25
+            self.stats_socket.send_json({'TEAM_EVENTS_'+self.ally_color.name:{
+                'runner_pid':self.stats_epoch,'events':{**self.strategy.pass_events,'launched':self.stats_launched}}})
+
+    def finalize(self) -> None:
+        self.stats_socket.close()
+        super().finalize()
+
 
     def control_assign(self) -> None:
         """Send commands to robots"""

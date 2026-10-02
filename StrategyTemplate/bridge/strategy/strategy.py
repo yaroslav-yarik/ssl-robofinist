@@ -5,7 +5,7 @@ from bridge import const
 from bridge.auxiliary import aux
 from bridge.router.actions import Action, Actions
 from bridge.strategy.trajectory import BOARDS_ENABLED, BOARD_MARGIN, predict_ball, project_ball
-from bridge.strategy.pressure import shot_threat
+from bridge.strategy.pressure import shot_threat,shot_opportunity
 from bridge.strategy.formation import keeper_arc,flank_support,flank_cover
 from bridge.strategy.tactics import lane_margin, shot_window, support_point, lead_point, combination_point, PassPlan, ROLL_DECEL, MAX_PASS_LENGTH, defender_point, forward_point
 
@@ -425,9 +425,23 @@ class Strategy:
         self.roles = {}
         self.flank_side=None
         self.shot_threat=None
+        self.shot_opportunity=None
 
     def kick(self,target,power=7,allow_kick=True,precise=False,rapid=False):
         return GroundKick(target,power,allow_kick,precise,orbit=self.profile=="adaptive",rapid=rapid)
+
+    def close_goal_shot(self,field,best,support,actions,now):
+        opportunity=self.shot_opportunity
+        if self.pass_plan:self.pass_events['aborted']+=1
+        self.pass_plan=None;self.pass_cooldown=now+.7
+        self.phase='close-goal-shot';self.decision='shoot'
+        self.aims.pop(best.r_id,None)
+        target=opportunity.target
+        if self.finish_receiver==best.r_id:self.finish_aim=target
+        actions[best.r_id]=self.kick(target,precise=True,rapid=True)
+        for b in support:actions[b.r_id]=self.cover(field,best,b)
+        field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: close-goal-shot score={opportunity.score:.2f} distance={opportunity.distance:.0f} opening={opportunity.opening:.2f} clearance={opportunity.clearance:.0f} keeper_gap={opportunity.keeper_gap:.0f} target=({target.x:.0f},{target.y:.0f}) roles={self.roles}')
+        return actions
 
     def cover(self,field,handler,partner):
         ball=field.ball.get_pos()
@@ -620,7 +634,11 @@ class Strategy:
                 for b in support:actions[b.r_id]=self.cover(field,best,b)
                 field.strategy_image.send_telemetry('TACTICS',f'{field.ally_color.name}: threat-challenge risk={self.shot_threat.score:.2f} distance={self.shot_threat.distance:.0f} opening={self.shot_threat.opening:.2f} aim_error={self.shot_threat.aim_error:.2f} roles={self.roles}')
                 return actions
-            target,clearance=shot_window(field)
+            self.shot_opportunity=shot_opportunity(field)
+            target=self.shot_opportunity.target;clearance=self.shot_opportunity.clearance
+            in_flight=self.pass_plan is not None and self.pass_plan.launched is not None
+            if self.shot_opportunity.close_zone and not in_flight:
+                return self.close_goal_shot(field,best,support,actions,now)
             if contested:
                 if self.pass_plan:self.pass_events['aborted']+=1
                 self.pass_plan=None;self.finish_receiver=None;self.pass_cooldown=now+.7
@@ -645,6 +663,8 @@ class Strategy:
                         support=[b for b in players if b.r_id!=best.r_id]
                         for b in players:self.roles[b.r_id]=("defender" if b is best else "attacker") if deep_defence else ("attacker" if b is best else "defender")
                     self.pass_plan=None;self.pass_cooldown=now+1.5
+            if self.shot_opportunity.close_zone and self.pass_plan is None:
+                return self.close_goal_shot(field,best,support,actions,now)
             if self.pass_plan is None and support and now>self.pass_cooldown:
                 receiver=support[0];choice=combination_point(field,receiver,clearance)
                 if choice is not None:

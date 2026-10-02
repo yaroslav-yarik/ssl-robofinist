@@ -273,3 +273,14 @@
 ## [2026-10-02 14:13] Codex — ЗАВЕРШИЛ: GAME-10 угроза ворот/активный синий контакт
 - ad7080e clean,92unit; exact frozen bf0f409 yellow в strategy_game09.py, create_strategy selector. Синий: угроза distance/aperture/aim/contact/incoming, block-clear вместо Stop; rapid только полевые, 145→100мм торможение и удалён искусственный185мм отступ. Скорости/физические границы сохранены.
 -141034-pressure near/far2/2, линия достигнута/мяч2877/2276мм/own_goal False. Демо adaptive/adaptive-old активна, обе команды движутся, fresh 2026-10-02 14:13:40; предыдущий счёт отдельно. Длительный аудит INBOX. Публикация завершается.
+
+- GAME-10 публикация успешна: командный2b5b90a отправлен origin/main; одновременно отправлено ранее задержанное исправлениеLIVE-05364e286/734f4e3.
+
+## [2026-10-02 14:19] Codex — НАЧАЛ: GAME-11 приоритет удара в последней трети
+- codex/divc-match ad7080e clean; pressure.py/strategy.py, tests/test_attack.py, tools/check_attack.py, docs/GAME_11.md и координация. Только новый adaptive BLUE, frozen yellow и shared tactics неизменны.
+
+- GAME-11 расширение по поручению пользователя: LIVE-06 статистика ударов/четвертей/пасов, tools/match_stats.py/demo.py, python_controller.py (только наблюдение), PAcmaCS scoreboard.ts/styles.css, regression tests. PAcmaCS codex/divc-referee364e286 clean.
+
+## [2026-10-02 14:32] Codex — ЗАВЕРШИЛ: GAME-11 / LIVE-06
+- Тактика0f945d3/наблюдение50d78ed,97unit;142543-attack cleancentral/flank2/2, target2250/300, central полёт288мм/flank420мм рядом со штангой. Frozen yellow/sharedhelpers unchanged.
+- LIVE-06: квартильное время, наблюдаемые удары и фактические launched/received обеих стратегий.6statsunit/actualscoreboard+fieldregression/build; UI screenshot /tmp/ssl-match-stats.png. Реальный рестарт сохраняет stats.started_at14:27:38/107+с и счёт2:0. Demo running adaptive/adaptive-old. Публикация завершается.

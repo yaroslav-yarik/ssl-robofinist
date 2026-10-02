@@ -1,6 +1,6 @@
 # robocup SSL — текущее состояние
 
-Обновлено: 2026-10-01 18:23 (Europe/Moscow), Codex. Рабочая папка `/home/abudfv/Documents/robocup SSL`; MTS не трогать.
+Обновлено: 2026-10-02 14:32 (Europe/Moscow), Codex. Рабочая папка `/home/abudfv/Documents/robocup SSL`; MTS не трогать.
 
 ## Разрешение и Git
 
@@ -105,3 +105,11 @@ LIVE-05 Git: исходный364e286/командный локальный734f4e
 ad7080e clean,92unit: новая синяя adaptive оценивает геометрическую угрозу своих ворот, при score>=.60 и борьбе выходит на линию и выбивает, ближний контакт полевых ускорен. Жёлтая adaptive-old — побайтовый snapshot strategy_game09.py изbf0f409, SHA защищён тестом; общие formation/tactics/safety не менялись.141034-pressure2/2:near линия+2877мм/far2276мм, own_goal False.
 
 Демо восстановлена BLUE adaptive/YELLOW adaptive-old, обе команды движутся, fresh 2026-10-02 14:13:40, счёт пары 0:0. Предыдущий счёт в .runtime/score-history/adaptive-selfplay-before-game10.json. Make demo/match по умолчанию новаяblue/oldyellow. docs/GAME_10.md, аудит INBOX. Эвристика — не калиброванная вероятность/не доказательство преимущества.
+
+GitHub: GAME-10 и ранее задержанная LIVE-05 опубликованы, origin/main2b5b90a.
+
+## GAME-11 / LIVE-06 — 2026-10-02 14:32
+
+BLUE adaptive: последняя треть (1500мм до чужого торца) → точка свободного створа/удар вместо подготовки паса, уже летящий пас доводится до приёма. YELLOW adaptive-old и shared tactics/formation сохранены.97unit, central/flank2/2 выбора удара и движения к воротам; flank близкий промах, не утверждать2гола. docs/GAME_11.md.
+
+Под счётом: удары по траектории, фактически запущенные/принятые пасы, четыре вертикальные четверти по времени.6stats unit + actual TS scoreboard/field regression/build; реальный restart сохраняет накопленные данные. Счёт2:0 из предыдущих розыгрышей сохранён, статистика с14:27:38. Demo adaptive/adaptive-old running, docs/MATCH_STATS.md; коммиты/публикация в WORKLOG.
