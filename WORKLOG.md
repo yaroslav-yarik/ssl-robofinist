@@ -363,3 +363,9 @@
 
 ## [2026-10-03 10:11] Codex — ЗАВЕРШИЛ: GAME-18 точность паса
 -f95e625/131unit/control100843received1+armed4; median0.7/max1.9мм8samples до80% firstpass. На начале сессии unitdemo отсутствовал (stopexit5), контейнеры подняты перед тестом. DemoACTIVE/HTTP200/Tracebackнет,stats сохранены. docs/координация, публикация далее.
+
+## [2026-10-03 10:17] Codex — НАЧАЛ: GAME-19 цель движения принимающего
+- attack-mapf95e625 clean; MapReceiveShot prep fallback к plan.point, actualcommanddraw; tests/docs. Liveна моментпробы BLUEwall-clear; отличатьплан/фактическуюцель/вынос. Старыеfree иyellow не менять.
+
+## [2026-10-03 10:20] Codex — ЗАВЕРШИЛ: GAME-19 цель движения принимающего
+-bb23cba/133unit/live101832 received1+armed5; до запускагеометриязакрыта→planpoint, actualMOVEоранжевыйdrawvisible. DemoACTIVE/HTTP200,statssaved. Приначальной3secпробеwallclear, связь с конкретнымскриномнеподтверждена. Координация/docs записаны.

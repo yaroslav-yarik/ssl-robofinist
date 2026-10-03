@@ -126,3 +126,6 @@ UI b27ed4e/docsLIVE_07: сборкаготова,3TSregressions/build, визу�
 
 ## GAME-18 — 2026-10-03 10:11
 f95e625/docs/GAME_18: PrecisionPass толькоattack-map (включая recovery), narrowyaw0.03/sidewaysgate; flightфиксируетсяпередreplan, score-onlyswap заблокирован на близкомkick.131unit/1controlreceive/firstline max1.9мм до80% пути. Проверить timeoutпри узкомangle, реальныеошибкиlanding/overshoot/частотуinterception. Силу паса не меняли, oldfree сохранять.
+
+## GAME-19 — 2026-10-03 10:20
+bb23cba/docs/GAME_19: MapReceiveShotfallback до запуска→GoToPointplan.point; baseReceivePass раньшеехалкпрогнозутекущегомяча. MOVE actualtargets orange отдельноотwhiteballpoint.133unit/live1received+5armed/visible protocol. Проверитьrouterdetours/отменыкарты/подготовкуприживомзакрытииствора; oldfree не менять.

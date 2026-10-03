@@ -159,3 +159,7 @@ d183559/4bd2a2e: отдельный attack-map против baseline,121unit,010
 ## GAME-18 — 2026-10-03 10:11
 
 f95e625: attack-map PrecisionPass yaw0.03/lateral10/sidewaysdriftgate; фиксация полёта до переплана, готовыйконтакт не меняется из-за score.131unit/100843-fast-map:received1/armed4,8samples median0.7/max1.9мм firstpassline до80%. Только статическая сцена; матчевую точность наблюдать. Demo attack-map/baselineACTIVE/HTTP200, счёт9:1 иstats сохранены. Старые профили untouched. docs/GAME_18.md.
+
+## GAME-19 — 2026-10-03 10:20
+
+bb23cba: MapReceiveShot до старта при закрытииgeometry едетк plan.point, не к текущемумячу. ОранжевыеR<built-in function id>MOVE показываютцели команд (неполныепути), белаяточка — мячприёма.133unit/101832live1received+5armed/visibleMOVE вprotocol. DemoACTIVE attack-map/baseline, счёт10:2 сохранён; старыепрофилинеизменны. docs/GAME_19.md.

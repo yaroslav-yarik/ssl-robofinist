@@ -118,3 +118,20 @@ class AttackMapTests(unittest.TestCase):
         with patch('bridge.strategy.attack_map.plan_attack') as planner,patch.object(p,'update',return_value='flight'):
             s.process(f)
         self.assertIsNotNone(p.launched);planner.assert_not_called()
+
+    def test_closed_window_before_launch_does_not_chase_ball(self):
+        from bridge.strategy.attack_map import MapReceiveShot
+        from bridge.strategy.one_touch import FinishPassPlan
+        from bridge.router.actions.action import ActionDomain,ActionValues
+        from bridge.router.actions import Actions
+        f=field();p=FinishPassPlan(1,2,aux.Point(1300,-600),aux.Point(500,0),0)
+        action=MapReceiveShot(p)
+        with patch.object(action,'geometry',return_value=None):
+            children=action.use_behavior_of(ActionDomain(f,f.game_state,True,f.allies[2]),ActionValues())
+        self.assertIsInstance(children[0],Actions.GoToPoint)
+        self.assertLess(aux.dist(children[0].target_pos,p.point),1)
+        self.assertGreater(aux.dist(children[0].target_pos,f.ball.get_pos()),500)
+    def test_actual_movement_targets_are_drawn(self):
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        s=AttackMapStrategy();s.process(f)
+        self.assertTrue(any(d['type']=='text' and 'MOVE' in d.get('text','') for d in f.strategy_image.data))

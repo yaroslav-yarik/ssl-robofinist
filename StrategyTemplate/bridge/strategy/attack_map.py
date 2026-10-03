@@ -11,6 +11,14 @@ from bridge.strategy.tactics import PassPlan,lane_margin,ball_arrival,receiver_a
 from bridge.strategy.pressure import shot_opportunity
 from bridge.strategy.precision_pass import PrecisionPass
 
+class MapReceiveShot(ReceiveShot):
+    """A preparing receiver keeps its rendezvous even if the shot window closes."""
+    def use_behavior_of(self,domain,values):
+        geometry=self.geometry(domain.field)
+        if self.plan.launched is None and (geometry is None or not legal_contact_point(domain.field,domain.robot,geometry[0])):
+            return [Actions.GoToPoint(self.plan.point,(self.plan.origin-self.plan.point).arg())]
+        return super().use_behavior_of(domain,values)
+
 @dataclass
 class Route:
     ids:list
@@ -89,11 +97,33 @@ class AttackMapStrategy(FreeKeeperStrategy):
                 image.print(self.route.points[i]+aux.Point(0,120),f'{rid}: '+('SHOT' if i==len(self.route.ids)-1 else 'PASS'),font_size=85)
             image.print(aux.Point(0,1250),'ATTACK MAP: '+('DIRECT' if len(self.route.ids)==2 else 'RELAY / CENTRE' if abs(self.route.points[1].y)<=200 else 'RELAY'),(80,230,255),100)
         else:image.print(aux.Point(0,1250),'ATTACK MAP: recovery / no safe route',(150,200,220),90)
+    def draw_commands(self,field,actions):
+        image=field.strategy_image
+        for robot in field.active_allies(True):
+            action=actions[robot.r_id];keeper=-1
+            while hasattr(action,'movement'):
+                if isinstance(action,KeeperRoleAction):keeper=action.keeper_id
+                action=action.movement
+            view=KeeperFieldView(field,keeper);target=None
+            if isinstance(action,Actions.GoToPoint):target=action.target_pos
+            elif isinstance(action,ReceiveShot):
+                geometry=action.geometry(view)
+                if geometry is not None:target=geometry[0]
+                elif action.plan.launched is None:target=action.plan.point
+                else:target=ReceivePass(action.plan.point,action.plan.origin).target(view)[0]
+            elif isinstance(action,ReceivePass):target=action.target(view)[0]
+            elif isinstance(action,GroundKick):
+                direction=action.direction(view,robot)
+                if direction is not None:target=field.ball.get_pos()-direction*175
+            if target is not None:
+                image.draw_line(robot.get_pos(),target,(255,170,30),2)
+                image.draw_circle(target,(255,170,30),35)
+                image.print(target+aux.Point(0,-100),f'R{robot.r_id} MOVE', (255,170,30),75)
     def fallback(self,field):
         if self.route is not None:
             self.pass_plan=None;self.finish_receiver=None
         self.route=None;self.shooting_until=0
-        actions=super().process(field);self.draw_map(field);return actions
+        actions=super().process(field);self.draw_map(field);self.draw_commands(field,actions);return actions
     def make_leg(self,field,now):
         route=self.route;last=self.leg==len(route.ids)-2
         cls=FinishPassPlan if last else PassPlan
@@ -170,18 +200,19 @@ class AttackMapStrategy(FreeKeeperStrategy):
             if plan.launched is None:
                 direction=(plan.point-ball).unity()
                 actions[sender.r_id]=PrecisionPass(plan.point if one_touch else plan.point-direction*85,6,plan.phase=='kick')
-                actions[receiver.r_id]=ReceiveShot(plan) if one_touch else self.go(view,plan.point)
+                actions[receiver.r_id]=MapReceiveShot(plan) if one_touch else self.go(view,plan.point)
             else:
                 actions[sender.r_id]=NoTouch(self.cover(view,receiver,sender))
-                actions[receiver.r_id]=ReceiveShot(plan) if one_touch else ReceivePass(plan.point,plan.origin)
+                actions[receiver.r_id]=MapReceiveShot(plan) if one_touch else ReceivePass(plan.point,plan.origin)
             self.roles[sender.r_id]='map-passer';self.roles[receiver.r_id]='map-shooter' if last else 'map-relay'
             if not last:
                 finisher=next(b for b in bots if b.r_id==route.ids[-1])
                 preview=FinishPassPlan(plan.receiver,finisher.r_id,route.points[-1],plan.point,now)
                 preview.update(view,bots,now)
-                actions[finisher.r_id]=ReceiveShot(preview) if preview.one_touch else self.go(view,route.points[-1])
+                actions[finisher.r_id]=MapReceiveShot(preview) if preview.one_touch else self.go(view,route.points[-1])
                 self.roles[finisher.r_id]='map-shooter-run'
         self.protect_goal(view,actions)
         self.draw_map(field)
+        self.draw_commands(field,actions)
         field.strategy_image.send_telemetry('ATTACK_MAP',f'{field.ally_color.name}: ids={route.ids} leg={self.leg} points={[(round(p.x),round(p.y)) for p in route.points]} score={route.score:.1f} replans={self.replans} roles={self.roles}')
         return [KeeperRoleAction(a,self.safety_id if i==self.safety_id else -1) for i,a in enumerate(actions)]

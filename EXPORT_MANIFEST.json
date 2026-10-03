@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "f95e6257595211ffce38de4144b90e2efe608a70",
+    "StrategyTemplate": "bb23cba90498f7c263e9e2b4d25cf9f5ccac4a67",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -531,6 +531,7 @@
     "docs/GAME_16.md",
     "docs/GAME_17.md",
     "docs/GAME_18.md",
+    "docs/GAME_19.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
