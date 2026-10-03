@@ -748,6 +748,9 @@ class Strategy:
 
 
 def create_strategy(profile):
+    if profile=='football':
+        from bridge.strategy.football import FootballStrategy
+        return FootballStrategy()
     if profile=='attack-map':
         from bridge.strategy.attack_map import AttackMapStrategy
         return AttackMapStrategy()

@@ -2,7 +2,7 @@
 import argparse,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];UNIT='robocup-ssl-demo.service'
-p=argparse.ArgumentParser();p.add_argument('action',choices=['start','stop','restart','status']);p.add_argument('--blue',default='attack-map',choices=['adaptive','adaptive-free','attack-map','adaptive-old','baseline']);p.add_argument('--yellow',default='baseline',choices=['adaptive','adaptive-free','attack-map','adaptive-old','baseline']);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('action',choices=['start','stop','restart','status']);p.add_argument('--blue',default='football',choices=['adaptive','adaptive-free','attack-map','football','adaptive-old','baseline']);p.add_argument('--yellow',default='baseline',choices=['adaptive','adaptive-free','attack-map','football','adaptive-old','baseline']);a=p.parse_args()
 def active():return subprocess.run(['systemctl','--user','is-active','--quiet',UNIT]).returncode==0
 if a.action in ('stop','restart'):
     subprocess.run(['systemctl','--user','stop',UNIT],check=True)

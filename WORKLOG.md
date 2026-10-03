@@ -384,3 +384,21 @@
 
 ## [2026-10-03 13:28] Codex — ЗАВЕРШИЛ: запуск и изоляция vision
 - 3filterchecks OK: SIM принимаетlocal, REAL и referee прежние. Только pacmacs пересоздан, demoactive/HTTP200/3+3/движение. Счёт сохранён; 14:3 к моменту проверки. Исправление источника черезenv, тактика не менялась.
+
+## [2026-10-03 14:18] Codex — ЗАВЕРШИЛ: запуск
+- up/referee-up/demo, HTTP200/свежий3x3/движение подтверждены, счёт16:4. Код прежний.
+
+## [2026-10-03 14:39] Codex football research — НАЧАЛ: футбольные принципы для SSL divC
+- Только docs/research/football-tactics/, собственная TASKS строка и append-only WORKLOG; StrategyTemplate codex/divc-match и PAcmaCS codex/divc-referee чистые. Матч/код/GitHub не менять.
+
+## [2026-10-03 14:39] Codex — ЗАВЕРШИЛ: отдельный чат исследования футбола
+- По поручению пользователя создан local thread01a1018d-e166-70e2-a39e-dc7cc4d3d927, active. Общая папка подключена ссылкой outputs/robocup-ssl; исследователь читает абсолютный путь проекта. Выделены docs/research/football-tactics/,12тактик/shortlist5/3эксперимента. Только исследование, без изменений кода/сервисов; коммуникация через документы, без ручного переноса пользователем.
+
+## [2026-10-03 16:06] Codex — ЗАВЕРШИЛ: запуск
+- Сервисы подняты, свежий3x3/HTTP200/движение, счёт31:6. Исследовательские документы не менялись.
+
+## [20261003-161805] Codex — НАЧАЛ: GAME-21 football
+- codex/divc-match4434abe clean; отдельные football.py/football_tactics.py/tests, регистрацияпрофиля/tools/Makefile/docs. Исследованиеoutputs завершено, синхронизироватьфинальные5документов. Старыйattack-map иyellow сохранять.
+
+## [2026-10-03 16:38] Codex — ЗАВЕРШИЛ: GAME-21 football
+-6f2a58e/165unit. 163139контакт№2→направленныйвыход1634–2013мм/с→8головыхкадров, приём1/armed4. 163342борт709мм/noown_goal. Старыйattack-map/yellow безизменений. Новыйdemofoot/baseline0:0 active, свежие3x3/HTTP200/движение, tracebackнет. Исследование синхронизировано; fullbenchmark не заявлен.

@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "4434abef278496d2532e283cab39c21645927877",
+    "StrategyTemplate": "6f2a58e41c1fba5148d30690bd957d9a1b9a762d",
     "PAcmaCS": "518294abd7d3c8f80097b96bdf067cdb238519d3"
   },
   "files": [
@@ -472,6 +472,8 @@
     "StrategyTemplate/bridge/router/path_generation/path_generation.py",
     "StrategyTemplate/bridge/strategy/attack_map.py",
     "StrategyTemplate/bridge/strategy/attack_selection.py",
+    "StrategyTemplate/bridge/strategy/football.py",
+    "StrategyTemplate/bridge/strategy/football_tactics.py",
     "StrategyTemplate/bridge/strategy/formation.py",
     "StrategyTemplate/bridge/strategy/free_keeper.py",
     "StrategyTemplate/bridge/strategy/one_touch.py",
@@ -497,6 +499,7 @@
     "StrategyTemplate/tests/test_combinations.py",
     "StrategyTemplate/tests/test_contest.py",
     "StrategyTemplate/tests/test_flanks.py",
+    "StrategyTemplate/tests/test_football.py",
     "StrategyTemplate/tests/test_game12.py",
     "StrategyTemplate/tests/test_goal_cover.py",
     "StrategyTemplate/tests/test_lead_pass.py",
@@ -535,6 +538,7 @@
     "docs/GAME_18.md",
     "docs/GAME_19.md",
     "docs/GAME_20.md",
+    "docs/GAME_21.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
@@ -548,6 +552,11 @@
     "docs/research/SOURCES.md",
     "docs/research/STRATEGY_PLAN.md",
     "docs/research/TEAMS.md",
+    "docs/research/football-tactics/PRIORITIES.md",
+    "docs/research/football-tactics/README.md",
+    "docs/research/football-tactics/RESEARCH_STATUS.md",
+    "docs/research/football-tactics/SOURCES.md",
+    "docs/research/football-tactics/TACTICS.md",
     "docs/reviews/ZCODE_BENCHMARK.md",
     "tools/arena.py",
     "tools/check_annotation_ui.mjs",
@@ -560,6 +569,7 @@
     "tools/check_field_render.mjs",
     "tools/check_field_view.mjs",
     "tools/check_flanks.py",
+    "tools/check_football.py",
     "tools/check_game12.py",
     "tools/check_one_touch.py",
     "tools/check_pressure.py",

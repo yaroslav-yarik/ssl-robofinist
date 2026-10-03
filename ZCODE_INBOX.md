@@ -135,3 +135,6 @@ bb23cba/docs/GAME_19: MapReceiveShotfallback до запуска→GoToPointplan
 
 ## Изоляция vision — 2026-10-03 13:28
 При запуске на LAN обнаружен второйсимулятор10.145.77.29; локальный198.18.0.1 (VPNroute). Добавлен SIM-only SSL_VISION_SOURCE_IP, Makefileup вычисляетsrc multicastroute, pacmacs env. Проверки3/3/живое3x3/HTTP200. Аудит фильтра при VPNtoggle и зависимости makeup отLinux iproute; тактику не менять. Статистика13:16–13:27 смешанная, не использовать для сравнения.
+
+## GAME-21 — 2026-10-03 16:38
+Отдельныйfootball6f2a58e/docs/GAME_21: fullETA/yaw, direct/relay0.2с, временнаястраховка/передача, потеря0.7сpressure+shadow+cover. 165unit/статичныйпас-удар-гол/бортпрошли; baseline иattack-map прежние. Аудит actualmodel1700(узкийархив,неполнаякалибровка), worstcaseplanner~65мс, relaycoverage, movingdefenders и loss detection. FullE1/E2/E3 не выполнены. Работатьчерезвыделенныедиагностическиепути, ядро безсогласованияне менять.
