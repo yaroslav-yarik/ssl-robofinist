@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "6e44bccd7bffe9efddae6d1f9661a28c190f564d",
+    "StrategyTemplate": "f95e6257595211ffce38de4144b90e2efe608a70",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -475,6 +475,7 @@
     "StrategyTemplate/bridge/strategy/formation.py",
     "StrategyTemplate/bridge/strategy/free_keeper.py",
     "StrategyTemplate/bridge/strategy/one_touch.py",
+    "StrategyTemplate/bridge/strategy/precision_pass.py",
     "StrategyTemplate/bridge/strategy/pressure.py",
     "StrategyTemplate/bridge/strategy/safety.py",
     "StrategyTemplate/bridge/strategy/strategy.py",
@@ -500,6 +501,7 @@
     "StrategyTemplate/tests/test_lead_pass.py",
     "StrategyTemplate/tests/test_match.py",
     "StrategyTemplate/tests/test_one_touch.py",
+    "StrategyTemplate/tests/test_precision_pass.py",
     "StrategyTemplate/tests/test_pressure.py",
     "StrategyTemplate/tests/test_shape.py",
     "StrategyTemplate/tests/test_tactics.py",
@@ -528,6 +530,7 @@
     "docs/GAME_15.md",
     "docs/GAME_16.md",
     "docs/GAME_17.md",
+    "docs/GAME_18.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",

@@ -9,6 +9,7 @@ from bridge.strategy.strategy import GroundKick,ReceivePass,NoTouch,legal_contac
 from bridge.strategy.one_touch import FinishPassPlan,ReceiveShot
 from bridge.strategy.tactics import PassPlan,lane_margin,ball_arrival,receiver_arrival,MAX_PASS_LENGTH
 from bridge.strategy.pressure import shot_opportunity
+from bridge.strategy.precision_pass import PrecisionPass
 
 @dataclass
 class Route:
@@ -70,6 +71,10 @@ class AttackMapStrategy(FreeKeeperStrategy):
     def __init__(self):
         super().__init__();self.route=None;self.leg=0;self.route_started=0
         self.cells=[];self.map_updated=0;self.shooting_until=0;self.route_checked=0;self.replans=0
+    def kick(self,target,power=7,allow_kick=True,precise=False,rapid=False):
+        if self.pass_plan is not None and power==6 and precise:
+            return PrecisionPass(target,power,allow_kick)
+        return super().kick(target,power,allow_kick,precise,rapid)
     def draw_map(self,field):
         from bridge import drawing
         image=field.strategy_image
@@ -110,6 +115,12 @@ class AttackMapStrategy(FreeKeeperStrategy):
                 self.route,self.cells=plan_attack(view,handler,finisher);self.map_updated=now
             if self.route is None:return self.fallback(field)
             self.leg=0;self.route_started=now;self.route_checked=now;self.make_leg(view,now)
+        # Detect launch before map replanning, not only in the later update.
+        if self.pass_plan is not None and self.pass_plan.launched is None:
+            travel=ball-self.pass_plan.origin;direction=(self.pass_plan.point-self.pass_plan.origin).unity()
+            if (travel.mag()>100 and travel.x*direction.x+travel.y*direction.y>50
+                    and abs(travel.x*direction.y-travel.y*direction.x)<180):
+                self.pass_plan.launched=now;self.pass_plan.phase='flight'
         # Reconsider the map while receivers prepare, never redirect a ball
         # already in flight. Protect valid routes against small score noise.
         if (not self.shooting_until and self.pass_plan is not None
@@ -122,7 +133,8 @@ class AttackMapStrategy(FreeKeeperStrategy):
             handler=next(b for b in bots if b.r_id==self.pass_plan.sender)
             finisher=next(b for b in bots if b.r_id==self.route.ids[-1])
             candidate,self.cells=plan_attack(view,handler,finisher)
-            if blocked or final_blocked or (candidate and candidate.score>self.route.score+100):
+            committed=self.pass_plan.phase=='kick' and aux.dist(handler.get_pos(),ball)<180
+            if blocked or final_blocked or (not committed and candidate and candidate.score>self.route.score+100):
                 if candidate is None:return self.fallback(field)
                 changed=(candidate.ids!=self.route.ids[self.leg:] or aux.dist(candidate.points[-1],self.route.points[-1])>100
                          or (len(candidate.points)>2 and aux.dist(candidate.points[1],self.pass_plan.point)>100))
@@ -157,7 +169,7 @@ class AttackMapStrategy(FreeKeeperStrategy):
             last=self.leg==len(route.ids)-2;one_touch=last and getattr(plan,'one_touch',False)
             if plan.launched is None:
                 direction=(plan.point-ball).unity()
-                actions[sender.r_id]=self.kick(plan.point if one_touch else plan.point-direction*85,6,plan.phase=='kick',True)
+                actions[sender.r_id]=PrecisionPass(plan.point if one_touch else plan.point-direction*85,6,plan.phase=='kick')
                 actions[receiver.r_id]=ReceiveShot(plan) if one_touch else self.go(view,plan.point)
             else:
                 actions[sender.r_id]=NoTouch(self.cover(view,receiver,sender))

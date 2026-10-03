@@ -357,3 +357,9 @@
 
 ## [2026-10-03 01:54] Codex — ЗАВЕРШИЛ: GAME-17 быстрый переплан и центр
 -6e44bcc/126unit; direct1received/5armed, fastrelay-shortcut1received/noown_goal. Старыйrelay тест ожидал2приёма, новаяпроверкаshortcuts отдельная. ДемоACTIVE/HTTP200/Tracebackнет, stats сохранены и архивированы. Изменены только attack-map/test, docs/tools/координация.
+
+## [2026-10-03 10:06] Codex — НАЧАЛ: GAME-18 точность паса
+- codex/divc-match6e44bcc clean. Отдельный PrecisionPass для attack-map, фиксация запуска до переплана/сохранение подготовленного паса; старые профили не менять. tests/docs/живые сцены.
+
+## [2026-10-03 10:11] Codex — ЗАВЕРШИЛ: GAME-18 точность паса
+-f95e625/131unit/control100843received1+armed4; median0.7/max1.9мм8samples до80% firstpass. На начале сессии unitdemo отсутствовал (stopexit5), контейнеры подняты перед тестом. DemoACTIVE/HTTP200/Tracebackнет,stats сохранены. docs/координация, публикация далее.

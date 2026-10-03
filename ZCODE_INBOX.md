@@ -123,3 +123,6 @@ UI b27ed4e/docsLIVE_07: сборкаготова,3TSregressions/build, визу�
 
 ## GAME-17 — 2026-10-03 01:54
 6e44bcc/docs/GAME_17: ждатьпозициюreceiver учтено в timeoffset defender, map150мс до запуска, centre36cells/relay y0±200.126unit/015021direct/015242relay-shortcut passed. Проверить routechurn/реальныеперехваты, быстрыйпереплан→shortcuts допустим вместообязательных2пасов; flightнепрерывается. Старыепрофилине менять.
+
+## GAME-18 — 2026-10-03 10:11
+f95e625/docs/GAME_18: PrecisionPass толькоattack-map (включая recovery), narrowyaw0.03/sidewaysgate; flightфиксируетсяпередreplan, score-onlyswap заблокирован на близкомkick.131unit/1controlreceive/firstline max1.9мм до80% пути. Проверить timeoutпри узкомangle, реальныеошибкиlanding/overshoot/частотуinterception. Силу паса не меняли, oldfree сохранять.

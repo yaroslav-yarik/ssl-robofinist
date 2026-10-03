@@ -155,3 +155,7 @@ d183559/4bd2a2e: отдельный attack-map против baseline,121unit,010
 ## GAME-17 — 2026-10-03 01:54
 
 6e44bcc: attack-map переплан150мс до запуска, ожиданиеприёмника в прогнозахзащитников,36точек удара/y0±200 relay, предпочтение безопасногоцентра.126unit/015021directpass/015242centralrelay-shortcut проходят; один расчёт11.64мс. Полёт не перенаправляется, маленькие изменения не отменяют план. Demo attack-map/baseline ACTIVE, HTTP200, счёт4:0 иstats сохранены; отдельныйархивbefore-fast-centre. docs/GAME_17.md.
+
+## GAME-18 — 2026-10-03 10:11
+
+f95e625: attack-map PrecisionPass yaw0.03/lateral10/sidewaysdriftgate; фиксация полёта до переплана, готовыйконтакт не меняется из-за score.131unit/100843-fast-map:received1/armed4,8samples median0.7/max1.9мм firstpassline до80%. Только статическая сцена; матчевую точность наблюдать. Demo attack-map/baselineACTIVE/HTTP200, счёт9:1 иstats сохранены. Старые профили untouched. docs/GAME_18.md.

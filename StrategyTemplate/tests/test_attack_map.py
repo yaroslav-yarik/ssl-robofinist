@@ -108,3 +108,13 @@ class AttackMapTests(unittest.TestCase):
         route,_=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
         self.assertEqual(route.ids,[1,0,2]);self.assertLessEqual(abs(route.points[1].y),200)
         self.assertLessEqual(abs(route.points[-1].y),150)
+
+    def test_launch_detection_precedes_replanning(self):
+        from time import time
+        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        s=AttackMapStrategy();s.process(f);p=s.pass_plan
+        direction=(p.point-p.origin).unity();f.ball._pos=p.origin+direction*140
+        s.route_checked=time()-1
+        with patch('bridge.strategy.attack_map.plan_attack') as planner,patch.object(p,'update',return_value='flight'):
+            s.process(f)
+        self.assertIsNotNone(p.launched);planner.assert_not_called()
