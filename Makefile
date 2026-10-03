@@ -24,7 +24,7 @@ init:
 build:
 	$(MAKE) -C PAcmaCS build
 up:
-	cd PAcmaCS && VERSION="$$(jq -r '.version' package.json)" DIV=$(DIV) CTRL=SIM UID="$$(id -u)" GID="$$(id -g)" PWD="$$(pwd)" docker compose up -d pacmacs serviz_frontend grsim autoreferee
+	cd PAcmaCS && SSL_VISION_SOURCE_IP="$$(ip -4 route get 224.5.23.2 | awk '{for(i=1;i<=NF;i++) if($$i=="src") print $$(i+1)}')" VERSION="$$(jq -r '.version' package.json)" DIV=$(DIV) CTRL=SIM UID="$$(id -u)" GID="$$(id -g)" PWD="$$(pwd)" docker compose up -d pacmacs serviz_frontend grsim autoreferee
 down:
 	$(MAKE) -C PAcmaCS down DIV=$(DIV)
 status:

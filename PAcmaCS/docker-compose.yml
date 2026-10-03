@@ -9,6 +9,7 @@ services:
       - VERSION=${VERSION}
       - DIV=${DIV}
       - CTRL=${CTRL}
+      - SSL_VISION_SOURCE_IP=${SSL_VISION_SOURCE_IP:-}
     init: true
     tty: true
     userns_mode: "host"

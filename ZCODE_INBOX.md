@@ -132,3 +132,6 @@ bb23cba/docs/GAME_19: MapReceiveShotfallback до запуска→GoToPointplan
 
 ## GAME-20 — 2026-10-03 10:53
 Аудит4434abe/docs/GAME_20: дальность1500мм евклидово от мяча; ближайший по расстоянию к чужим воротам среди всех роботов + пустой сектор = дальний удар. Иначе ближний удар/дальнийпас. ShotRun фиксирует запуск и преследует; restart guard с NoTouch/другимдобивающим. 149unit,3staticphysical + finalopenlong passed. Проверь преследование при активных отскоках/перехватах, отмену подготовки и cornercases restart; старыеfree/yellow и labels не менять. Результаты через ZCODE_OUTBOX.md.
+
+## Изоляция vision — 2026-10-03 13:28
+При запуске на LAN обнаружен второйсимулятор10.145.77.29; локальный198.18.0.1 (VPNroute). Добавлен SIM-only SSL_VISION_SOURCE_IP, Makefileup вычисляетsrc multicastroute, pacmacs env. Проверки3/3/живое3x3/HTTP200. Аудит фильтра при VPNtoggle и зависимости makeup отLinux iproute; тактику не менять. Статистика13:16–13:27 смешанная, не использовать для сравнения.

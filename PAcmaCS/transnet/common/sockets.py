@@ -1,4 +1,5 @@
 import socket
+import os
 import struct
 import time
 from typing import Optional
@@ -35,7 +36,11 @@ class SocketReader:
     def read_package(self) -> bytes:
         while True:
             try:
-                ans = self.sock.recv(self.msg_size)
+                ans, address = self.sock.recvfrom(self.msg_size)
+                source = os.environ.get("SSL_VISION_SOURCE_IP", "")
+                if (os.environ.get("CTRL") == "SIM" and self.port == 10006
+                        and source and address[0] not in (source, "127.0.0.1")):
+                    continue
                 self.error_flag = False
                 return ans
             except (socket.timeout, OSError) as e:
