@@ -1,6 +1,6 @@
 {
   "upstream_revisions": {
-    "StrategyTemplate": "bb23cba90498f7c263e9e2b4d25cf9f5ccac4a67",
+    "StrategyTemplate": "4434abef278496d2532e283cab39c21645927877",
     "PAcmaCS": "b27ed4ea257a767edb8fc5da5147352650f30fc0"
   },
   "files": [
@@ -478,6 +478,7 @@
     "StrategyTemplate/bridge/strategy/precision_pass.py",
     "StrategyTemplate/bridge/strategy/pressure.py",
     "StrategyTemplate/bridge/strategy/safety.py",
+    "StrategyTemplate/bridge/strategy/shot_policy.py",
     "StrategyTemplate/bridge/strategy/strategy.py",
     "StrategyTemplate/bridge/strategy/strategy_game09.py",
     "StrategyTemplate/bridge/strategy/tactics.py",
@@ -504,6 +505,7 @@
     "StrategyTemplate/tests/test_precision_pass.py",
     "StrategyTemplate/tests/test_pressure.py",
     "StrategyTemplate/tests/test_shape.py",
+    "StrategyTemplate/tests/test_shot_policy.py",
     "StrategyTemplate/tests/test_tactics.py",
     "StrategyTemplate/tests/test_wall_clear.py",
     "TASKS.md",
@@ -532,6 +534,7 @@
     "docs/GAME_17.md",
     "docs/GAME_18.md",
     "docs/GAME_19.md",
+    "docs/GAME_20.md",
     "docs/IMPLEMENTATION_STATUS.md",
     "docs/LABEL_REVIEW.md",
     "docs/LIVE_07.md",
@@ -563,6 +566,7 @@
     "tools/check_scoreboard.mjs",
     "tools/check_shape.py",
     "tools/check_shot_labels.py",
+    "tools/check_shot_policy.py",
     "tools/check_tactics.py",
     "tools/check_wall14.py",
     "tools/check_wall_clear.py",

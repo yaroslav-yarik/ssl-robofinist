@@ -129,3 +129,6 @@ f95e625/docs/GAME_18: PrecisionPass толькоattack-map (включая recov
 
 ## GAME-19 — 2026-10-03 10:20
 bb23cba/docs/GAME_19: MapReceiveShotfallback до запуска→GoToPointplan.point; baseReceivePass раньшеехалкпрогнозутекущегомяча. MOVE actualtargets orange отдельноотwhiteballpoint.133unit/live1received+5armed/visible protocol. Проверитьrouterdetours/отменыкарты/подготовкуприживомзакрытииствора; oldfree не менять.
+
+## GAME-20 — 2026-10-03 10:53
+Аудит4434abe/docs/GAME_20: дальность1500мм евклидово от мяча; ближайший по расстоянию к чужим воротам среди всех роботов + пустой сектор = дальний удар. Иначе ближний удар/дальнийпас. ShotRun фиксирует запуск и преследует; restart guard с NoTouch/другимдобивающим. 149unit,3staticphysical + finalopenlong passed. Проверь преследование при активных отскоках/перехватах, отмену подготовки и cornercases restart; старыеfree/yellow и labels не менять. Результаты через ZCODE_OUTBOX.md.

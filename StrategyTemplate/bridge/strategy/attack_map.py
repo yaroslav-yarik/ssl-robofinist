@@ -10,6 +10,8 @@ from bridge.strategy.one_touch import FinishPassPlan,ReceiveShot
 from bridge.strategy.tactics import PassPlan,lane_margin,ball_arrival,receiver_arrival,MAX_PASS_LENGTH
 from bridge.strategy.pressure import shot_opportunity
 from bridge.strategy.precision_pass import PrecisionPass
+from bridge.strategy.shot_policy import choose_shot,ShotRun
+from bridge.strategy.trajectory import predict_ball
 
 class MapReceiveShot(ReceiveShot):
     """A preparing receiver keeps its rendezvous even if the shot window closes."""
@@ -79,7 +81,10 @@ class AttackMapStrategy(FreeKeeperStrategy):
     def __init__(self):
         super().__init__();self.route=None;self.leg=0;self.route_started=0
         self.cells=[];self.map_updated=0;self.shooting_until=0;self.route_checked=0;self.replans=0
+        self.shot_run=None;self.policy_pass_only=False;self.shot_choice=None
     def kick(self,target,power=7,allow_kick=True,precise=False,rapid=False):
+        if self.policy_pass_only and abs(target.x)>=const.FIELD_DX-10:
+            allow_kick=False
         if self.pass_plan is not None and power==6 and precise:
             return PrecisionPass(target,power,allow_kick)
         return super().kick(target,power,allow_kick,precise,rapid)
@@ -89,7 +94,10 @@ class AttackMapStrategy(FreeKeeperStrategy):
         image.topic=drawing.ImageTopic.ATTACK_MAP
         for point,score in self.cells:
             image.draw_circle(point,(int(150*(1-score)),int(190*score),90),22)
-        if self.route:
+        if self.shot_run:
+            image.draw_line(field.ball.get_pos(),self.shot_run.target,(255,100,180),4)
+            image.print(aux.Point(0,1250),'ATTACK MAP: '+('FOLLOW SHOT' if self.shot_run.launched and self.shot_run.follow else 'SHOOT'),(80,230,255),100)
+        elif self.route:
             for a,b in zip(self.route.points,self.route.points[1:]):image.draw_line(a,b,(50,210,255),3)
             image.draw_line(self.route.points[-1],self.route.goal,(255,100,180),4)
             image.draw_circle(self.route.points[-1],(255,255,255),65)
@@ -122,35 +130,102 @@ class AttackMapStrategy(FreeKeeperStrategy):
     def fallback(self,field):
         if self.route is not None:
             self.pass_plan=None;self.finish_receiver=None
-        self.route=None;self.shooting_until=0
+        self.route=None;self.shooting_until=0;self.shot_run=None
         actions=super().process(field);self.draw_map(field);self.draw_commands(field,actions);return actions
     def make_leg(self,field,now):
         route=self.route;last=self.leg==len(route.ids)-2
         cls=FinishPassPlan if last else PassPlan
         self.pass_plan=cls(route.ids[self.leg],route.ids[self.leg+1],route.points[self.leg+1],field.ball.get_pos(),now,finish_target=route.goal)
         self.pass_events['attempts']+=1
+    def restart_guard(self,field):
+        if self.restart_kicker is None:return
+        ball=field.ball.get_pos()
+        if self.restart_ball and aux.dist(ball,self.restart_ball)>50:self.restart_released=True
+        if self.restart_released and (any(b.r_id!=self.restart_kicker and aux.dist(b.get_pos(),ball)<145
+                for b in field.active_allies(True)) or any(aux.dist(b.get_pos(),ball)<145 for b in field.active_enemies(True))):
+            self.restart_kicker=None
+    def shot_actions(self,field,view,bots,now):
+        run=self.shot_run;ball=field.ball.get_pos()
+        shooter=next((b for b in bots if b.r_id==run.shooter),None)
+        if shooter is None:
+            self.shot_run=None;return None
+        run.observe(field,shooter,now)
+        if run.launched is None:
+            choice=choose_shot(view,shooter)
+            if not choice.shoot:
+                self.shot_run=None;return None
+            run.target=choice.target
+        if ((ball.x-field.enemy_goal.center.x)*(-field.polarity)>0
+                or now-run.started>7 or (run.launched is None and now-run.started>2.5)
+                or (run.launched is not None and now-run.launched>(5 if run.follow else .7))):
+            self.shot_run=None;return None
+        actor=shooter
+        if self.restart_released and actor.r_id==self.restart_kicker:
+            actor=min((b for b in bots if b.r_id!=self.restart_kicker),key=lambda b:aux.dist(b.get_pos(),ball),default=None)
+            if actor is None:self.shot_run=None;return None
+        self.attacker=actor.r_id;self.finish_receiver=None
+        self.roles={b.r_id:'support' for b in bots}
+        actions=[Actions.Stop() for _ in range(const.TEAM_ROBOTS_MAX_COUNT)]
+        for b in bots:actions[b.r_id]=self.cover(view,actor,b)
+        if run.launched is None:
+            actions[actor.r_id]=self.kick(run.target,precise=True,rapid=True)
+            self.roles[actor.r_id]='distance-shooter'
+        elif run.follow:
+            choice=choose_shot(view,actor)
+            if aux.dist(actor.get_pos(),ball)<260 and choice.shoot:
+                actions[actor.r_id]=self.kick(choice.target,precise=True,rapid=True)
+            else:
+                horizon=min(.8,max(.15,aux.dist(actor.get_pos(),ball)/1800))
+                target=predict_ball(view,horizon)
+                actions[actor.r_id]=self.go(view,target)
+            self.roles[actor.r_id]='shot-follow'
+        self.protect_goal(view,actions)
+        if self.restart_released and self.restart_kicker is not None:
+            actions[self.restart_kicker]=NoTouch(actions[self.restart_kicker])
+        self.draw_map(field);self.draw_commands(field,actions)
+        field.strategy_image.send_telemetry('SHOT_POLICY',f'{field.ally_color.name}: distance={aux.dist(run.origin,field.enemy_goal.center):.0f} shooter={run.shooter} actor={actor.r_id} launched={run.launched is not None} follow={run.follow} roles={self.roles}')
+        return [KeeperRoleAction(a,self.safety_id if i==self.safety_id else -1) for i,a in enumerate(actions)]
     def process(self,field):
         now=time();ball=field.ball.get_pos();bots=field.active_allies(True)
-        if field.game_state!=const.State.RUN or not bots:return self.fallback(field)
-        view=KeeperFieldView(field,-1)
-        # Existing recovery handles own-half defence, penalty areas and banks.
-        if ball.x*(-field.polarity)<0 or wall_clear_target(field,aggressive=True) is not None:return self.fallback(field)
-        if self.route and (now-self.route_started>12 or any(not any(b.r_id==rid for b in bots) for rid in self.route.ids)):
+        if field.game_state!=const.State.RUN or not bots:
+            self.policy_pass_only=False
             return self.fallback(field)
-        if self.route is None:
-            if self.pass_plan is not None and self.pass_plan.launched is not None:return self.fallback(field)
-            handler=min(bots,key=lambda b:aux.dist(b.get_pos(),ball))
-            finisher=min(bots,key=lambda b:(aux.dist(b.get_pos(),field.enemy_goal.center),b.r_id))
-            if now-self.map_updated>.15:
-                self.route,self.cells=plan_attack(view,handler,finisher);self.map_updated=now
-            if self.route is None:return self.fallback(field)
-            self.leg=0;self.route_started=now;self.route_checked=now;self.make_leg(view,now)
-        # Detect launch before map replanning, not only in the later update.
+        view=KeeperFieldView(field,-1)
+        self.restart_guard(field)
+        # Detect a launched pass before choosing a shot; complete its reception.
         if self.pass_plan is not None and self.pass_plan.launched is None:
             travel=ball-self.pass_plan.origin;direction=(self.pass_plan.point-self.pass_plan.origin).unity()
             if (travel.mag()>100 and travel.x*direction.x+travel.y*direction.y>50
                     and abs(travel.x*direction.y-travel.y*direction.x)<180):
                 self.pass_plan.launched=now;self.pass_plan.phase='flight'
+        if wall_clear_target(field,aggressive=True) is not None:
+            self.policy_pass_only=False
+            return self.fallback(field)
+        if self.shot_run is not None:
+            actions=self.shot_actions(field,view,bots,now)
+            if actions is not None:return actions
+        eligible=[b for b in bots if not (self.restart_released and b.r_id==self.restart_kicker)]
+        handler=min(eligible,key=lambda b:aux.dist(b.get_pos(),ball),default=None)
+        if handler is None:return self.fallback(field)
+        self.shot_choice=choose_shot(view,handler)
+        self.policy_pass_only=self.shot_choice is not None and not self.shot_choice.shoot
+        in_flight=self.pass_plan is not None and self.pass_plan.launched is not None
+        if self.shot_choice and self.shot_choice.shoot and not in_flight:
+            self.route=None;self.pass_plan=None;self.shooting_until=0;self.policy_pass_only=False
+            self.shot_run=ShotRun(handler.r_id,ball,self.shot_choice.target,now,self.shot_choice.follow)
+            return self.shot_actions(field,view,bots,now)
+        # Existing recovery handles own-half defence, penalty areas and banks.
+        if ball.x*(-field.polarity)<0:return self.fallback(field)
+        if self.route and (now-self.route_started>12 or any(not any(b.r_id==rid for b in bots) for rid in self.route.ids)):
+            return self.fallback(field)
+        if self.route is None:
+            if self.pass_plan is not None and self.pass_plan.launched is not None:return self.fallback(field)
+            finishers=[b for b in bots if b.r_id!=handler.r_id] if self.policy_pass_only else bots
+            finisher=min(finishers or bots,key=lambda b:(aux.dist(b.get_pos(),field.enemy_goal.center),b.r_id))
+            if now-self.map_updated>.15:
+                self.route,self.cells=plan_attack(view,handler,finisher);self.map_updated=now
+            if self.route is None:return self.fallback(field)
+            self.leg=0;self.route_started=now;self.route_checked=now;self.make_leg(view,now)
         # Reconsider the map while receivers prepare, never redirect a ball
         # already in flight. Protect valid routes against small score noise.
         if (not self.shooting_until and self.pass_plan is not None
@@ -177,7 +252,7 @@ class AttackMapStrategy(FreeKeeperStrategy):
         if self.shooting_until:
             finisher=next(b for b in bots if b.r_id==route.ids[-1]);self.attacker=finisher.r_id
             shot=shot_opportunity(view)
-            if now>self.shooting_until or shot.clearance<165:return self.fallback(field)
+            if now>self.shooting_until or self.policy_pass_only:return self.fallback(field)
             actions[finisher.r_id]=self.kick(shot.target,precise=True,rapid=True)
             self.roles[finisher.r_id]='map-shooter'
             for b in bots:
@@ -212,6 +287,8 @@ class AttackMapStrategy(FreeKeeperStrategy):
                 actions[finisher.r_id]=MapReceiveShot(preview) if preview.one_touch else self.go(view,route.points[-1])
                 self.roles[finisher.r_id]='map-shooter-run'
         self.protect_goal(view,actions)
+        if self.restart_released and self.restart_kicker is not None:
+            actions[self.restart_kicker]=NoTouch(actions[self.restart_kicker])
         self.draw_map(field)
         self.draw_commands(field,actions)
         field.strategy_image.send_telemetry('ATTACK_MAP',f'{field.ally_color.name}: ids={route.ids} leg={self.leg} points={[(round(p.x),round(p.y)) for p in route.points]} score={route.score:.1f} replans={self.replans} roles={self.roles}')

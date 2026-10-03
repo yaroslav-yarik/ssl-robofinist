@@ -163,3 +163,7 @@ f95e625: attack-map PrecisionPass yaw0.03/lateral10/sidewaysdriftgate; фикс�
 ## GAME-19 — 2026-10-03 10:20
 
 bb23cba: MapReceiveShot до старта при закрытииgeometry едетк plan.point, не к текущемумячу. ОранжевыеR<built-in function id>MOVE показываютцели команд (неполныепути), белаяточка — мячприёма.133unit/101832live1received+5armed/visibleMOVE вprotocol. DemoACTIVE attack-map/baseline, счёт10:2 сохранён; старыепрофилинеизменны. docs/GAME_19.md.
+
+## GAME-20 — 2026-10-03 10:53
+
+Strategy4434abe,149unit. Только BLUEattack-map: открытый удар с любой дальности при ближайшем к чужим воротам игроке/пустом секторе; с препятствиями до1500мм удар, дальше пас. Дальнее добивание после наблюдаемого запуска тем же игроком в RUN, послеrestart другим до касания. Предконтактная отмена при закрытии. SHOOT/FOLLOW SHOT и actualMOVE. Три физические сцены/финальный дальний повтор прошли без своего гола, docs/GAME_20. ДемоBLUEattack-map/YELLOWbaseline восстановлено, прежние счёт/статистика сохранены.

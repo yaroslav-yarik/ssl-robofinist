@@ -8,6 +8,11 @@ from bridge.strategy.free_keeper import KeeperFieldView
 import test_game12
 from test_match import field
 
+def routing_field():
+    f=test_game12.Game12Tests().closed_field()
+    f.ball._pos=aux.Point(500,0);f.allies[1]._pos=aux.Point(350,0)
+    return f
+
 class AttackMapTests(unittest.TestCase):
     def test_open_cells_and_route_have_legal_short_passes(self):
         for color in (const.Color.BLUE,const.Color.YELLOW):
@@ -27,7 +32,7 @@ class AttackMapTests(unittest.TestCase):
             route,_=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
         self.assertIsNotNone(route);self.assertEqual(route.ids,[1,0,2])
     def test_finisher_is_nearest_goal_and_map_drawn(self):
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         s=create_strategy('attack-map');s.process(f)
         self.assertIsNotNone(s.route);self.assertEqual(s.route.ids[-1],2)
         self.assertTrue(any(d['type']=='line' for d in f.strategy_image.data))
@@ -59,7 +64,7 @@ class AttackMapTests(unittest.TestCase):
         from unittest.mock import Mock
         from bridge import drawing
         from bridge.processors.drawing_processor import Drawer
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         AttackMapStrategy().process(f)
         self.assertEqual(f.strategy_image.topic,drawing.ImageTopic.ATTACK_MAP)
         yellow=drawing.Image(drawing.ImageTopic.STRATEGY)
@@ -74,7 +79,7 @@ class AttackMapTests(unittest.TestCase):
 
     def test_rechecks_blocked_prepare_route_in_150ms(self):
         from time import time
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         s=AttackMapStrategy();s.process(f);old=s.route
         self.assertIsNotNone(old);s.route_checked=time()-.16
         alternate=Route([1,2],[f.ball.get_pos(),aux.Point(1050,150)],aux.Point(2250,-300),old.score+200)
@@ -83,13 +88,13 @@ class AttackMapTests(unittest.TestCase):
         self.assertEqual(s.replans,1);self.assertIs(s.route,alternate)
     def test_in_flight_pass_is_not_replanned(self):
         from time import time
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         s=AttackMapStrategy();s.process(f);s.pass_plan.launched=time();s.route_checked=time()-1
         with patch('bridge.strategy.attack_map.plan_attack') as planner,patch.object(s.pass_plan,'update',return_value='flight'):
             s.process(f)
         planner.assert_not_called()
     def test_central_points_are_scored(self):
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         _,cells=plan_attack(KeeperFieldView(f,-1),f.allies[1],f.allies[2])
         self.assertEqual(len([p for p,_ in cells if abs(p.y)<=150]),12)
 
@@ -111,7 +116,7 @@ class AttackMapTests(unittest.TestCase):
 
     def test_launch_detection_precedes_replanning(self):
         from time import time
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         s=AttackMapStrategy();s.process(f);p=s.pass_plan
         direction=(p.point-p.origin).unity();f.ball._pos=p.origin+direction*140
         s.route_checked=time()-1
@@ -132,6 +137,6 @@ class AttackMapTests(unittest.TestCase):
         self.assertLess(aux.dist(children[0].target_pos,p.point),1)
         self.assertGreater(aux.dist(children[0].target_pos,f.ball.get_pos()),500)
     def test_actual_movement_targets_are_drawn(self):
-        f=test_game12.Game12Tests().closed_field();f.allies[2]._pos=aux.Point(1450,-750)
+        f=routing_field();f.allies[2]._pos=aux.Point(1450,-750)
         s=AttackMapStrategy();s.process(f)
         self.assertTrue(any(d['type']=='text' and 'MOVE' in d.get('text','') for d in f.strategy_image.data))
