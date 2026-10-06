@@ -639,3 +639,7 @@
 
 ## [2026-10-06 10:05] Codex — ГОТОВО К ПУБЛИКАЦИИ: FB4 real game и UI
 - Runtime сохранён как tools/real-launch, portableprojectpaths/launchers/bootstrapexamples, historicalgames/calibration, all3matchbuttons. Штатные конфиги/живые скрипты/сервисы не менялись. 142tests (116current+26archive)/15processesOK, shellsyntax/compile/JSsyntax/setupidempotenceOK. Логи/кэши/.env/runtimekeys исключены. Sourceexport поддерживает shell/JSONtemplates, настройки состояния исключает. Checkout codex/real-robot-game от актуального origin/main459dcad; отправка main следующая.
+
+## [2026-10-06 10:08] Codex — ЗАВЕРШИЛ: код реальных роботов опубликован
+- Обычныйpush в приватный origin/main подтверждён remoteSHA d6e3407e80bef47a0e1cabcee46265ce864af777. 70files/5449insertions, tools/real-launch+UI3buttons+portablebootstrap+CI. 142локальныхtestsOK; remoteCI ещё не проверен. Логи/кэши/.env/ключи исключены.
+- Пользователь уточнил ничего не включать и всё остановить после публикации. Ни одного старта hardware/services в этой задаче не было; localhostHTTP в test_match_controls был mock. Проверка: running robocup-ssl units отсутствуют, docker ps пуст. Всё RoboCup уже остановлено.

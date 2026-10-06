@@ -192,3 +192,5 @@
 - 2026-10-04 17:28, Codex: USER STOP ALL выполнен, controllerOFF/MainPID0/active[]; BLUEне запускался, пассивныйview/APIactive. Ждать нового явного запуска.
 
 - 2026-10-06 10:05, Codex: REAL-GIT package READY, tools/real-launch + UI3buttons + sourceexport, 142testsOK; push в командный main выполняется. Последний USER STOP сохраняется.
+
+- 2026-10-06 10:08, Codex: REAL-GIT DONE, main d6e3407 содержит весь realruntime/UI/docs; 142testsOK. USER STOP ALL сохраняется, ни RoboCup units ниDockercontainers не работают. Движение не запускать без нового поручения.
