@@ -187,3 +187,117 @@ up/referee-up/demo: свежие3x3,HTTP200 и движение подтверж
 ## GAME-21 — 2026-10-03 16:38
 
 Strategy6f2a58e,165unit, новый отдельныйfootball. Исследование16тактик/18источников синхронизировано; сроки готовности корпуса/yaw, выборdirect/relay по времени, передача страховки и ограниченное давление после потери. Контрольныйпас→приём→удар→гол и боковойвынос прошли, docs/GAME_21. Старыйattack-map4434abe сохранён; прежние34:6/stats в score-history. Новый BLUEfootball/YELLOWbaseline матч0:0 на отдельнойсерии; движение3x3/HTTP200/Tracebackнет подтверждены. make demo поумолчаниюfootball; возвратdemo-restart BLUE=attack-map. Полныйbenchmark исследования ещёнепроведён.
+
+## Остановлено — 2026-10-03 17:10
+
+По просьбе пользователя demo и все контейнеры RoboCup штатно остановлены. running=False; итоговая статистика сохранена в .runtime/match-score.json и .runtime/shutdown-snapshots/20261003-171010. Код сохранён без изменений. Следующий запуск по поручению пользователя.
+
+## Реальный FB4 интерфейс — 2026-10-03 17:34
+
+По поручению пользователя PAcmaCS/Serviz запущены CTRL=FB4 DIV=divC с исходным config.yml. Камера10.0.120.47/4500x3000, BLUE0; существующий ID0→220. Только сервисы интерфейса, стратегия/demo/grSim не запущены. robocup-ssl-field-view.service: проводной multicast membership и видимый REAL_TEST_PLAN. http://localhost:8000 HTTP200, свежийvision подтверждён. Ручное движение по просьбе пользователя приостановлено; короткие проезды работали, полный маршрут не выполнен. Существующий config и код не менялись.
+
+REAL-01 актуально: BLUE0 FB4, штатный config; сеть eno1/10.0.120.112 восстановлена. Тест 2м/с/2м/с² завершён, peak2.024м/с, торможение после центра/остановка x=-1333мм; STOP отправлен, ожидаем оценку пользователя.
+
+REAL-01 2026-10-03 18:29: 2м/с/2м/с² оценено нормально; 4м/с² отклонено (резкость/увод). Последний trial2м/с/3м/с² completed, peak1.892м/с, уход≈14см; STOP sent, ожидаем оценку.
+
+REAL-01 2026-10-03 18:32: тесты завершены пользователем. Выбраны2м/с и2.4м/с²; отдельного прогона2.4не было, 2.5оценено почтиOK. BLUE0 остановлен после последнего проезда, motionpaused. Штатный PAcmaCSconfig прежний; интерфейс FB4/vision оставлен.
+
+REAL-02 2026-10-03 18:52: BLUE0 FB4: дрибблер15/движение/перевозкавцентр подтверждены пользователем. Один нижний удар setting3 после3секcharging отправлен/STOP; результатожидает оценки. Автозахват заблокирован нестабильным ballvision, отдельные carry/kick manual подтверждены человеком. Штатныйconfigбезизменений.
+
+REAL-02 2026-10-03 19:06: lower6 принятпользователем,charge5sec/pulse100ms. Fullcycle пока не выполнен: роботпересталреагироватьнаmotion (probe150ммс/1sec≈2мм),base220/networkOK. STOPsent, ждёмпроверки/перезапускаBLUE0 пользователем.
+
+REAL-02 2026-10-03 19:17: assisted циклBLUE0подъезд/дрибблер15/центр/нижнийудар6→ворота+X подтверждёнпользователем. Charge5sec/pulse100ms, STOPпоследнегоцикла. Полныйавтоциклнепроверениз-за потериballvisionуfront; humanподтвержденияpossession. Ждёмследующуюточкуилиstop.
+
+REAL-AUTO 2026-10-03 19:27: постоянныйrobocup-ssl-auto-ball.service active, BLUE0existingFB4config, max2м/с/acc2.4м/с²/drib15/lower6/5секcharge/100мсpulse. 30unitOK; одинавтоматическийкомандныйциклдошёлдоудара, goalнеподтверждён. Потеряpose/ball/obstacle→STOP+PAUSE/автовозобновление. ПоследнийстатусPAUSEfreshBLUE0lost. Сервисоставленработатьпоинструкциипользователя; stop_auto_ball.sh илиsystemctl--userstop.
+
+REAL-AUTO 2026-10-03 19:32: правкиfree2мс/nearball300/carry0.6мс+acc0.8мс²/drib1секrampготовы,33unitOK. Сервисостановленштатно; запускждёткабельполя(eno1DOWN/carrieroff/noIP).
+
+REAL-AUTO 2026-10-03 19:33: offlineправкиГОТОВЫ,33unitOK; реальногопогонаизмененийнебыло. Полеотключено, сервисautoостановлен. Свободныйход2мс, замедлениеумяча, carry0.6мс/acc0.8мс², drib0→15за1сек. Длявозобновленияstart_auto_ball.shпослесети.
+
+REAL-AUTO 2026-10-03 19:42: все сервисыRoboCupостановленыпопоручениюпользователя, PAcmaCS/Servizcontainersremoved, field-viewstopped, autoinactive. Правки33unitOKсохранены; следующийзапусквручнуюstart_auto_ball.shпридоступномполе.
+
+REAL-AUTO 2026-10-04 11:34: системаFB4/Serviz/field-view/autoactive, сеть112/base220OK/vision47жив. BLUE0нетвvision(есть2/6/14), скриптждётBLUE0наPAUSEбездвижения; пользовательуведомлён.
+
+REAL-AUTO 2026-10-04 11:37: выбранBLUE2поразрешениюпользователя, robot-id2persisted; auto/field-view/FB4/Servizactive. Все softнастройкипрежние;33unitOK. Штатныйconfigнеизменялся. ДругиеIDобрабатываютсякакпрепятствия.
+
+REAL-AUTO 2026-10-04 11:41: автономныйциклBLUE2перезапущенпопоручениюпользователя,active; последниеsoftнастройкипрежние.
+
+REAL-AUTO 2026-10-04 11:46: BLUE2active сboardpickup/безблокировокдругихроботов(попрямомуuserrequest).35unitOK; camera/ownfieldboundaryguardsпрежние. Center→lower6, softcarry/dribпрежние.
+
+REAL-AUTO 2026-10-04 11:54: исправленыpickup/carryheading/поворотвцентредляотсутствияудара,38unitOK; автоBLUE2active, сейчасcameraBLUE2lost/PAUSE. Реальногоударапослеправокещёнеподтверждено; userуведомлён.
+
+- 2026-10-04 11:58, Codex: BLUE2 автономно выполнил зарядку5с и нижний удар6 из центра; SSL-Vision ballx173→2208,y≈−18мм. Сервис active, человек ещё не подтвердил гол. Потеря распознавания мяча останавливает текущий захват.
+
+- 2026-10-04 12:02, Codex: REAL-DIRECT подготовлен/DONE offline: отдельный direct_ball.py для удара с места, 4 теста OK. Не запущен; текущий auto-ball BLUE2/PID13063 active. Переключение позже через stop_auto_ball.sh и start_direct_ball.sh.
+
+- 2026-10-04 12:12, Codex: REAL-DIRECT RUNNING наBLUE2, service robocup-ssl-direct-ball PID13758; старыйauto-ball остановлен. Обе вратарские зоны500x1300мм +120мм исключены с обходом/торможением; 8testsOK. Реальный цикл нового режима предстоит подтвердить.
+
+- 2026-10-04 12:17, Codex: REAL-DIRECT обновлён и перезапущен BLUE2: дрибблер разгоняется с начала подъезда, 0→15 за1с, ещё до контакта; 9testsOK.
+
+- 2026-10-04 12:21, Codex: REAL-DIRECT BLUE2 перезапущен с заходомпо дуге320мм за мяч/выравниванием передGRAB; earlydrib/zoneguardsсохранены,11testsOK.
+
+- 2026-10-04 12:27, Codex: REAL-DIRECT BLUE2active: посленаведениянижнийautokick6/окно1с, manualoff; у бортаband180ммзахватпередомбездуги.14testsOKвключаяFB4packet, реальноесрабатываниедатчикапредстоитпроверить.
+
+- 2026-10-04 12:32, Codex: REAL-DIRECT BLUE2active, исчезновениемячаактивногоподбора→зарядка/нижнийautokick6→WAIT;17testsOK.
+
+- 2026-10-04 12:42, Codex: REAL-DIRECT BLUE2active: захват±2.9°, доворачивание передподачей; negativeYс мячомкцентрувместодвижениявдольборта.19testsOK.
+
+- 2026-10-04 12:46, Codex: directBLUE2updated/running, захват±4.5°, финальныйGRABтольковперёдбезбоковойскорости;21testsOK.
+
+- 2026-10-04 12:57, Codex: directBLUE2updated/running: lower-rightaimсместа+hiddenalign, negativepickupCW15°, arc160мм/max1мс.24testsOK, камераbiasнеподтверждённезависимо.
+
+- 2026-10-04 13:03, Codex: выбранBLUE6вместоBLUE2, стабильнонаполе; управлениеостаётсяостановлено, следующийзапускпоумолчаниюID6.
+
+- 2026-10-04 13:04, Codex: direct-ballactiveнаBLUE6PID15790; пользовательразрешилдвижение.
+
+- 2026-10-04 13:13, Codex: directBLUE6active, проверенвизуальныйID6/rawpose; автоматическиймедленныйвыходизвратарскойзоны200ммсразрешён,25testsOK.
+
+- 2026-10-04 13:22, Codex: directBLUE6active сSEAT100ммпослезахватапередповоротом/перевозкой;26testsOK.
+
+- 2026-10-04 13:29, Codex: universalgameDONEoffline: yellow+Xsaved/blue−XselectedBLUE6,29testsOK. RobotcontrolOFF; passivefieldviewactive.
+
+- 2026-10-04 13:32, Codex: BLUE6универсальнаяигра−XactivePID16514попоручениюuser.
+
+- 2026-10-04 13:42, Codex: baselineBLUE3×3unitactive, IDs5GK/6+7field, attack−X; trainingRUN без внешнегоGC. SinglebotSTOP.2tests/dryrunOK, ждётсвежегомяча.
+
+- 2026-10-04 13:44, Codex: baseline3×3phaseattack/freshball/все5,6,7командуются, roles5GK6attacker7defender. ServiceactivePID17180; duplicatevisionID/dt0исправленвадаптере.
+
+- 2026-10-04 13:57, Codex: REAL-3V3 защиты готовы (5 recovery + 2 baseline tests), STOP ВСЁ показан и проверен в PAcmaCS. Старт BLUE5/6/7 разрешён пользователем, но ожидает кабель поля: eno1 carrier0/IP отсутствует; USB NIC в сети10.241.134.0/24. Control OFF; локальный stop API active.
+
+- 2026-10-04 14:18, Codex: REAL-3V3 RUNNING YELLOW1/3/4, GK1; свои ворота +X/атака −X явно подтверждены пользователем. PID21189, свежие poses всех 3, protections active, STOP ВСЁ в PAcmaCS доступен.
+
+- 2026-10-04 14:18, Codex: по исправлению пользователя стороны YELLOW развёрнуты: свои ворота −X, атака +X. Предыдущий baseline штатно STOP, перезапуск YELLOW1/3/4 --attack1.
+
+- 2026-10-04 14:24, Codex: REAL-3V3 YELLOW1/3/4 расставлены (live ready); команды приводов/ballactuators нулевые. ЗАПУСК МАТЧА/СТОП ВСЁ видны в PAcmaCS, ждёт пользовательского запуска.
+
+- 2026-10-04 14:26, Codex: НА СТАРТ добавлена/проверена: возврат в formation и ожидание запуска; отдельные ЗАПУСК МАТЧА/СТОП ВСЁ сохранены.
+
+- 2026-10-04 14:29, Codex: НА СТАРТ live исправлена/POST200: устранена зависимость rg/PATH. Последний пользовательский STOP выполнен, controllerOFF; passivefield-view восстановлен.
+
+- 2026-10-04 14:45, Codex: offlineготово angular+20% всем/GKlinear+20%/field-view targetNone crash исправлен, независимый view стартует с wrapper. Без любых перезапусков; controllerOFF по факту проверки. Изменения применятся при следующем запуске кнопкой, live validation pending.
+
+- 2026-10-04 14:50, Codex: fast_capture realonly готов offline: полевые rapid/финальныйfeed250..700 без таймера. GK/дрибблер early ramp сохранены. 2unit+actualActioncheck OK; PID26434 не перезапускался, применение при следующем старте.
+
+- 2026-10-04 15:06, Codex: defense-clear готов/ждёт сети поля: fixedGK/быстрыйвынос/ETAblock/второйscreen,13tests+mirror OK. YELLOW1/3/4attack+X; userразрешилстарт. eno1carrier0, controllerOFF, требуется кабель.
+
+- 2026-10-04 15:09, Codex: defense-clear RUNNING YELLOW1GK/3/4, свои−X/атака+X, PID31328. Dryrun/livepipeline проверены; все3freshпоследнеенаблюдение. Fieldview/APIactive, физическая оценка pending.
+
+- 2026-10-04 15:18, Codex: YELLOW1/3/4 defense-clear activePID32728; user-approvedrestart. GKполукруг600мм, ownhalfвынос/enemyhalfсразуgoal/earlyautokick. Все3видны, passiveviewactive.
+
+- 2026-10-04 15:28, Codex: defense-clear YELLOW1/3/4livePID34302, frontwallpickup/pull/aim + freeattacker1.5m/s/earlyautokick + ownhalfopen goalprioritized. All3fresh, view/APIactive; hardwarefeedback pending.
+
+- 2026-10-04 15:46, Codex: REAL-CONTACT-BRAKE готов и проверен, YELLOW1/3/4 attack+X. APIstart был успешен, последующий UIstop сохранён; управление OFF, продолжение ожидает ответ пользователя.
+
+- 2026-10-04 16:00, Codex: REAL-CAPTURE-CHIP DONE/RUNNING YELLOW1GK/3/4attack+X PID41759; дожим/slowcarryyaw/GKbodyexclusion/randomgroundchip. 39tests+livecommands OK, все3fresh, physicalfeedback pending.
+
+- 2026-10-04 16:04, Codex: REAL-CAPTURE-CHIP финальная версия RUNNING PID42800/YELLOW1,3,4attack+X; 40testsOK, guards/shotmode/misalignedcontact review исправлены.
+
+- 2026-10-04 16:37, Codex: REAL-SHOT-BY-TARGET код DONE, поenemygoal ground/иначеchip, randomoff. 27tests+1APIerror test OK; deploy ждёткабеляeno1carrier0, controllerOFF.
+
+- 2026-10-04 16:43, Codex: REAL-SHOT-BY-TARGET загружен/PID50207 FORMATION YELLOW1/3/4attack+X; сеть .112 восстановлена, ready/freshposes подтверждены, матч ждёткнопку.
+
+- 2026-10-04 17:04, Codex: YELLOW1GK/3/4attack+X MATCH RUNNING PID53337, all3fresh/commands confirmed; groundgoal/chipclear rule active.
+
+- 2026-10-04 17:28, Codex: USER STOP ALL выполнен, controllerOFF/MainPID0/active[]; BLUEне запускался, пассивныйview/APIactive. Ждать нового явного запуска.
+
+- 2026-10-06 10:05, Codex: REAL-GIT package READY, tools/real-launch + UI3buttons + sourceexport, 142testsOK; push в командный main выполняется. Последний USER STOP сохраняется.

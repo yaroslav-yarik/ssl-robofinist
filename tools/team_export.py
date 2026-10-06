@@ -14,7 +14,10 @@ for folder in ('tools','config','docs','.github'):
     for p in (ROOT/folder).rglob('*'):
         if not p.is_file() or p.is_symlink() or '__pycache__' in p.parts:continue
         if 'references' in p.parts:continue
-        if p.suffix not in ('.py','.md','.yaml','.yml','.mjs'):continue
+        if p.suffix not in ('.py','.md','.yaml','.yml','.mjs','.sh','.json') and p.name!='.gitignore':continue
+        if 'real-launch' in p.parts:
+            if p.name in ('motion-status.json','match-control.json','baseline-selected-game.json','selected-game.json','runtime-tuning.json','ball-tuning-state.json'):continue
+            if p.name.startswith(('trial-','ball-cycle-')):continue
         paths.add(p.relative_to(ROOT))
 for pattern in ('*.md','*.yaml','Makefile'):
     paths.update(p.relative_to(ROOT) for p in ROOT.glob(pattern) if p.is_file())

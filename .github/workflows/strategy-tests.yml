@@ -14,3 +14,16 @@ jobs:
       - run: python -m unittest discover -s tests -v
         working-directory: StrategyTemplate
       - run: python -m compileall -q tools
+      - name: Real robot tests without hardware
+        env:
+          ROBOCUP_PROJECT: ${{ github.workspace }}
+        run: |
+          if [ ! -f StrategyTemplate/.env ]; then
+            cp StrategyTemplate/environment/default.env StrategyTemplate/.env
+          fi
+          cd tools/real-launch
+          for test in test_*.py; do
+            python -m unittest "${test%.py}" -v
+          done
+      - name: Check robot controls JavaScript
+        run: node --check PAcmaCS/serviz/frontend/public/robot-stop.js

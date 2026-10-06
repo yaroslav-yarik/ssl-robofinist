@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.jsonl
+*.log
+trial-*.json
+ball-cycle-*.json
+/motion-status.json
+/motion-status.tmp
+/match-control.json
+/baseline-selected-game.json
+/selected-game.json
+/runtime-tuning.json
+/ball-tuning-state.json
+*.lock

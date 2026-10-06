@@ -98,3 +98,97 @@
 - FOOTBALL-RES-01 — Codex football research — DONE: 16принципов/18источников/shortlist5/3эксперимента. Финальные outputs синхронизированы Codex в общей папке при GAME-21; технический блок записи закрыт.
 
 - GAME-21 — Codex — DONE (2026-10-03 16:38): отдельныйfootball/165unit/пас-приём-удар-гол и бортовая сцена; новый матчfootball/baseline запущен.
+
+- REAL-01 — Codex — интерфейс FB4 ГОТОВ (2026-10-03 17:34); медленный маршрут НА ПАУЗЕ по просьбе пользователя: HTTP/vision/слой плана подтверждены, только BLUE0.
+
+- REAL-01 speed tuning — Codex — ОЖИДАЕТ ОЦЕНКУ: 2м/с + 2м/с² center_brake пройден; бинарный поиск продолжать после ответа пользователя.
+
+- REAL-01 acceleration tuning — Codex — ОЖИДАЕТ ОЦЕНКУ: acceleration[2,4], midpoint3м/с² при speed2м/с; каждый проезд после обратной связи.
+
+- REAL-01 speed/acceleration tuning — Codex — DONE по решению пользователя: рабочие2м/с/2.4м/с² сохранены, дальнейшие тесты прекращены; абсолютный maxspeed не установлен.
+
+- REAL-02 ball drill — Codex — IN PROGRESS: dribbler и carryцентр подтверждены; lowerkick3 отправлен, ждёт оценки. Полный автоматический цикл требует устойчивого распознавания мяча.
+
+- REAL-02 ball drill — Codex — assisted цикл DONE/автоматизация IN PROGRESS: groundgoal6/capture/carry подтверждены; устранить потерю ballvision для полного auto. Ожидает следующиймяч/stopпользователя.
+
+- REAL-AUTO — Codex — запуск DONE/RUNNING: самостоятельныйсервисдо2м/с, onecommandcycle→PULSEпроверен; надёжностьgoal/repeatedcaptureнеподтверждена, паузыпотериvisionобрабатываютсяскриптом. Сервиспродолжаетработатьбезмодели/ручныхподтверждений.
+
+- REAL-AUTO soft carry/dribbler — Codex — DONE offline: free2мс/nearballbraking/carry0.6мс+acc0.8мс²/drib1секramp,33unitOK. Реальнуюпроверкупослеправоквыполнитьпоследоступноститполя; serviceостановлен.
+
+- REAL-AUTO selected ID — Codex — DONE/RUNNING: --robot-id2/динамическийview/STARTdefault2,33unitOK, сервисзапущен.
+
+- 2026-10-04 11:58, Codex: BLUE2 автономно выполнил зарядку5с и нижний удар6 из центра; SSL-Vision ballx173→2208,y≈−18мм. Сервис active, человек ещё не подтвердил гол. Потеря распознавания мяча останавливает текущий захват.
+
+- 2026-10-04 12:02, Codex: REAL-DIRECT подготовлен/DONE offline: отдельный direct_ball.py для удара с места, 4 теста OK. Не запущен; текущий auto-ball BLUE2/PID13063 active. Переключение позже через stop_auto_ball.sh и start_direct_ball.sh.
+
+- 2026-10-04 12:12, Codex: REAL-DIRECT RUNNING наBLUE2, service robocup-ssl-direct-ball PID13758; старыйauto-ball остановлен. Обе вратарские зоны500x1300мм +120мм исключены с обходом/торможением; 8testsOK. Реальный цикл нового режима предстоит подтвердить.
+
+- 2026-10-04 12:17, Codex: REAL-DIRECT обновлён и перезапущен BLUE2: дрибблер разгоняется с начала подъезда, 0→15 за1с, ещё до контакта; 9testsOK.
+
+- 2026-10-04 12:21, Codex: REAL-DIRECT BLUE2 перезапущен с заходомпо дуге320мм за мяч/выравниванием передGRAB; earlydrib/zoneguardsсохранены,11testsOK.
+
+- 2026-10-04 12:27, Codex: REAL-DIRECT BLUE2active: посленаведениянижнийautokick6/окно1с, manualoff; у бортаband180ммзахватпередомбездуги.14testsOKвключаяFB4packet, реальноесрабатываниедатчикапредстоитпроверить.
+
+- 2026-10-04 12:32, Codex: REAL-DIRECT BLUE2active, исчезновениемячаактивногоподбора→зарядка/нижнийautokick6→WAIT;17testsOK.
+
+- 2026-10-04 12:42, Codex: REAL-DIRECT BLUE2active: захват±2.9°, доворачивание передподачей; negativeYс мячомкцентрувместодвижениявдольборта.19testsOK.
+
+- 2026-10-04 12:46, Codex: directBLUE2updated/running, захват±4.5°, финальныйGRABтольковперёдбезбоковойскорости;21testsOK.
+
+- 2026-10-04 12:57, Codex: directBLUE2updated/running: lower-rightaimсместа+hiddenalign, negativepickupCW15°, arc160мм/max1мс.24testsOK, камераbiasнеподтверждённезависимо.
+
+- 2026-10-04 13:03, Codex: выбранBLUE6вместоBLUE2, стабильнонаполе; управлениеостаётсяостановлено, следующийзапускпоумолчаниюID6.
+
+- 2026-10-04 13:04, Codex: direct-ballactiveнаBLUE6PID15790; пользовательразрешилдвижение.
+
+- 2026-10-04 13:13, Codex: directBLUE6active, проверенвизуальныйID6/rawpose; автоматическиймедленныйвыходизвратарскойзоны200ммсразрешён,25testsOK.
+
+- 2026-10-04 13:22, Codex: directBLUE6active сSEAT100ммпослезахватапередповоротом/перевозкой;26testsOK.
+
+- 2026-10-04 13:29, Codex: universalgameDONEoffline: yellow+Xsaved/blue−XselectedBLUE6,29testsOK. RobotcontrolOFF; passivefieldviewactive.
+
+- 2026-10-04 13:32, Codex: BLUE6универсальнаяигра−XactivePID16514попоручениюuser.
+
+- 2026-10-04 13:42, Codex: baselineBLUE3×3unitactive, IDs5GK/6+7field, attack−X; trainingRUN без внешнегоGC. SinglebotSTOP.2tests/dryrunOK, ждётсвежегомяча.
+
+- 2026-10-04 13:44, Codex: baseline3×3phaseattack/freshball/все5,6,7командуются, roles5GK6attacker7defender. ServiceactivePID17180; duplicatevisionID/dt0исправленвадаптере.
+
+- 2026-10-04 13:57, Codex: REAL-3V3 защиты готовы (5 recovery + 2 baseline tests), STOP ВСЁ показан и проверен в PAcmaCS. Старт BLUE5/6/7 разрешён пользователем, но ожидает кабель поля: eno1 carrier0/IP отсутствует; USB NIC в сети10.241.134.0/24. Control OFF; локальный stop API active.
+
+- 2026-10-04 14:18, Codex: REAL-3V3 RUNNING YELLOW1/3/4, GK1; свои ворота +X/атака −X явно подтверждены пользователем. PID21189, свежие poses всех 3, protections active, STOP ВСЁ в PAcmaCS доступен.
+
+- 2026-10-04 14:18, Codex: по исправлению пользователя стороны YELLOW развёрнуты: свои ворота −X, атака +X. Предыдущий baseline штатно STOP, перезапуск YELLOW1/3/4 --attack1.
+
+- 2026-10-04 14:24, Codex: REAL-3V3 YELLOW1/3/4 расставлены (live ready); команды приводов/ballactuators нулевые. ЗАПУСК МАТЧА/СТОП ВСЁ видны в PAcmaCS, ждёт пользовательского запуска.
+
+- 2026-10-04 14:26, Codex: НА СТАРТ добавлена/проверена: возврат в formation и ожидание запуска; отдельные ЗАПУСК МАТЧА/СТОП ВСЁ сохранены.
+
+- 2026-10-04 14:29, Codex: НА СТАРТ live исправлена/POST200: устранена зависимость rg/PATH. Последний пользовательский STOP выполнен, controllerOFF; passivefield-view восстановлен.
+
+- 2026-10-04 14:45, Codex: offlineготово angular+20% всем/GKlinear+20%/field-view targetNone crash исправлен, независимый view стартует с wrapper. Без любых перезапусков; controllerOFF по факту проверки. Изменения применятся при следующем запуске кнопкой, live validation pending.
+
+- 2026-10-04 14:50, Codex: fast_capture realonly готов offline: полевые rapid/финальныйfeed250..700 без таймера. GK/дрибблер early ramp сохранены. 2unit+actualActioncheck OK; PID26434 не перезапускался, применение при следующем старте.
+
+- 2026-10-04 15:06, Codex: defense-clear готов/ждёт сети поля: fixedGK/быстрыйвынос/ETAblock/второйscreen,13tests+mirror OK. YELLOW1/3/4attack+X; userразрешилстарт. eno1carrier0, controllerOFF, требуется кабель.
+
+- 2026-10-04 15:09, Codex: defense-clear RUNNING YELLOW1GK/3/4, свои−X/атака+X, PID31328. Dryrun/livepipeline проверены; все3freshпоследнеенаблюдение. Fieldview/APIactive, физическая оценка pending.
+
+- 2026-10-04 15:18, Codex: YELLOW1/3/4 defense-clear activePID32728; user-approvedrestart. GKполукруг600мм, ownhalfвынос/enemyhalfсразуgoal/earlyautokick. Все3видны, passiveviewactive.
+
+- 2026-10-04 15:28, Codex: defense-clear YELLOW1/3/4livePID34302, frontwallpickup/pull/aim + freeattacker1.5m/s/earlyautokick + ownhalfopen goalprioritized. All3fresh, view/APIactive; hardwarefeedback pending.
+
+- 2026-10-04 15:46, Codex: REAL-CONTACT-BRAKE готов и проверен, YELLOW1/3/4 attack+X. APIstart был успешен, последующий UIstop сохранён; управление OFF, продолжение ожидает ответ пользователя.
+
+- 2026-10-04 16:00, Codex: REAL-CAPTURE-CHIP DONE/RUNNING YELLOW1GK/3/4attack+X PID41759; дожим/slowcarryyaw/GKbodyexclusion/randomgroundchip. 39tests+livecommands OK, все3fresh, physicalfeedback pending.
+
+- 2026-10-04 16:04, Codex: REAL-CAPTURE-CHIP финальная версия RUNNING PID42800/YELLOW1,3,4attack+X; 40testsOK, guards/shotmode/misalignedcontact review исправлены.
+
+- 2026-10-04 16:37, Codex: REAL-SHOT-BY-TARGET код DONE, поenemygoal ground/иначеchip, randomoff. 27tests+1APIerror test OK; deploy ждёткабеляeno1carrier0, controllerOFF.
+
+- 2026-10-04 16:43, Codex: REAL-SHOT-BY-TARGET загружен/PID50207 FORMATION YELLOW1/3/4attack+X; сеть .112 восстановлена, ready/freshposes подтверждены, матч ждёткнопку.
+
+- 2026-10-04 17:04, Codex: YELLOW1GK/3/4attack+X MATCH RUNNING PID53337, all3fresh/commands confirmed; groundgoal/chipclear rule active.
+
+- 2026-10-04 17:28, Codex: USER STOP ALL выполнен, controllerOFF/MainPID0/active[]; BLUEне запускался, пассивныйview/APIactive. Ждать нового явного запуска.
+
+- 2026-10-06 10:05, Codex: REAL-GIT package READY, tools/real-launch + UI3buttons + sourceexport, 142testsOK; push в командный main выполняется. Последний USER STOP сохраняется.
